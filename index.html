@@ -343,14 +343,8 @@ main {
   #SIDEBAR
 \*-----------------------------------*/
 
-.sidebar {
-  margin-bottom: 18px;
-  max-height: 175px;
-  overflow: hidden;
-  transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.sidebar.active { max-height: 750px; }
+/* The sidebar is a single always-open card: no show/hide drawer, no button. */
+.sidebar { margin-bottom: 18px; }
 
 .sidebar-info {
   position: relative;
@@ -396,47 +390,10 @@ main {
   margin-top: 2px;
 }
 
-.info_more-btn {
-  position: absolute;
-  top: -15px;
-  right: -15px;
-  border-radius: 0 15px;
-  font-size: 13px;
-  color: var(--orange-yellow-crayola);
-  background: var(--border-gradient-onyx);
-  padding: 10px;
-  box-shadow: var(--shadow-2);
-  transition: var(--transition-1);
-  z-index: 1;
-}
-
-.info_more-btn::before {
-  content: "";
-  position: absolute;
-  inset: 1px;
-  border-radius: inherit;
-  background: var(--bg-gradient-jet);
-  transition: var(--transition-1);
-  z-index: -1;
-}
-
-.info_more-btn:hover,
-.info_more-btn:focus { background: var(--bg-gradient-yellow-1); }
-
-.info_more-btn:hover::before,
-.info_more-btn:focus::before { background: var(--bg-gradient-yellow-2); }
-
-.info_more-btn span { display: none; }
-
 .sidebar-info_more {
-  opacity: 0;
-  visibility: hidden;
-  transition: var(--transition-2);
-}
-
-.sidebar.active .sidebar-info_more {
-  opacity: 1;
-  visibility: visible;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--jet);
 }
 
 .contacts-list {
@@ -471,31 +428,43 @@ main {
 
 .contact-info address { font-style: normal; }
 
+/* Compact chip row of social links, always visible under the contacts */
 .social-list {
   display: flex;
-  justify-content: flex-start;
+  flex-wrap: wrap;
+  justify-content: center;
   align-items: center;
-  gap: 15px;
-  padding-bottom: 4px;
-  padding-left: 7px;
-}
-
-/* Always-visible social row (lives outside the collapsible sidebar drawer) */
-.social-list--always {
-  margin-top: 14px;
-  padding: 12px 0 0;
+  gap: 8px;
+  margin-top: 18px;
+  padding-top: 14px;
   border-top: 1px solid var(--jet);
 }
 
-.sidebar-info_more { margin-top: 14px; }
-
 .social-item .social-link {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  font-size: 17px;
   color: var(--light-gray-70);
-  font-size: 18px;
+  background: var(--surface-tint);
+  border: 1px solid var(--surface-border);
+  transition: var(--transition-1);
 }
 
+.social-item .social-link:hover,
+.social-item .social-link:focus-visible {
+  color: var(--orange-yellow-crayola);
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  transform: translateY(-2px);
+}
 
-.social-item .social-link:hover { color: var(--light-gray); }
+@media (prefers-reduced-motion: reduce) {
+  .social-item .social-link:hover,
+  .social-item .social-link:focus-visible { transform: none; }
+}
 
 
 
@@ -1444,12 +1413,7 @@ textarea.form-input::-webkit-resizer { display: none; }
    * #SIDEBAR
    */
 
-  .sidebar {
-    max-height: 232px;
-    margin-bottom: 30px;
-  }
-
-  .sidebar.active { max-height: 100%; }
+  .sidebar { margin-bottom: 30px; }
 
   .sidebar-info { gap: 25px; }
 
@@ -1460,19 +1424,6 @@ textarea.form-input::-webkit-resizer { display: none; }
   .info-content .name { margin-bottom: 15px; }
 
   .info-content .title { padding: 5px 18px; }
-
-  .info_more-btn {
-    top: -30px;
-    right: -30px;
-    padding: 10px 15px;
-  }
-
-  .info_more-btn span {
-    display: block;
-    font-size: var(--fs-8);
-  }
-
-  .info_more-btn ion-icon { display: none; }
 
   .separator { margin: 32px 0; }
 
@@ -1978,13 +1929,6 @@ textarea.form-input::-webkit-resizer { display: none; }
     text-align: center;
   }
 
-  .info_more-btn { display: none; }
-
-  .sidebar-info_more {
-    opacity: 1;
-    visibility: visible;
-  }
-
   .contacts-list { grid-template-columns: 1fr; }
 
   .contact-info :is(.contact-link) {
@@ -2002,8 +1946,6 @@ textarea.form-input::-webkit-resizer { display: none; }
     margin: 15px 0;
     opacity: 0;
   }
-
-  .social-list { justify-content: center; }
 
 
 
@@ -2334,15 +2276,6 @@ body::after {
   .navbar-link ion-icon {
     font-size: 18px;
   }
-}
-
-/* Sidebar Toggle Chevron Rotation */
-.info_more-btn ion-icon {
-  transition: transform 0.3s ease;
-}
-
-.sidebar.active .info_more-btn ion-icon {
-  transform: rotate(180deg);
 }
 
 /* Responsive Image Heights & Card Polish */
@@ -3308,46 +3241,7 @@ html[data-theme="light"] .project-modal-close { background: rgba(15, 23, 42, 0.5
           <p class="title">Web Developer<br><span class="title-sub">Aspiring Software Developer</span></p>
         </div>
 
-        <button class="info_more-btn" data-sidebar-btn>
-          <span>Show Contacts</span>
-
-          <ion-icon name="chevron-down"></ion-icon>
-        </button>
-
       </div>
-
-      <!-- Social links sit outside the drawer so they stay visible when it collapses -->
-      <ul class="social-list social-list--always">
-
-        <li class="social-item">
-          <a href="https://github.com/pravinga513" class="social-link" aria-label="GitHub">
-            <ion-icon name="logo-github"></ion-icon>
-          </a>
-        </li>
-        <li class="social-item">
-          <a href="https://www.linkedin.com/in/pravinga513" class="social-link" aria-label="LinkedIn">
-            <ion-icon name="logo-linkedin"></ion-icon>
-          </a>
-        </li>
-
-        <li class="social-item">
-          <a href="https://www.youtube.com/@Pravinga513" class="social-link" aria-label="YouTube">
-            <ion-icon name="logo-youtube"></ion-icon>
-          </a>
-        </li>
-
-        <li class="social-item">
-          <a href="https://instagram.com/pravinga513" class="social-link" aria-label="Instagram">
-            <ion-icon name="logo-instagram"></ion-icon>
-          </a>
-        </li>
-        <li class="social-item">
-          <a href="https://play.google.com/store/apps/dev?id=8375254045273886932" class="social-link" aria-label="Google Play">
-            <ion-icon name="logo-google-playstore"></ion-icon>
-          </a>
-        </li>
-
-      </ul>
 
       <div class="sidebar-info_more">
 
@@ -3425,6 +3319,37 @@ html[data-theme="light"] .project-modal-close { background: rgba(15, 23, 42, 0.5
 
         </ul>
 
+        <ul class="social-list">
+
+          <li class="social-item">
+            <a href="https://github.com/pravinga513" class="social-link" aria-label="GitHub" title="GitHub">
+              <ion-icon name="logo-github"></ion-icon>
+            </a>
+          </li>
+          <li class="social-item">
+            <a href="https://www.linkedin.com/in/pravinga513" class="social-link" aria-label="LinkedIn" title="LinkedIn">
+              <ion-icon name="logo-linkedin"></ion-icon>
+            </a>
+          </li>
+
+          <li class="social-item">
+            <a href="https://www.youtube.com/@Pravinga513" class="social-link" aria-label="YouTube" title="YouTube">
+              <ion-icon name="logo-youtube"></ion-icon>
+            </a>
+          </li>
+
+          <li class="social-item">
+            <a href="https://instagram.com/pravinga513" class="social-link" aria-label="Instagram" title="Instagram">
+              <ion-icon name="logo-instagram"></ion-icon>
+            </a>
+          </li>
+          <li class="social-item">
+            <a href="https://play.google.com/store/apps/dev?id=8375254045273886932" class="social-link" aria-label="Google Play" title="Google Play">
+              <ion-icon name="logo-google-playstore"></ion-icon>
+            </a>
+          </li>
+
+        </ul>
 
       </div>
 
@@ -4343,13 +4268,6 @@ html[data-theme="light"] .project-modal-close { background: rgba(15, 23, 42, 0.5
 // Element toggle function
 const elementToggleFunc = function (elem) { elem.classList.toggle("active"); };
 
-// Sidebar toggle for mobile
-const sidebar = document.querySelector("[data-sidebar]");
-const sidebarBtn = document.querySelector("[data-sidebar-btn]");
-if (sidebarBtn) {
-  sidebarBtn.addEventListener("click", function () { elementToggleFunc(sidebar); });
-}
-
 /* ---------- Portfolio content from content.js ---------- */
 /*
  * Projects are rendered from window.PORTFOLIO_DATA (content.js) so the page
@@ -4540,9 +4458,6 @@ function activatePage(rawName, options) {
   });
 
   document.title = pageTitles[name] || baseTitle;
-
-  // Auto-expand sidebar contacts when Contact is opened, collapse otherwise
-  if (sidebar) sidebar.classList.toggle("active", name === "contact");
 
   if (name === "about") playStats();
 
