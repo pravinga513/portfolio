@@ -343,46 +343,8 @@ main {
   #SIDEBAR
 \*-----------------------------------*/
 
-/* Contact details collapse; identity and social links always stay visible */
+/* Corner toggle for the contact details; identity and social links always stay visible */
 .sidebar { margin-bottom: 18px; }
-
-.sidebar-toggle {
-  width: 100%;
-  margin-top: 14px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 9px 12px;
-  border-radius: 10px;
-  border: 1px solid var(--surface-border);
-  background: var(--surface-tint);
-  color: var(--light-gray-70);
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  transition: var(--transition-1);
-}
-
-.sidebar-toggle:hover,
-.sidebar-toggle:focus-visible {
-  color: var(--orange-yellow-crayola);
-  background: var(--accent-soft);
-  border-color: var(--accent-border);
-}
-
-.sidebar-toggle ion-icon {
-  font-size: 16px;
-  transition: transform 0.3s ease;
-}
-
-.sidebar.active .sidebar-toggle ion-icon { transform: rotate(180deg); }
-
-.sidebar-toggle-label--open { display: none; }
-
-.sidebar.active .sidebar-toggle-label--closed { display: none; }
-
-.sidebar.active .sidebar-toggle-label--open { display: inline; }
 
 .sidebar-info {
   position: relative;
@@ -391,6 +353,44 @@ main {
   align-items: center;
   gap: 15px;
 }
+
+.info_more-btn {
+  position: absolute;
+  top: -15px;
+  right: -15px;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 0 15px;
+  font-size: 17px;
+  color: var(--orange-yellow-crayola);
+  background: var(--border-gradient-onyx);
+  padding: 0;
+  box-shadow: var(--shadow-2);
+  transition: var(--transition-1);
+  z-index: 1;
+}
+
+.info_more-btn::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: inherit;
+  background: var(--bg-gradient-jet);
+  transition: var(--transition-1);
+  z-index: -1;
+}
+
+.info_more-btn:hover,
+.info_more-btn:focus-visible { background: var(--bg-gradient-yellow-1); }
+
+.info_more-btn:hover::before,
+.info_more-btn:focus-visible::before { background: var(--bg-gradient-yellow-2); }
+
+.info_more-btn ion-icon { transition: transform 0.3s ease; }
+
+.sidebar.active .info_more-btn ion-icon { transform: rotate(180deg); }
 
 .avatar-box {
   background: var(--bg-gradient-onyx);
@@ -517,7 +517,7 @@ main {
   .social-item .social-link:focus-visible { transform: none; }
 
   .sidebar-info_more,
-  .sidebar-toggle ion-icon { transition: none; }
+  .info_more-btn ion-icon { transition: none; }
 }
 
 
@@ -1468,6 +1468,15 @@ textarea.form-input::-webkit-resizer { display: none; }
    */
 
   .sidebar { margin-bottom: 30px; }
+
+  .info_more-btn {
+    top: -30px;
+    right: -30px;
+    width: 40px;
+    height: 40px;
+    border-radius: 0 20px;
+    font-size: 19px;
+  }
 
   .sidebar-info { gap: 25px; }
 
@@ -3295,13 +3304,11 @@ html[data-theme="light"] .project-modal-close { background: rgba(15, 23, 42, 0.5
           <p class="title">Web Developer<br><span class="title-sub">Aspiring Software Developer</span></p>
         </div>
 
-      </div>
+        <button class="info_more-btn" type="button" data-sidebar-btn aria-expanded="false" aria-controls="sidebar-details" aria-label="Show contact details" title="Show contact details">
+          <ion-icon name="chevron-down" aria-hidden="true"></ion-icon>
+        </button>
 
-      <button class="sidebar-toggle" type="button" data-sidebar-btn aria-expanded="false" aria-controls="sidebar-details">
-        <span class="sidebar-toggle-label sidebar-toggle-label--closed">Contact details</span>
-        <span class="sidebar-toggle-label sidebar-toggle-label--open">Hide details</span>
-        <ion-icon name="chevron-down" aria-hidden="true"></ion-icon>
-      </button>
+      </div>
 
       <div class="sidebar-info_more" id="sidebar-details">
 
@@ -4334,7 +4341,10 @@ const sidebarBtn = document.querySelector("[data-sidebar-btn]");
 if (sidebar && sidebarBtn) {
   sidebarBtn.addEventListener("click", function () {
     const expanded = sidebar.classList.toggle("active");
+    const label = expanded ? "Hide contact details" : "Show contact details";
     sidebarBtn.setAttribute("aria-expanded", String(expanded));
+    sidebarBtn.setAttribute("aria-label", label);
+    sidebarBtn.setAttribute("title", label);
   });
 }
 
