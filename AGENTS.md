@@ -20,6 +20,7 @@ Personal portfolio of Pravin Gaikwad — a single self-contained page: `index.ht
 - Theme colors must go through the CSS custom properties in `:root` (dark) and `html[data-theme="light"]` (light). Do not hardcode colors in new rules.
 - Navigation is hash-based (`#about`, `#resume`, `#portfolio`, `#contact`) and driven by `data-nav-link` / `data-page` attributes.
 - The sidebar identity card stays on every page; on stacked layouts (under 1250px) its contact details fold open on About and Contact and collapse on Resume and Portfolio.
+- Project screenshots open in the built-in image viewer (`[data-image-viewer]`): the dialog hero has an expand button and any README image is clickable. Do not replace it with `window.open`.
 - Respect `prefers-reduced-motion` for any new animation.
 - Line endings: the repo stores CRLF; keep `core.autocrlf=false` locally so diffs stay clean.
 

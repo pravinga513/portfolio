@@ -3371,6 +3371,190 @@ html[data-theme="light"] .project-modal-close { background: rgba(15, 23, 42, 0.5
     padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
   }
 }
+
+/* ---------- Image viewer ---------- */
+/*
+ * Full-screen lightbox used by the project dialog: the hero screenshot, the
+ * README screenshots and any inline images open here so details such as UI
+ * labels or terminal output can be read at full size.
+ */
+.image-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 10001;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 10px;
+  padding: 14px;
+  background: rgba(8, 10, 15, 0.95);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  visibility: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--transition-1), visibility var(--transition-1);
+}
+
+.image-viewer.active {
+  visibility: visible;
+  pointer-events: auto;
+  opacity: 1;
+}
+
+.image-viewer-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 36px;
+}
+
+.image-viewer-caption {
+  flex: 1;
+  min-width: 0;
+  color: hsl(0, 0%, 96%);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.image-viewer-count {
+  flex-shrink: 0;
+  color: hsl(0, 0%, 76%);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.image-viewer-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  overflow: hidden;
+  touch-action: none;
+}
+
+.image-viewer-img {
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 8px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+  transform: translate3d(var(--viewer-x, 0px), var(--viewer-y, 0px), 0) scale(var(--viewer-zoom, 1));
+  transform-origin: center center;
+  transition: transform 0.2s ease;
+  cursor: zoom-in;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.image-viewer-img.is-zoomed { cursor: grab; }
+
+.image-viewer-img.is-dragging {
+  cursor: grabbing;
+  transition: none;
+}
+
+.image-viewer-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.image-viewer-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 38px;
+  height: 38px;
+  padding: 0 11px;
+  border-radius: 10px;
+  border: 1px solid hsla(0, 0%, 100%, 0.16);
+  background: hsla(0, 0%, 100%, 0.08);
+  color: hsl(0, 0%, 94%);
+  font-size: 12px;
+  font-weight: 500;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.image-viewer-btn:hover,
+.image-viewer-btn:focus-visible {
+  background: hsla(0, 0%, 100%, 0.16);
+  border-color: hsla(0, 0%, 100%, 0.32);
+}
+
+.image-viewer-btn ion-icon { font-size: 17px; }
+
+.image-viewer-btn[disabled] {
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.image-viewer-zoom-value {
+  min-width: 52px;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 580px) {
+  .image-viewer { padding: 20px 24px; }
+}
+
+@media (max-width: 579px) {
+  .image-viewer { padding: 12px 12px calc(12px + env(safe-area-inset-bottom, 0px)); }
+  .image-viewer-controls { gap: 6px; }
+  .image-viewer-btn { min-width: 34px; height: 34px; padding: 0 9px; }
+}
+
+/* Enlarge affordance on the project dialog hero */
+.project-modal-expand {
+  position: absolute;
+  top: 12px;
+  right: 58px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid hsla(0, 0%, 100%, 0.24);
+  background: rgba(0, 0, 0, 0.55);
+  color: hsl(0, 0%, 96%);
+  font-size: 17px;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.project-modal-expand:hover,
+.project-modal-expand:focus-visible {
+  background: rgba(0, 0, 0, 0.78);
+  border-color: hsla(0, 0%, 100%, 0.42);
+}
+
+.project-modal-hero img { cursor: zoom-in; }
+
+/* README screenshots behave like thumbnails */
+.project-readme-body img {
+  cursor: zoom-in;
+}
+
+.project-readme-body img:focus-visible {
+  outline: 2px solid var(--orange-yellow-crayola);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .image-viewer,
+  .image-viewer-img,
+  .image-viewer-btn,
+  .project-modal-expand { transition: none; }
+}
   </style>
 
   <!-- - google font link -->
@@ -4356,6 +4540,10 @@ html[data-theme="light"] .project-modal-close { background: rgba(15, 23, 42, 0.5
       <div class="project-modal-hero">
         <img data-project-modal-image src="" alt="">
 
+        <button class="project-modal-expand" type="button" data-project-modal-expand aria-label="View screenshot full size" title="View screenshot full size">
+          <ion-icon name="expand-outline"></ion-icon>
+        </button>
+
         <div class="project-modal-hero-scrim" aria-hidden="true"></div>
 
         <div class="project-modal-hero-info">
@@ -4407,6 +4595,58 @@ html[data-theme="light"] .project-modal-close { background: rgba(15, 23, 42, 0.5
         </div>
 
       </div>
+
+    </div>
+
+  </div>
+
+  <!-- #IMAGE VIEWER -->
+
+  <div class="image-viewer" data-image-viewer role="dialog" aria-modal="true" aria-label="Project image preview" aria-hidden="true">
+
+    <div class="image-viewer-header">
+
+      <p class="image-viewer-caption" data-viewer-caption></p>
+
+      <span class="image-viewer-count" data-viewer-count></span>
+
+      <button class="image-viewer-btn" type="button" data-viewer-close aria-label="Close image viewer" title="Close image viewer">
+        <ion-icon name="close-outline"></ion-icon>
+      </button>
+
+    </div>
+
+    <div class="image-viewer-stage" data-viewer-stage>
+
+      <img class="image-viewer-img" data-viewer-image src="" alt="">
+
+    </div>
+
+    <div class="image-viewer-controls">
+
+      <button class="image-viewer-btn" type="button" data-viewer-prev aria-label="Previous image" title="Previous image">
+        <ion-icon name="chevron-back-outline"></ion-icon>
+      </button>
+
+      <button class="image-viewer-btn" type="button" data-viewer-zoom-out aria-label="Zoom out" title="Zoom out">
+        <ion-icon name="remove-outline"></ion-icon>
+      </button>
+
+      <button class="image-viewer-btn image-viewer-zoom-value" type="button" data-viewer-reset aria-label="Reset zoom" title="Reset zoom">
+        <span data-viewer-zoom-label>100%</span>
+      </button>
+
+      <button class="image-viewer-btn" type="button" data-viewer-zoom-in aria-label="Zoom in" title="Zoom in">
+        <ion-icon name="add-outline"></ion-icon>
+      </button>
+
+      <button class="image-viewer-btn" type="button" data-viewer-next aria-label="Next image" title="Next image">
+        <ion-icon name="chevron-forward-outline"></ion-icon>
+      </button>
+
+      <a class="image-viewer-btn" data-viewer-open target="_blank" rel="noopener noreferrer" aria-label="Open image in a new tab" title="Open image in a new tab">
+        <ion-icon name="open-outline"></ion-icon>
+      </a>
 
     </div>
 
@@ -4797,6 +5037,327 @@ function closeProjectModal() {
   lastFocusedElement = null;
 }
 
+/* ---------- Project image viewer ---------- */
+/*
+ * Screenshots in the project dialog (the hero image and every README image)
+ * open in a full-screen viewer so small UI details can be read at full size.
+ * Zoom with the buttons, the mouse wheel or a double click; drag to pan while
+ * zoomed in.
+ */
+const imageViewer = document.querySelector("[data-image-viewer]");
+const viewerImage = imageViewer ? imageViewer.querySelector("[data-viewer-image]") : null;
+const viewerStage = imageViewer ? imageViewer.querySelector("[data-viewer-stage]") : null;
+const viewerCaption = imageViewer ? imageViewer.querySelector("[data-viewer-caption]") : null;
+const viewerCount = imageViewer ? imageViewer.querySelector("[data-viewer-count]") : null;
+const viewerZoomLabel = imageViewer ? imageViewer.querySelector("[data-viewer-zoom-label]") : null;
+const viewerOpenLink = imageViewer ? imageViewer.querySelector("[data-viewer-open]") : null;
+const viewerPrevBtn = imageViewer ? imageViewer.querySelector("[data-viewer-prev]") : null;
+const viewerNextBtn = imageViewer ? imageViewer.querySelector("[data-viewer-next]") : null;
+const viewerZoomInBtn = imageViewer ? imageViewer.querySelector("[data-viewer-zoom-in]") : null;
+const viewerZoomOutBtn = imageViewer ? imageViewer.querySelector("[data-viewer-zoom-out]") : null;
+
+const VIEWER_MIN_ZOOM = 1;
+const VIEWER_MAX_ZOOM = 4;
+const VIEWER_ZOOM_STEP = 0.5;
+let viewerFiles = [];
+let viewerPosition = 0;
+let viewerZoom = 1;
+let viewerOffset = { x: 0, y: 0 };
+let viewerFocusBefore = null;
+let viewerDrag = null;
+
+function paintViewerTransform() {
+  if (!viewerImage) return;
+
+  viewerImage.style.setProperty("--viewer-zoom", String(viewerZoom));
+  viewerImage.style.setProperty("--viewer-x", viewerOffset.x + "px");
+  viewerImage.style.setProperty("--viewer-y", viewerOffset.y + "px");
+  viewerImage.classList.toggle("is-zoomed", viewerZoom > 1);
+
+  if (viewerZoomLabel) viewerZoomLabel.textContent = Math.round(viewerZoom * 100) + "%";
+  if (viewerZoomInBtn) viewerZoomInBtn.disabled = viewerZoom >= VIEWER_MAX_ZOOM;
+  if (viewerZoomOutBtn) viewerZoomOutBtn.disabled = viewerZoom <= VIEWER_MIN_ZOOM;
+}
+
+function setViewerZoom(next, instant) {
+  const zoom = Math.min(VIEWER_MAX_ZOOM, Math.max(VIEWER_MIN_ZOOM, next));
+
+  if (zoom === viewerZoom) return;
+
+  viewerZoom = zoom;
+  if (viewerZoom === VIEWER_MIN_ZOOM) viewerOffset = { x: 0, y: 0 };
+
+  if (instant && viewerImage) {
+    viewerImage.style.transition = "none";
+    paintViewerTransform();
+    // Force a frame so the next transform animates again
+    void viewerImage.offsetWidth;
+    viewerImage.style.transition = "";
+    return;
+  }
+
+  paintViewerTransform();
+}
+
+function showViewerImage(index) {
+  if (!viewerFiles.length || !viewerImage) return;
+
+  viewerPosition = Math.min(viewerFiles.length - 1, Math.max(0, index));
+  const file = viewerFiles[viewerPosition];
+
+  viewerImage.src = file.src;
+  viewerImage.alt = file.alt || "";
+
+  if (viewerCaption) viewerCaption.textContent = file.caption || file.alt || "Project image";
+  if (viewerCount) viewerCount.textContent = viewerFiles.length > 1 ? viewerPosition + 1 + " / " + viewerFiles.length : "";
+  if (viewerOpenLink) viewerOpenLink.href = file.src;
+  if (viewerPrevBtn) viewerPrevBtn.disabled = viewerPosition === 0;
+  if (viewerNextBtn) viewerNextBtn.disabled = viewerPosition === viewerFiles.length - 1;
+
+  viewerZoom = 1;
+  viewerOffset = { x: 0, y: 0 };
+  paintViewerTransform();
+}
+
+function stepViewer(direction) {
+  if (viewerFiles.length < 2) return;
+  showViewerImage(viewerPosition + direction);
+}
+
+function openImageViewer(files, index) {
+  if (!imageViewer || !files.length) return;
+
+  viewerFiles = files;
+  viewerFocusBefore = document.activeElement;
+
+  showViewerImage(index);
+  imageViewer.classList.add("active");
+  imageViewer.setAttribute("aria-hidden", "false");
+  document.body.classList.add("modal-open");
+
+  const closeBtn = imageViewer.querySelector("[data-viewer-close]");
+  if (closeBtn) closeBtn.focus();
+}
+
+function closeImageViewer() {
+  if (!imageViewer || !imageViewer.classList.contains("active")) return;
+
+  imageViewer.classList.remove("active");
+  imageViewer.setAttribute("aria-hidden", "true");
+
+  // The project dialog underneath may still need the page locked
+  if (!projectModal || !projectModal.classList.contains("active")) {
+    document.body.classList.remove("modal-open");
+  }
+
+  viewerFiles = [];
+  viewerDrag = null;
+
+  if (viewerFocusBefore && typeof viewerFocusBefore.focus === "function") {
+    viewerFocusBefore.focus();
+  }
+  viewerFocusBefore = null;
+}
+
+function projectImageFiles() {
+  const files = [];
+
+  if (!projectModal) return files;
+
+  const hero = projectModal.querySelector("[data-project-modal-image]");
+  if (hero && hero.getAttribute("src")) {
+    const title = projectModal.querySelector("[data-project-modal-title]");
+    files.push({ src: hero.src, alt: hero.alt, caption: title ? title.textContent : "" });
+  }
+
+  const readmeBody = projectModal.querySelector("[data-project-modal-readme-body]");
+  if (readmeBody) {
+    readmeBody.querySelectorAll("img").forEach(function (img) {
+      files.push({ src: img.src, alt: img.alt, caption: img.alt });
+    });
+  }
+
+  return files;
+}
+
+function openViewerFor(image) {
+  if (!image) return;
+
+  const files = projectImageFiles();
+  const src = image.currentSrc || image.src;
+  const index = files.findIndex(function (file) { return file.src === src; });
+
+  openImageViewer(files, index === -1 ? 0 : index);
+}
+
+if (projectModal && imageViewer) {
+  const heroImage = projectModal.querySelector("[data-project-modal-image]");
+  const expandBtn = projectModal.querySelector("[data-project-modal-expand]");
+  const readmeBody = projectModal.querySelector("[data-project-modal-readme-body]");
+
+  if (heroImage) {
+    heroImage.addEventListener("click", function () { openViewerFor(heroImage); });
+  }
+
+  if (expandBtn) {
+    expandBtn.addEventListener("click", function () { openViewerFor(heroImage); });
+  }
+
+  if (readmeBody) {
+    readmeBody.addEventListener("click", function (event) {
+      const image = event.target.closest("img");
+      if (image) openViewerFor(image);
+    });
+
+    readmeBody.addEventListener("keydown", function (event) {
+      if (event.key !== "Enter" && event.key !== " ") return;
+
+      const image = event.target.closest("img");
+      if (!image) return;
+
+      event.preventDefault();
+      openViewerFor(image);
+    });
+  }
+}
+
+if (imageViewer) {
+  imageViewer.querySelectorAll("[data-viewer-close]").forEach(function (btn) {
+    btn.addEventListener("click", closeImageViewer);
+  });
+
+  imageViewer.addEventListener("click", function (event) {
+    // Clicking the backdrop or the empty stage closes, clicking the image does not
+    if (event.target === imageViewer || event.target === viewerStage) closeImageViewer();
+  });
+
+  imageViewer.querySelector("[data-viewer-reset]").addEventListener("click", function () {
+    setViewerZoom(VIEWER_MIN_ZOOM);
+  });
+
+  if (viewerZoomInBtn) {
+    viewerZoomInBtn.addEventListener("click", function () { setViewerZoom(viewerZoom + VIEWER_ZOOM_STEP); });
+  }
+
+  if (viewerZoomOutBtn) {
+    viewerZoomOutBtn.addEventListener("click", function () { setViewerZoom(viewerZoom - VIEWER_ZOOM_STEP); });
+  }
+
+  if (viewerPrevBtn) {
+    viewerPrevBtn.addEventListener("click", function () { stepViewer(-1); });
+  }
+
+  if (viewerNextBtn) {
+    viewerNextBtn.addEventListener("click", function () { stepViewer(1); });
+  }
+
+  if (viewerStage) {
+    viewerStage.addEventListener("wheel", function (event) {
+      if (!imageViewer.classList.contains("active")) return;
+
+      event.preventDefault();
+      setViewerZoom(viewerZoom + (event.deltaY < 0 ? VIEWER_ZOOM_STEP : -VIEWER_ZOOM_STEP));
+    }, { passive: false });
+  }
+
+  if (viewerImage) {
+    viewerImage.addEventListener("dblclick", function () {
+      setViewerZoom(viewerZoom > 1 ? VIEWER_MIN_ZOOM : 2);
+    });
+
+    viewerImage.addEventListener("pointerdown", function (event) {
+      if (viewerZoom <= 1 || event.button !== 0) return;
+
+      viewerDrag = {
+        id: event.pointerId,
+        startX: event.clientX - viewerOffset.x,
+        startY: event.clientY - viewerOffset.y
+      };
+
+      viewerImage.setPointerCapture(event.pointerId);
+      viewerImage.classList.add("is-dragging");
+    });
+
+    viewerImage.addEventListener("pointermove", function (event) {
+      if (!viewerDrag || event.pointerId !== viewerDrag.id) return;
+
+      viewerOffset = {
+        x: event.clientX - viewerDrag.startX,
+        y: event.clientY - viewerDrag.startY
+      };
+      paintViewerTransform();
+    });
+
+    ["pointerup", "pointercancel", "lostpointercapture"].forEach(function (type) {
+      viewerImage.addEventListener(type, function () {
+        viewerDrag = null;
+        viewerImage.classList.remove("is-dragging");
+      });
+    });
+  }
+
+  document.addEventListener("keydown", function (event) {
+    if (!imageViewer.classList.contains("active")) return;
+
+    // The viewer owns the keyboard while it is open (the dialog underneath listens too)
+    event.stopImmediatePropagation();
+
+    if (event.key === "Escape") {
+      event.preventDefault();
+      closeImageViewer();
+      return;
+    }
+
+    if (event.key === "+" || event.key === "=") {
+      event.preventDefault();
+      setViewerZoom(viewerZoom + VIEWER_ZOOM_STEP);
+      return;
+    }
+
+    if (event.key === "-") {
+      event.preventDefault();
+      setViewerZoom(viewerZoom - VIEWER_ZOOM_STEP);
+      return;
+    }
+
+    if (event.key === "0") {
+      event.preventDefault();
+      setViewerZoom(VIEWER_MIN_ZOOM);
+      return;
+    }
+
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      stepViewer(-1);
+      return;
+    }
+
+    if (event.key === "ArrowRight") {
+      event.preventDefault();
+      stepViewer(1);
+      return;
+    }
+
+    if (event.key !== "Tab") return;
+
+    const focusables = imageViewer.querySelectorAll(
+      'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+    );
+    if (!focusables.length) return;
+
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
+}
+
 /* ---------- GitHub README inside the project modal ---------- */
 /*
  * Any project can point at a repository — add `repo: { slug: "user/name", branch: "main" }`
@@ -4836,7 +5397,7 @@ function renderInlineMarkdown(text, repo) {
 
   // Images first, so the link rule below cannot swallow them.
   output = output.replace(/!\[([^\]]*)\]\(([^)\s]+)(?:\s+&quot;[^&]*&quot;)?\)/g, function (match, alt, src) {
-    return '<img src="' + escapeAttribute(resolveReadmePath(src, repo, "image")) + '" alt="' + escapeAttribute(alt) + '" loading="lazy">';
+    return '<img src="' + escapeAttribute(resolveReadmePath(src, repo, "image")) + '" alt="' + escapeAttribute(alt) + '" tabindex="0" loading="lazy">';
   });
 
   // Inline code is stashed so emphasis rules cannot touch it.
@@ -5205,6 +5766,9 @@ if (projectModal) {
   });
 
   document.addEventListener("keydown", function (event) {
+    // The image viewer sits on top and handles its own keys
+    if (imageViewer && imageViewer.classList.contains("active")) return;
+
     if (event.key === "Escape" && projectModal.classList.contains("active")) {
       closeProjectModal();
     }
@@ -5212,6 +5776,7 @@ if (projectModal) {
 
   document.addEventListener("keydown", function (event) {
     if (event.key !== "Tab" || !projectModal.classList.contains("active")) return;
+    if (imageViewer && imageViewer.classList.contains("active")) return;
 
     const focusables = projectModal.querySelectorAll(
       'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
