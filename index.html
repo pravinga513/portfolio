@@ -343,8 +343,46 @@ main {
   #SIDEBAR
 \*-----------------------------------*/
 
-/* The sidebar is a single always-open card: no show/hide drawer, no button. */
+/* Contact details collapse; identity and social links always stay visible */
 .sidebar { margin-bottom: 18px; }
+
+.sidebar-toggle {
+  width: 100%;
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--surface-border);
+  background: var(--surface-tint);
+  color: var(--light-gray-70);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  transition: var(--transition-1);
+}
+
+.sidebar-toggle:hover,
+.sidebar-toggle:focus-visible {
+  color: var(--orange-yellow-crayola);
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+}
+
+.sidebar-toggle ion-icon {
+  font-size: 16px;
+  transition: transform 0.3s ease;
+}
+
+.sidebar.active .sidebar-toggle ion-icon { transform: rotate(180deg); }
+
+.sidebar-toggle-label--open { display: none; }
+
+.sidebar.active .sidebar-toggle-label--closed { display: none; }
+
+.sidebar.active .sidebar-toggle-label--open { display: inline; }
 
 .sidebar-info {
   position: relative;
@@ -391,9 +429,22 @@ main {
 }
 
 .sidebar-info_more {
+  max-height: 0;
+  margin-top: 0;
+  padding-top: 0;
+  overflow: hidden;
+  opacity: 0;
+  border-top: 1px solid transparent;
+  transition: max-height 0.35s ease, margin-top 0.35s ease, padding-top 0.35s ease,
+    opacity 0.25s ease, border-color 0.25s ease;
+}
+
+.sidebar.active .sidebar-info_more {
+  max-height: 520px;
   margin-top: 16px;
   padding-top: 16px;
-  border-top: 1px solid var(--jet);
+  opacity: 1;
+  border-top-color: var(--jet);
 }
 
 .contacts-list {
@@ -464,6 +515,9 @@ main {
 @media (prefers-reduced-motion: reduce) {
   .social-item .social-link:hover,
   .social-item .social-link:focus-visible { transform: none; }
+
+  .sidebar-info_more,
+  .sidebar-toggle ion-icon { transition: none; }
 }
 
 
@@ -3243,7 +3297,13 @@ html[data-theme="light"] .project-modal-close { background: rgba(15, 23, 42, 0.5
 
       </div>
 
-      <div class="sidebar-info_more">
+      <button class="sidebar-toggle" type="button" data-sidebar-btn aria-expanded="false" aria-controls="sidebar-details">
+        <span class="sidebar-toggle-label sidebar-toggle-label--closed">Contact details</span>
+        <span class="sidebar-toggle-label sidebar-toggle-label--open">Hide details</span>
+        <ion-icon name="chevron-down" aria-hidden="true"></ion-icon>
+      </button>
+
+      <div class="sidebar-info_more" id="sidebar-details">
 
         <ul class="contacts-list">
 
@@ -3319,39 +3379,39 @@ html[data-theme="light"] .project-modal-close { background: rgba(15, 23, 42, 0.5
 
         </ul>
 
-        <ul class="social-list">
-
-          <li class="social-item">
-            <a href="https://github.com/pravinga513" class="social-link" aria-label="GitHub" title="GitHub">
-              <ion-icon name="logo-github"></ion-icon>
-            </a>
-          </li>
-          <li class="social-item">
-            <a href="https://www.linkedin.com/in/pravinga513" class="social-link" aria-label="LinkedIn" title="LinkedIn">
-              <ion-icon name="logo-linkedin"></ion-icon>
-            </a>
-          </li>
-
-          <li class="social-item">
-            <a href="https://www.youtube.com/@Pravinga513" class="social-link" aria-label="YouTube" title="YouTube">
-              <ion-icon name="logo-youtube"></ion-icon>
-            </a>
-          </li>
-
-          <li class="social-item">
-            <a href="https://instagram.com/pravinga513" class="social-link" aria-label="Instagram" title="Instagram">
-              <ion-icon name="logo-instagram"></ion-icon>
-            </a>
-          </li>
-          <li class="social-item">
-            <a href="https://play.google.com/store/apps/dev?id=8375254045273886932" class="social-link" aria-label="Google Play" title="Google Play">
-              <ion-icon name="logo-google-playstore"></ion-icon>
-            </a>
-          </li>
-
-        </ul>
-
       </div>
+
+      <ul class="social-list">
+
+        <li class="social-item">
+          <a href="https://github.com/pravinga513" class="social-link" aria-label="GitHub" title="GitHub">
+            <ion-icon name="logo-github"></ion-icon>
+          </a>
+        </li>
+        <li class="social-item">
+          <a href="https://www.linkedin.com/in/pravinga513" class="social-link" aria-label="LinkedIn" title="LinkedIn">
+            <ion-icon name="logo-linkedin"></ion-icon>
+          </a>
+        </li>
+
+        <li class="social-item">
+          <a href="https://www.youtube.com/@Pravinga513" class="social-link" aria-label="YouTube" title="YouTube">
+            <ion-icon name="logo-youtube"></ion-icon>
+          </a>
+        </li>
+
+        <li class="social-item">
+          <a href="https://instagram.com/pravinga513" class="social-link" aria-label="Instagram" title="Instagram">
+            <ion-icon name="logo-instagram"></ion-icon>
+          </a>
+        </li>
+        <li class="social-item">
+          <a href="https://play.google.com/store/apps/dev?id=8375254045273886932" class="social-link" aria-label="Google Play" title="Google Play">
+            <ion-icon name="logo-google-playstore"></ion-icon>
+          </a>
+        </li>
+
+      </ul>
 
     </aside>
 
@@ -4267,6 +4327,16 @@ html[data-theme="light"] .project-modal-close { background: rgba(15, 23, 42, 0.5
 <script>
 // Element toggle function
 const elementToggleFunc = function (elem) { elem.classList.toggle("active"); };
+
+// Collapse/expand the contact details panel; identity and socials stay visible
+const sidebar = document.querySelector("[data-sidebar]");
+const sidebarBtn = document.querySelector("[data-sidebar-btn]");
+if (sidebar && sidebarBtn) {
+  sidebarBtn.addEventListener("click", function () {
+    const expanded = sidebar.classList.toggle("active");
+    sidebarBtn.setAttribute("aria-expanded", String(expanded));
+  });
+}
 
 /* ---------- Portfolio content from content.js ---------- */
 /*
