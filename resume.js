@@ -6,82 +6,41 @@ window.RESUME_DATA = {
       "label": "Web Developer",
       "icon": "code-slash-outline",
       "role": "Web Developer",
-      "summary": "B.Com (Computer Applications) student with hands-on experience building responsive web apps using JavaScript, PHP, HTML, CSS and SQL — including API integrations, browser notifications and data-driven workflows.",
+      "summary": "B.Com (Computer Applications) student who builds responsive web apps with JavaScript, PHP, HTML and CSS — covering API integrations, browser notifications and data-driven workflows.",
       "pdf": "assets/resumes/Pravin_Gaikwad_Web_Developer_Resume.pdf",
       "pdfLabel": "Download web résumé",
-      "projectsLabel": "Projects",
+      "projectsLabel": "View projects",
+      "projectsFilter": "Web development",
       "skills": [
         {
           "icon": "code-slash-outline",
-          "title": "Web Development",
-          "tags": "HTML5 · CSS3 · Responsive design · Tailwind · Bootstrap",
+          "title": "Frontend",
+          "tags": "HTML5 · CSS3 · Responsive · Tailwind · Bootstrap",
           "level": 88
         },
         {
           "icon": "logo-javascript",
           "title": "JavaScript",
-          "tags": "DOM · browser storage · PWA · app logic",
+          "tags": "DOM · PWA · browser storage",
           "level": 84
         },
         {
           "icon": "git-network-outline",
           "title": "PHP & APIs",
-          "tags": "PHP · API integration · Google Apps Script · Sheets",
+          "tags": "PHP · Google Apps Script · Google Sheets",
           "level": 78
         },
         {
-          "icon": "server-outline",
-          "title": "Data & Storage",
-          "tags": "SQL · Firebase · IndexedDB · localStorage",
-          "level": 75
-        },
-        {
           "icon": "notifications-outline",
-          "title": "Notifications & Realtime",
-          "tags": "OneSignal push · WebRTC",
+          "title": "Realtime & Push",
+          "tags": "OneSignal notifications · WebRTC",
           "level": 68
-        },
-        {
-          "icon": "git-branch-outline",
-          "title": "Git & Deployment",
-          "tags": "Git · GitHub · GitHub Pages",
-          "level": 72
         },
         {
           "icon": "color-palette-outline",
           "title": "Design Tools",
           "tags": "Photoshop · Illustrator · Canva",
           "level": 80
-        }
-      ],
-      "projects": [
-        {
-          "tag": "PWA",
-          "title": "PrOS — Personal Operating System",
-          "summary": "Modular productivity application/PWA with browser storage and Firebase for data persistence and cloud synchronisation.",
-          "tech": "JavaScript · PWA · Firebase · IndexedDB",
-          "url": ""
-        },
-        {
-          "tag": "Web",
-          "title": "Class Timetable & Event Reminder",
-          "summary": "College schedule and event app that reads Google Sheets as its data source and sends OneSignal browser push notifications.",
-          "tech": "HTML · CSS · JavaScript · Google Apps Script · OneSignal",
-          "url": "https://smj.pg513.in"
-        },
-        {
-          "tag": "Web",
-          "title": "Glaims — Free Game Discovery",
-          "summary": "Gaming site that surfaces free game claim offers across platforms and keeps news updated from external feeds.",
-          "tech": "JavaScript · GamerPower API · IGN RSS",
-          "url": "https://glaims.pg513.in"
-        },
-        {
-          "tag": "WebRTC",
-          "title": "WebRTC Voicechat",
-          "summary": "Browser-based peer-to-peer voice communication platform for direct calls without plugins.",
-          "tech": "JavaScript · WebRTC · peer-to-peer",
-          "url": "https://mcvc.pg513.in"
         }
       ]
     },
@@ -90,89 +49,41 @@ window.RESUME_DATA = {
       "label": "Software Developer",
       "icon": "terminal-outline",
       "role": "Aspiring Software Developer",
-      "summary": "B.Com (Computer Applications) student building web apps, desktop software and game-based tools with JavaScript, PHP, SQL, C/C++, Java and Python — covering data storage, API integration and application workflows.",
+      "summary": "B.Com (Computer Applications) student building desktop software and game tools with Java, C/C++ and Python — with project work in data storage, application workflows and API integration.",
       "pdf": "assets/resumes/Pravin_Gaikwad_Software_Developer_Resume.pdf",
       "pdfLabel": "Download software résumé",
-      "projectsLabel": "Selected Projects",
+      "projectsLabel": "View projects",
+      "projectsFilter": "Applications",
       "skills": [
         {
-          "icon": "code-slash-outline",
+          "icon": "terminal-outline",
           "title": "Programming",
-          "tags": "JavaScript · PHP · SQL · C · C++",
-          "level": 82
+          "tags": "Java · C · C++ · Python (learning)",
+          "level": 72
         },
         {
           "icon": "desktop-outline",
-          "title": "Java & Desktop",
+          "title": "Desktop Applications",
           "tags": "JavaFX · Hibernate · SQLite",
           "level": 70
         },
         {
           "icon": "server-outline",
-          "title": "Databases & Data",
-          "tags": "SQLite · Firebase · IndexedDB · localStorage",
+          "title": "Databases",
+          "tags": "SQL · schema design · queries",
           "level": 76
-        },
-        {
-          "icon": "git-network-outline",
-          "title": "APIs & Integration",
-          "tags": "REST · Google Apps Script · OneSignal · WebRTC",
-          "level": 72
-        },
-        {
-          "icon": "globe-outline",
-          "title": "Web Foundations",
-          "tags": "HTML5 · CSS3 · Tailwind · Bootstrap",
-          "level": 82
         },
         {
           "icon": "game-controller-outline",
           "title": "Game Development",
-          "tags": "GDevelop · Godot (learning)",
+          "tags": "GDevelop · Godot (learning) · game logic",
           "level": 65
         },
         {
-          "icon": "school-outline",
-          "title": "Currently Learning",
-          "tags": "Java · Python",
-          "level": 50
-        }
-      ],
-      "projects": [
-        {
-          "tag": "Desktop",
-          "title": "DV ONE — Aviation Institute Management",
-          "summary": "Java desktop application for academy operations, student records and administrative workflows.",
-          "tech": "Java · JavaFX · SQLite · Hibernate",
-          "url": ""
-        },
-        {
-          "tag": "PWA",
-          "title": "PrOS — Personal Operating System",
-          "summary": "Modular productivity application/PWA with browser storage and Firebase for data persistence and cloud synchronisation.",
-          "tech": "JavaScript · PWA · Firebase · IndexedDB",
-          "url": ""
-        },
-        {
-          "tag": "Web",
-          "title": "Class Timetable & Event Reminder",
-          "summary": "College schedule and event app that reads Google Sheets as its data source and sends OneSignal browser push notifications.",
-          "tech": "HTML · CSS · JavaScript · Google Apps Script · OneSignal",
-          "url": "https://smj.pg513.in"
-        },
-        {
-          "tag": "Web",
-          "title": "Glaims — Free Game Discovery",
-          "summary": "Gaming site that surfaces free game claim offers across platforms and keeps news updated from external feeds.",
-          "tech": "JavaScript · GamerPower API · IGN RSS",
-          "url": "https://glaims.pg513.in"
-        },
-        {
-          "tag": "WebRTC",
-          "title": "WebRTC Voicechat",
-          "summary": "Browser-based peer-to-peer voice communication platform for direct calls without plugins.",
-          "tech": "JavaScript · WebRTC",
-          "url": "https://mcvc.pg513.in"
+          "icon": "git-branch-outline",
+          "title": "Git & Tooling",
+          "tags": "Git · GitHub · debugging",
+          "level": 74
         }
       ]
     }

@@ -116,25 +116,26 @@ window.RESUME_DATA = {
       "summary": "Two or three sentences.",
       "pdf": "assets/resumes/Pravin_Gaikwad_Web_Developer_Resume.pdf",
       "pdfLabel": "Download web résumé",    // button label + aria-label
-      "projectsLabel": "Projects",          // heading above the project list
+      "projectsLabel": "View projects",     // label of the portfolio shortcut
+      "projectsFilter": "Web development",  // filter applied on the Portfolio page
       "skills": [
-        { "icon": "code-slash-outline", "title": "Web Development",
+        { "icon": "code-slash-outline", "title": "Frontend",
           "tags": "HTML5 · CSS3 · Tailwind", "level": 88 }
-      ],
-      "projects": [
-        { "tag": "PWA", "title": "PrOS — Personal Operating System",
-          "summary": "…", "tech": "JavaScript · PWA · Firebase",
-          "url": "https://example.com" }
       ]
     }
   ]
 };
 ```
 
-- A variant swaps the role, summary, skills list, project list and PDF link; the shared
-  sections (education, experience, achievements) stay in `index.html` and never change.
+- A variant swaps the role, summary, skills list, PDF link and the portfolio shortcut;
+  the shared sections (education, experience, achievements) stay in `index.html` and
+  never change.
+- Each variant has its own skill set on purpose — the two resumes are split by what
+  the role actually uses, so the lists should not overlap.
 - `level` is 0–100 and drives both the percentage and the progress bar width.
-- A project without `url` renders as plain text; with `url` the title becomes a link.
+- "View projects" does not list projects on the resume. It navigates to `#portfolio`
+  and applies `projectsFilter` (one of the `filter` values in `content.js`, e.g.
+  `Applications`, `Web development`). Leave `projectsFilter` out to hide the shortcut.
 - The chosen variant is remembered in `localStorage` under `resumeVariant`; the picker
   falls back to `default` if that id no longer exists.
 - PDFs sit in `assets/resumes/` so the `download` link works on `file://`, on GitHub

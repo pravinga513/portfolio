@@ -2575,6 +2575,13 @@ body::after {
 
 .resume-facts a:hover { color: var(--white-2); }
 
+.resume-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
 .resume-download-btn {
   display: inline-flex;
   align-items: center;
@@ -2596,6 +2603,39 @@ body::after {
   border-color: var(--orange-yellow-crayola);
   transform: none;
   box-shadow: none;
+}
+
+.resume-projects-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--surface-border);
+  background: none;
+  color: var(--light-gray);
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: var(--transition-1);
+}
+
+.resume-projects-link ion-icon {
+  font-size: 13px;
+  transition: var(--transition-1);
+}
+
+.resume-projects-link:hover {
+  border-color: var(--accent-border);
+  color: var(--orange-yellow-crayola);
+}
+
+.resume-projects-link:hover ion-icon { transform: translateX(2px); }
+
+.resume-projects-link[hidden] { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .resume-projects-link:hover ion-icon { transform: none; }
 }
 
 /* Resume sections: header rule + compact entry cards */
@@ -2696,16 +2736,6 @@ body::after {
   color: var(--light-gray);
   font-size: 12.5px;
   line-height: 1.6;
-}
-
-.resume .timeline-tech {
-  grid-column: 2;
-  grid-row: 3;
-  margin-top: 4px;
-  color: var(--orange-yellow-crayola);
-  font-size: 10.5px;
-  font-weight: 500;
-  line-height: 1.5;
 }
 
 @media (max-width: 579px) {
@@ -3883,25 +3913,18 @@ html[data-theme="light"] .project-modal-close { background: rgba(15, 23, 42, 0.5
               </li>
             </ul>
 
-            <a href="assets/resumes/Pravin_Gaikwad_Web_Developer_Resume.pdf" download class="resume-download-btn" data-resume-download>
-              <ion-icon name="download-outline"></ion-icon>
-              <span data-resume-download-label>Download web résumé</span>
-            </a>
-          </div>
+            <div class="resume-hero-actions">
+              <a href="assets/resumes/Pravin_Gaikwad_Web_Developer_Resume.pdf" download class="resume-download-btn" data-resume-download>
+                <ion-icon name="download-outline"></ion-icon>
+                <span data-resume-download-label>Download web résumé</span>
+              </a>
 
-        </section>
-
-        <section class="timeline" data-resume-projects-section hidden>
-
-          <div class="title-wrapper">
-            <div class="icon-box">
-              <ion-icon name="layers-outline"></ion-icon>
+              <a href="#portfolio" class="resume-projects-link" data-resume-projects-link>
+                <span data-resume-projects-label>View projects</span>
+                <ion-icon name="arrow-forward-outline"></ion-icon>
+              </a>
             </div>
-
-            <h3 class="h3" data-resume-projects-title>Projects</h3>
           </div>
-
-          <ol class="timeline-list" data-resume-projects></ol>
 
         </section>
 
@@ -5258,8 +5281,9 @@ if (form && formInputs.length && formBtn) {
 
 /* ---------- Resume versions (resume.js) ---------- */
 /*
- * Each variant supplies its own role, summary, skills, projects and PDF.
- * Shared sections (education, experience, achievements) stay in the markup.
+ * Each variant supplies its own role, summary, skills and PDF, plus the
+ * portfolio filter its "View projects" link should open. Shared sections
+ * (education, experience, achievements) stay in the markup.
  */
 (function () {
   const data = window.RESUME_DATA;
@@ -5271,11 +5295,11 @@ if (form && formInputs.length && formBtn) {
   const summaryEl = document.querySelector("[data-resume-summary]");
   const downloadEl = document.querySelector("[data-resume-download]");
   const downloadLabel = document.querySelector("[data-resume-download-label]");
-  const projectsSection = document.querySelector("[data-resume-projects-section]");
-  const projectsTitle = document.querySelector("[data-resume-projects-title]");
-  const projectsList = document.querySelector("[data-resume-projects]");
+  const projectsLink = document.querySelector("[data-resume-projects-link]");
+  const projectsLabel = document.querySelector("[data-resume-projects-label]");
   const skillsList = document.querySelector("[data-resume-skills]");
   const storageKey = "resumeVariant";
+  let activeFilter = "";
 
   function skillMarkup(skill) {
     const level = Math.max(0, Math.min(100, Number(skill.level) || 0));
@@ -5297,22 +5321,6 @@ if (form && formInputs.length && formBtn) {
     );
   }
 
-  function projectMarkup(project) {
-    const title = project.url
-      ? '<a href="' + escapeAttribute(project.url) + '" target="_blank" rel="noopener noreferrer">' +
-          escapeText(project.title) + '</a>'
-      : escapeText(project.title);
-
-    return (
-      '<li class="timeline-item">' +
-        '<span>' + escapeText(project.tag || "Project") + '</span>' +
-        '<h4 class="h4 timeline-item-title">' + title + '</h4>' +
-        '<p class="timeline-text">' + escapeText(project.summary || "") + '</p>' +
-        (project.tech ? '<p class="timeline-text timeline-tech">' + escapeText(project.tech) + '</p>' : '') +
-      '</li>'
-    );
-  }
-
   function renderVariant(id) {
     const variant = variants.find(function (item) { return item.id === id; }) || variants[0];
     if (!variant) return;
@@ -5328,11 +5336,14 @@ if (form && formInputs.length && formBtn) {
 
     if (skillsList) skillsList.innerHTML = (variant.skills || []).map(skillMarkup).join("");
 
-    if (projectsSection && projectsList) {
-      const projects = variant.projects || [];
-      projectsSection.hidden = !projects.length;
-      if (projectsTitle) projectsTitle.textContent = variant.projectsLabel || "Selected Projects";
-      projectsList.innerHTML = projects.map(projectMarkup).join("");
+    if (projectsLink) {
+      activeFilter = variant.projectsFilter || "";
+      if (projectsLabel) projectsLabel.textContent = variant.projectsLabel || "View projects";
+      projectsLink.hidden = !activeFilter;
+      if (activeFilter) {
+        projectsLink.setAttribute("aria-label", "View " + activeFilter + " projects in the portfolio");
+        projectsLink.title = "Opens the portfolio filtered to " + activeFilter;
+      }
     }
 
     if (switcher) {
@@ -5350,6 +5361,24 @@ if (form && formInputs.length && formBtn) {
     } catch (error) {
       /* storage may be blocked on file:// in some browsers */
     }
+  }
+
+  if (projectsLink) {
+    projectsLink.addEventListener("click", function (event) {
+      event.preventDefault();
+      if (!activeFilter) return;
+
+      applyProjectFilter(activeFilter);
+
+      const selectLabel = document.querySelector("[data-selecct-value]");
+      if (selectLabel) selectLabel.textContent = activeFilter;
+
+      if (window.location.hash === "#portfolio") {
+        activatePage("portfolio");
+      } else {
+        window.location.hash = "portfolio";
+      }
+    });
   }
 
   if (switcher) {
