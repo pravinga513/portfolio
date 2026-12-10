@@ -2655,6 +2655,229 @@ article.active .skill-progress-fill {
     transition-duration: 0.001ms !important;
   }
 }
+
+/*-----------------------------------*\
+  #PROJECT MODAL
+\*-----------------------------------*/
+
+body.modal-open { overflow: hidden; }
+
+.project-modal {
+  position: fixed;
+  inset: 0;
+  /* above the fixed navbar so the sheet is never occluded */
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.project-modal.active {
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.project-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.72);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.project-modal.active .project-modal-backdrop { opacity: 1; }
+
+.project-modal-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 620px;
+  max-height: calc(100vh - 32px);
+  overflow: hidden;
+  background: var(--eerie-black-2);
+  border: 1px solid var(--jet);
+  border-radius: 20px;
+  box-shadow: var(--shadow-5);
+  transform: translateY(18px) scale(0.98);
+  opacity: 0;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+}
+
+.project-modal.active .project-modal-card {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+
+.project-modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.55);
+  color: var(--white-2);
+  font-size: 20px;
+  transition: background-color 0.2s ease;
+}
+
+.project-modal-close:hover { background: rgba(0, 0, 0, 0.8); }
+
+.project-modal-hero {
+  flex-shrink: 0;
+  height: 190px;
+  overflow: hidden;
+}
+
+.project-modal-hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.project-modal-body {
+  padding: 22px 22px 24px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.project-modal-body .featured-badge { margin-bottom: 10px; }
+
+.project-modal-title {
+  margin-bottom: 4px;
+  font-size: 22px;
+}
+
+.project-modal-category {
+  color: var(--light-gray-70);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 14px;
+}
+
+.project-modal-desc {
+  color: var(--light-gray);
+  font-size: 14px;
+  line-height: 1.65;
+  margin-bottom: 18px;
+}
+
+.project-modal-subtitle {
+  color: var(--white-2);
+  text-transform: none;
+  letter-spacing: 0;
+  margin-bottom: 10px;
+}
+
+.project-modal-features {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.project-modal-features li {
+  position: relative;
+  padding-left: 22px;
+  color: var(--light-gray);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.project-modal-features li::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 6px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--text-gradient-yellow);
+}
+
+.project-modal-tags { margin: 0 0 20px; }
+
+.project-modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.project-modal-visit,
+.project-modal-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.project-modal-visit {
+  background: var(--text-gradient-yellow);
+  color: var(--smoky-black);
+}
+
+.project-modal-visit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(255, 219, 112, 0.3);
+}
+
+.project-modal-secondary {
+  background: var(--surface-tint);
+  border: 1px solid var(--surface-border);
+  color: var(--light-gray);
+}
+
+.project-modal-secondary:hover {
+  color: var(--white-2);
+  border-color: var(--jet);
+}
+
+html[data-theme="light"] .project-modal-visit { color: #3d2400; }
+html[data-theme="light"] .project-modal-close { background: rgba(15, 23, 42, 0.55); }
+
+@media (min-width: 580px) {
+  .project-modal-hero { height: 240px; }
+  .project-modal-body { padding: 28px 30px 30px; }
+  .project-modal-title { font-size: 26px; }
+}
+
+@media (max-width: 579px) {
+  .project-modal {
+    padding: 0;
+    align-items: flex-end;
+  }
+
+  .project-modal-card {
+    max-width: none;
+    max-height: calc(100vh - 60px);
+    border-radius: 22px 22px 0 0;
+    border-bottom: none;
+    transform: translateY(100%);
+  }
+
+  .project-modal.active .project-modal-card { transform: translateY(0); }
+
+  .project-modal-hero { height: 170px; }
+
+  .project-modal-body {
+    padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  }
+}
   </style>
 
   <!-- - google font link -->
@@ -3514,7 +3737,7 @@ article.active .skill-progress-fill {
           <ul class="project-list">
 
             <li class="project-item active" data-filter-item data-category="applications">
-              <a href="https://github.com/pravinga513" target="_blank" rel="noopener noreferrer">
+              <a href="https://github.com/pravinga513" target="_blank" rel="noopener noreferrer" data-project-id="dv-one">
 
                 <figure class="project-img">
                   <div class="project-item-icon-box">
@@ -3538,7 +3761,7 @@ article.active .skill-progress-fill {
                 </div>
 
                 <div class="project-link-badge">
-                  <span>View on GitHub</span>
+                  <span>View details</span>
                   <ion-icon name="arrow-forward-outline"></ion-icon>
                 </div>
 
@@ -3546,7 +3769,7 @@ article.active .skill-progress-fill {
             </li>
 
             <li class="project-item active" data-filter-item data-category="applications">
-              <a href="https://github.com/pravinga513" target="_blank" rel="noopener noreferrer">
+              <a href="https://github.com/pravinga513" target="_blank" rel="noopener noreferrer" data-project-id="pros">
 
                 <figure class="project-img">
                   <div class="project-item-icon-box">
@@ -3570,7 +3793,7 @@ article.active .skill-progress-fill {
                 </div>
 
                 <div class="project-link-badge">
-                  <span>View on GitHub</span>
+                  <span>View details</span>
                   <ion-icon name="arrow-forward-outline"></ion-icon>
                 </div>
 
@@ -3578,7 +3801,7 @@ article.active .skill-progress-fill {
             </li>
 
             <li class="project-item active" data-filter-item data-category="web development">
-              <a href="https://smj.pg513.in" target="_blank" rel="noopener noreferrer">
+              <a href="https://smj.pg513.in" target="_blank" rel="noopener noreferrer" data-project-id="timetable">
 
                 <figure class="project-img">
                   <div class="project-item-icon-box">
@@ -3602,7 +3825,7 @@ article.active .skill-progress-fill {
                 </div>
 
                 <div class="project-link-badge">
-                  <span>Visit Website</span>
+                  <span>View details</span>
                   <ion-icon name="arrow-forward-outline"></ion-icon>
                 </div>
 
@@ -3610,7 +3833,7 @@ article.active .skill-progress-fill {
             </li>
 
             <li class="project-item active" data-filter-item data-category="web development">
-              <a href="https://glaims.pg513.in" target="_blank" rel="noopener noreferrer">
+              <a href="https://glaims.pg513.in" target="_blank" rel="noopener noreferrer" data-project-id="glaims">
 
                 <figure class="project-img">
                   <div class="project-item-icon-box">
@@ -3634,7 +3857,7 @@ article.active .skill-progress-fill {
                 </div>
 
                 <div class="project-link-badge">
-                  <span>Visit Website</span>
+                  <span>View details</span>
                   <ion-icon name="arrow-forward-outline"></ion-icon>
                 </div>
 
@@ -3642,7 +3865,7 @@ article.active .skill-progress-fill {
             </li>
 
             <li class="project-item active" data-filter-item data-category="web development">
-              <a href="https://mcvc.pg513.in" target="_blank" rel="noopener noreferrer">
+              <a href="https://mcvc.pg513.in" target="_blank" rel="noopener noreferrer" data-project-id="webrtc">
 
                 <figure class="project-img">
                   <div class="project-item-icon-box">
@@ -3666,7 +3889,7 @@ article.active .skill-progress-fill {
                 </div>
 
                 <div class="project-link-badge">
-                  <span>Visit Website</span>
+                  <span>View details</span>
                   <ion-icon name="arrow-forward-outline"></ion-icon>
                 </div>
 
@@ -3674,7 +3897,7 @@ article.active .skill-progress-fill {
             </li>
 
             <li class="project-item active" data-filter-item data-category="game development">
-              <a href="https://games.pg513.in" target="_blank" rel="noopener noreferrer">
+              <a href="https://games.pg513.in" target="_blank" rel="noopener noreferrer" data-project-id="chai-piyo">
 
                 <figure class="project-img">
                   <div class="project-item-icon-box">
@@ -3697,7 +3920,7 @@ article.active .skill-progress-fill {
                 </div>
 
                 <div class="project-link-badge">
-                  <span>Visit Games Portfolio</span>
+                  <span>View details</span>
                   <ion-icon name="arrow-forward-outline"></ion-icon>
                 </div>
 
@@ -3705,7 +3928,7 @@ article.active .skill-progress-fill {
             </li>
 
             <li class="project-item active" data-filter-item data-category="game development">
-              <a href="https://games.pg513.in" target="_blank" rel="noopener noreferrer">
+              <a href="https://games.pg513.in" target="_blank" rel="noopener noreferrer" data-project-id="games513">
 
                 <figure class="project-img">
                   <div class="project-item-icon-box">
@@ -3729,7 +3952,7 @@ article.active .skill-progress-fill {
                 </div>
 
                 <div class="project-link-badge">
-                  <span>Browse Games</span>
+                  <span>View details</span>
                   <ion-icon name="arrow-forward-outline"></ion-icon>
                 </div>
 
@@ -3824,6 +4047,58 @@ article.active .skill-progress-fill {
     </div>
 
   </main>
+
+  <!-- #PROJECT DETAIL MODAL -->
+
+  <div class="project-modal" data-project-modal aria-hidden="true">
+
+    <div class="project-modal-backdrop" data-project-modal-close></div>
+
+    <div class="project-modal-card" role="dialog" aria-modal="true" aria-labelledby="project-modal-title" aria-describedby="project-modal-desc">
+
+      <button class="project-modal-close" type="button" data-project-modal-close aria-label="Close project details">
+        <ion-icon name="close-outline"></ion-icon>
+      </button>
+
+      <div class="project-modal-hero">
+        <img data-project-modal-image src="" alt="">
+      </div>
+
+      <div class="project-modal-body">
+
+        <span class="featured-badge" data-project-modal-badge></span>
+
+        <h3 class="h2 project-modal-title" id="project-modal-title" data-project-modal-title></h3>
+
+        <p class="project-modal-category" data-project-modal-category></p>
+
+        <p class="project-modal-desc" id="project-modal-desc" data-project-modal-desc></p>
+
+        <h4 class="h5 project-modal-subtitle">Highlights</h4>
+
+        <ul class="project-modal-features" data-project-modal-features></ul>
+
+        <div class="project-tags" data-project-modal-tags></div>
+
+        <div class="project-modal-actions">
+
+          <a class="project-modal-visit" data-project-modal-link target="_blank" rel="noopener noreferrer">
+            <span data-project-modal-link-text>Visit project</span>
+            <ion-icon name="arrow-forward-outline"></ion-icon>
+          </a>
+
+          <button class="project-modal-secondary" type="button" data-project-modal-close>
+            <ion-icon name="close-outline"></ion-icon>
+            <span>Close</span>
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
 
   <!-- #NAVBAR (global, outside the content card) -->
 
@@ -3999,6 +4274,225 @@ window.addEventListener("hashchange", function () {
 });
 
 activatePage(window.location.hash.slice(1), { scroll: false });
+
+/* ---------- Project detail modal ---------- */
+const projectDetails = {
+  "dv-one": {
+    title: "DV ONE | Aviation Institute Management",
+    category: "Desktop application",
+    badge: "🖥️ JavaFX Desktop System",
+    description: "A management application for an aviation academy, covering student records, batches and the day-to-day administrative workflow — backed by a local SQLite database through Hibernate.",
+    features: [
+      "Student, batch and record management",
+      "Database-driven workflows with Hibernate ORM",
+      "Modular JavaFX interface",
+      "AI-assisted implementation and debugging"
+    ],
+    tags: ["Java", "JavaFX", "Hibernate", "SQLite"],
+    link: "https://github.com/pravinga513",
+    linkText: "View on GitHub"
+  },
+  "pros": {
+    title: "PrOS | Personal Operating System",
+    category: "Web application / PWA",
+    badge: "🧩 Modular Productivity PWA",
+    description: "A modular personal productivity system that brings tasks, habits, goals, finances and notes into a single installable app with offline-first storage and cloud sync.",
+    features: [
+      "Tasks, habits and goal tracking",
+      "Finance and daily activity modules",
+      "Offline storage with IndexedDB and localStorage",
+      "Cloud sync through Firebase",
+      "Installs as a PWA"
+    ],
+    tags: ["JavaScript", "Firebase", "IndexedDB", "PWA"],
+    link: "https://github.com/pravinga513",
+    linkText: "View on GitHub"
+  },
+  "timetable": {
+    title: "Class Timetable & Event Reminder System",
+    category: "Web application",
+    badge: "🏆 2nd Place · SM Techno Vanza 2K26",
+    description: "A college communication platform built with a teammate. Students check class timetables and college events, and get browser push notifications when the schedule changes.",
+    features: [
+      "Live class timetable for students",
+      "College event listings and updates",
+      "Browser push notifications via OneSignal",
+      "Content managed with Google Sheets and Apps Script",
+      "2nd place — Web App Development, SM Techno Vanza 2K26"
+    ],
+    tags: ["JavaScript", "Google Sheets", "Apps Script", "OneSignal"],
+    link: "https://smj.pg513.in",
+    linkText: "Visit live site"
+  },
+  "glaims": {
+    title: "Glaims | Free Game Discovery Platform",
+    category: "Web application",
+    badge: "🎮 Free Game Discovery",
+    description: "A discovery site for gamers that tracks free game giveaways across stores and keeps a running news feed, updating itself automatically.",
+    features: [
+      "Aggregates free-to-claim games across platforms",
+      "Automatic content refresh from live sources",
+      "Gaming news pulled from the IGN RSS feed",
+      "API-driven data via GamerPower"
+    ],
+    tags: ["JavaScript", "GamerPower API", "IGN RSS", "Auto Updates"],
+    link: "https://glaims.pg513.in",
+    linkText: "Visit live site"
+  },
+  "webrtc": {
+    title: "WebRTC Voicechat",
+    category: "Web application",
+    badge: "🎙️ Peer-to-Peer Voice",
+    description: "A browser-based voice chat that connects people directly, peer to peer, with no server relaying the audio.",
+    features: [
+      "Real-time audio over WebRTC",
+      "Direct peer-to-peer connection",
+      "Runs entirely in the browser",
+      "No install required"
+    ],
+    tags: ["JavaScript", "WebRTC", "P2P", "Real-time"],
+    link: "https://mcvc.pg513.in",
+    linkText: "Visit live site"
+  },
+  "chai-piyo": {
+    title: "Chai Piyo Biscuit Khao",
+    category: "Mobile game",
+    badge: "⬇️ 30,000+ Play Store Downloads",
+    description: "A parody mobile game inspired by TMKOC that crossed 30,000 downloads on Google Play — one of the earliest games published under Games513.",
+    features: [
+      "30,000+ installs on Google Play",
+      "Published under the Games513 label",
+      "Lightweight 2D gameplay",
+      "Built with GDevelop"
+    ],
+    tags: ["GDevelop", "Android", "Google Play"],
+    link: "https://games.pg513.in",
+    linkText: "Visit games portfolio"
+  },
+  "games513": {
+    title: "Games513 | Game Portfolio",
+    category: "Game studio",
+    badge: "🕹️ Games513 Studio",
+    description: "The collection of games published under Games513 — including Mr. Driving (my first 3D game), Flappy Bird experiments, Pets (a 2D puzzle-platformer game-jam entry) and Birdy.",
+    features: [
+      "5+ games shipped",
+      "Google Play and itch.io releases",
+      "2D and 3D projects",
+      "Game jam participation"
+    ],
+    tags: ["GDevelop", "Godot", "Play Store", "itch.io"],
+    link: "https://games.pg513.in",
+    linkText: "Visit games portfolio"
+  }
+};
+
+const projectModal = document.querySelector("[data-project-modal]");
+let lastFocusedElement = null;
+
+function openProjectModal(id, trigger) {
+  const data = projectDetails[id];
+  if (!projectModal || !data) return;
+
+  const sourceImg = trigger ? trigger.querySelector(".project-img img") : null;
+  const modalImg = projectModal.querySelector("[data-project-modal-image]");
+
+  modalImg.src = sourceImg ? sourceImg.src : "";
+  modalImg.alt = sourceImg ? sourceImg.alt : data.title;
+
+  projectModal.querySelector("[data-project-modal-badge]").textContent = data.badge;
+  projectModal.querySelector("[data-project-modal-title]").textContent = data.title;
+  projectModal.querySelector("[data-project-modal-category]").textContent = data.category;
+  projectModal.querySelector("[data-project-modal-desc]").textContent = data.description;
+
+  const featuresList = projectModal.querySelector("[data-project-modal-features]");
+  featuresList.innerHTML = "";
+  data.features.forEach(function (feature) {
+    const li = document.createElement("li");
+    li.textContent = feature;
+    featuresList.appendChild(li);
+  });
+
+  const tagsWrapper = projectModal.querySelector("[data-project-modal-tags]");
+  tagsWrapper.innerHTML = "";
+  data.tags.forEach(function (tag) {
+    const span = document.createElement("span");
+    span.className = "project-tag";
+    span.textContent = tag;
+    tagsWrapper.appendChild(span);
+  });
+
+  const link = projectModal.querySelector("[data-project-modal-link]");
+  link.href = data.link;
+  projectModal.querySelector("[data-project-modal-link-text]").textContent = data.linkText;
+
+  lastFocusedElement = trigger || document.activeElement;
+
+  projectModal.classList.add("active");
+  projectModal.setAttribute("aria-hidden", "false");
+  document.body.classList.add("modal-open");
+
+  const closeBtn = projectModal.querySelector(".project-modal-close");
+  if (closeBtn) closeBtn.focus();
+}
+
+function closeProjectModal() {
+  if (!projectModal) return;
+
+  projectModal.classList.remove("active");
+  projectModal.setAttribute("aria-hidden", "true");
+  document.body.classList.remove("modal-open");
+
+  if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
+    lastFocusedElement.focus();
+  }
+  lastFocusedElement = null;
+}
+
+document.querySelectorAll("[data-project-id]").forEach(function (card) {
+  card.addEventListener("click", function (event) {
+    // Let modifier clicks, middle clicks and open-in-new-tab behave normally
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+    const id = card.dataset.projectId;
+    if (!projectDetails[id]) return;
+
+    event.preventDefault();
+    openProjectModal(id, card);
+  });
+});
+
+if (projectModal) {
+  projectModal.querySelectorAll("[data-project-modal-close]").forEach(function (el) {
+    el.addEventListener("click", closeProjectModal);
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && projectModal.classList.contains("active")) {
+      closeProjectModal();
+    }
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key !== "Tab" || !projectModal.classList.contains("active")) return;
+
+    const focusables = projectModal.querySelectorAll(
+      'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+    );
+
+    if (!focusables.length) return;
+
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
+}
 
 // Project filter functionality
 const filterBtns = document.querySelectorAll("[data-filter-btn]");
