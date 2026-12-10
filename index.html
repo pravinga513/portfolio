@@ -345,7 +345,7 @@ main {
 
 .sidebar {
   margin-bottom: 18px;
-  max-height: 145px;
+  max-height: 175px;
   overflow: hidden;
   transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -479,6 +479,15 @@ main {
   padding-bottom: 4px;
   padding-left: 7px;
 }
+
+/* Always-visible social row (lives outside the collapsible sidebar drawer) */
+.social-list--always {
+  margin-top: 14px;
+  padding: 12px 0 0;
+  border-top: 1px solid var(--jet);
+}
+
+.sidebar-info_more { margin-top: 14px; }
 
 .social-item .social-link {
   color: var(--light-gray-70);
@@ -883,37 +892,95 @@ main {
  * skills 
  */
 
-.skills-title { margin-bottom: 20px; }
+.skills-title { margin-bottom: 16px; }
 
-.skills-list { padding: 20px; }
-
-
-.skills-item:not(:last-child) { margin-bottom: 15px; }
-
-.skill .title-wrapper {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  margin-bottom: 8px;
+.skills-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  padding: 0;
 }
 
-.skill .title-wrapper data {
-  color: var(--light-gray);
-  font-size: var(--fs-7);
-  font-weight: var(--fw-300);
+.skills-item {
+  padding: 14px 15px;
+  background: var(--surface-tint);
+  border: 1px solid var(--surface-border);
+  border-radius: 14px;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.skills-item:hover {
+  border-color: var(--accent-border);
+  transform: translateY(-1px);
+}
+
+.skill-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.skill-icon {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  border: 1px solid var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--orange-yellow-crayola);
+  font-size: 15px;
+}
+
+.skill-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.skill-copy .h5 {
+  font-size: 13.5px;
+  line-height: 1.35;
+  margin-bottom: 3px;
+}
+
+.skill-tags {
+  color: var(--light-gray-70);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.skill-level {
+  flex-shrink: 0;
+  color: var(--orange-yellow-crayola);
+  font-size: 11px;
+  font-weight: 600;
 }
 
 .skill-progress-bg {
   background: var(--jet);
   width: 100%;
-  height: 8px;
+  height: 5px;
   border-radius: 10px;
+  overflow: hidden;
 }
 
 .skill-progress-fill {
   background: var(--text-gradient-yellow);
   height: 100%;
   border-radius: inherit;
+}
+
+@media (min-width: 580px) {
+  .skills-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  /* With an odd number of skills the last tile spans both columns */
+  .skills-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
 
 
@@ -1378,7 +1445,7 @@ textarea.form-input::-webkit-resizer { display: none; }
    */
 
   .sidebar {
-    max-height: 180px;
+    max-height: 232px;
     margin-bottom: 30px;
   }
 
@@ -1546,8 +1613,6 @@ textarea.form-input::-webkit-resizer { display: none; }
     width: 8px;
     left: -43px;
   }
-
-  .skills-item:not(:last-child) { margin-bottom: 25px; }
 
 
 
@@ -1992,37 +2057,6 @@ body::after {
   backdrop-filter: blur(12px);
 }
 
-/* Status Badge */
-.status-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 10px;
-  padding: 5px 14px;
-  border-radius: 20px;
-  background: rgba(34, 197, 94, 0.12);
-  border: 1px solid rgba(34, 197, 94, 0.3);
-  color: #4ade80;
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.3px;
-  width: fit-content;
-}
-
-.status-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background-color: #22c55e;
-  box-shadow: 0 0 10px #22c55e;
-  animation: pulseDot 2s infinite ease-in-out;
-}
-
-@keyframes pulseDot {
-  0%, 100% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(1.35); opacity: 0.5; }
-}
-
 /* Service & Project Item Modern Hover */
 .service-item, .project-item {
   transition: transform 0.3s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.3s ease, border-color 0.3s ease;
@@ -2389,49 +2423,224 @@ body::after {
   letter-spacing: 0.2px;
 }
 
-/* Resume Action Bar */
-.resume-header-bar {
+/* Resume summary card */
+.resume-hero {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 28px;
+  padding: 18px;
+  border: 1px solid var(--surface-border);
+  border-radius: 16px;
+  background:
+    linear-gradient(140deg, var(--accent-soft) 0%, transparent 55%),
+    var(--surface-tint);
+}
+
+.resume-hero-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.resume-eyebrow {
+  color: var(--orange-yellow-crayola);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.resume-name {
+  color: var(--white-2);
+  font-size: 23px;
+  font-weight: 600;
+  letter-spacing: -0.4px;
+  line-height: 1.2;
+}
+
+.resume-role {
+  color: var(--light-gray);
+  font-size: 12.5px;
+  margin-top: 4px;
+}
+
+.resume-availability {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border: 1px solid var(--success-border);
+  border-radius: 20px;
+  background: var(--success-bg);
+  color: var(--success);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+}
+
+.resume-availability::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--success);
+  box-shadow: 0 0 8px var(--success);
+}
+
+.resume-summary {
+  color: var(--light-gray);
+  font-size: 12.5px;
+  line-height: 1.65;
+  margin: 14px 0 16px;
+  max-width: 62ch;
+}
+
+.resume-hero-foot {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 25px;
-  padding: 14px 18px;
-  background: rgba(255, 219, 112, 0.05);
-  border: 1px solid rgba(255, 219, 112, 0.2);
-  border-radius: 14px;
 }
 
-.resume-status {
+.resume-facts {
   display: flex;
-  align-items: center;
-  gap: 8px;
-  color: #4ade80;
-  font-size: 13px;
-  font-weight: 500;
+  flex-wrap: wrap;
+  gap: 7px 14px;
 }
 
-.resume-status ion-icon {
-  font-size: 18px;
+.resume-facts li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--light-gray-70);
+  font-size: 11.5px;
 }
+
+.resume-facts ion-icon {
+  color: var(--orange-yellow-crayola);
+  font-size: 14px;
+}
+
+.resume-facts a { color: inherit; }
+
+.resume-facts a:hover { color: var(--white-2); }
 
 .resume-download-btn {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 16px;
+  gap: 7px;
+  padding: 9px 16px;
+  border-radius: 10px;
   background: var(--text-gradient-yellow);
   color: var(--smoky-black);
-  border-radius: 10px;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 600;
+  white-space: nowrap;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
+
+.resume-download-btn ion-icon { font-size: 15px; }
 
 .resume-download-btn:hover {
   transform: translateY(-2px);
   box-shadow: 0 6px 18px rgba(255, 219, 112, 0.35);
+}
+
+/* Resume sections: header rule + compact entry cards */
+.resume .timeline { margin-bottom: 26px; }
+
+.resume .timeline .title-wrapper {
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.resume .timeline .title-wrapper::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--surface-border);
+}
+
+.resume .timeline .title-wrapper .icon-box {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  font-size: 16px;
+}
+
+.resume .timeline .title-wrapper .h3 {
+  font-size: 17px;
+  letter-spacing: 0.2px;
+}
+
+.resume .timeline-list {
+  display: grid;
+  gap: 10px;
+  margin-left: 0;
+}
+
+.resume .timeline-item:not(:last-child)::before,
+.resume .timeline-item::after { display: none; }
+
+.resume .timeline-item:not(:last-child) { margin-bottom: 0; }
+
+.resume .timeline-item {
+  padding: 13px 15px;
+  background: var(--surface-tint);
+  border: 1px solid var(--surface-border);
+  border-left: 2px solid var(--accent-border);
+  border-radius: 12px;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.resume .timeline-item:hover {
+  border-color: var(--accent-border);
+  transform: translateX(2px);
+}
+
+.resume .timeline-item-title {
+  font-size: 14px;
+  line-height: 1.35;
+  margin-bottom: 5px;
+}
+
+.resume .timeline-list span {
+  display: inline-block;
+  margin-bottom: 6px;
+  padding: 3px 9px;
+  border-radius: 20px;
+  background: var(--accent-soft);
+  color: var(--orange-yellow-crayola);
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.resume .timeline-text {
+  color: var(--light-gray);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+@media (max-width: 579px) {
+  .resume-hero { padding: 16px; }
+
+  .resume-name { font-size: 21px; }
+
+  .resume-summary { margin: 10px 0 12px; }
+
+  .resume-facts { gap: 4px 12px; }
+
+  .resume-download-btn {
+    width: 100%;
+    justify-content: center;
+    padding: 10px 14px;
+  }
 }
 
 /* Featured Badges */
@@ -2462,6 +2671,16 @@ body::after {
   --success: #4ade80;
   --success-bg: rgba(34, 197, 94, 0.12);
   --success-border: rgba(34, 197, 94, 0.3);
+  /* Text laid over project images stays light in both themes */
+  --on-image-text: #ffffff;
+  --on-image-muted: rgba(255, 255, 255, 0.72);
+  --image-scrim: linear-gradient(
+    to top,
+    rgba(10, 11, 14, 0.94) 0%,
+    rgba(10, 11, 14, 0.66) 38%,
+    rgba(10, 11, 14, 0.12) 74%,
+    transparent 100%
+  );
 }
 
 html[data-theme="light"] {
@@ -2511,19 +2730,6 @@ html[data-theme="light"] .sidebar,
 html[data-theme="light"] .main-content {
   box-shadow: 0 18px 40px rgba(15, 23, 42, 0.1), 0 2px 8px rgba(15, 23, 42, 0.04);
 }
-
-.status-badge {
-  background: var(--success-bg);
-  border-color: var(--success-border);
-  color: var(--success);
-}
-
-.status-dot {
-  background-color: var(--success);
-  box-shadow: 0 0 10px var(--success);
-}
-
-.resume-status { color: var(--success); }
 
 .clients-item,
 .filter-item button { background: var(--surface-tint); border-color: var(--surface-border); }
@@ -2734,8 +2940,9 @@ body.modal-open { overflow: hidden; }
 .project-modal-close:hover { background: rgba(0, 0, 0, 0.8); }
 
 .project-modal-hero {
+  position: relative;
   flex-shrink: 0;
-  height: 190px;
+  height: 240px;
   overflow: hidden;
 }
 
@@ -2745,25 +2952,46 @@ body.modal-open { overflow: hidden; }
   object-fit: cover;
 }
 
+/* Readability veil under the overlaid title block */
+.project-modal-hero-scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--image-scrim);
+  pointer-events: none;
+}
+
+.project-modal-hero-info {
+  position: absolute;
+  left: 22px;
+  right: 64px;
+  bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.project-modal-hero-info .featured-badge { margin-bottom: 5px; }
+
+.project-modal-title {
+  margin-bottom: 3px;
+  font-size: 24px;
+  line-height: 1.2;
+  color: var(--on-image-text);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+}
+
+.project-modal-category {
+  color: var(--on-image-muted);
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  margin-bottom: 0;
+}
+
 .project-modal-body {
   padding: 22px 22px 24px;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
-}
-
-.project-modal-body .featured-badge { margin-bottom: 10px; }
-
-.project-modal-title {
-  margin-bottom: 4px;
-  font-size: 22px;
-}
-
-.project-modal-category {
-  color: var(--light-gray-70);
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  margin-bottom: 14px;
 }
 
 .project-modal-desc {
@@ -3004,7 +3232,7 @@ html[data-theme="light"] .project-modal-visit { color: #3d2400; }
 html[data-theme="light"] .project-modal-close { background: rgba(15, 23, 42, 0.55); }
 
 @media (min-width: 580px) {
-  .project-modal-hero { height: 240px; }
+  .project-modal-hero { height: 265px; }
   .project-modal-body { padding: 28px 30px 30px; }
   .project-modal-title { font-size: 26px; }
 }
@@ -3025,7 +3253,13 @@ html[data-theme="light"] .project-modal-close { background: rgba(15, 23, 42, 0.5
 
   .project-modal.active .project-modal-card { transform: translateY(0); }
 
-  .project-modal-hero { height: 170px; }
+  .project-modal-hero { height: 215px; }
+
+  .project-modal-hero-info {
+    left: 18px;
+    right: 58px;
+    bottom: 14px;
+  }
 
   .project-modal-body {
     padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
@@ -3072,11 +3306,6 @@ html[data-theme="light"] .project-modal-close { background: rgba(15, 23, 42, 0.5
           <h1 class="name" title="Pravin Gaikwad">Pravin Gaikwad</h1>
 
           <p class="title">Web Developer<br><span class="title-sub">Aspiring Software Developer</span></p>
-
-          <div class="status-badge">
-            <span class="status-dot"></span>
-            <span class="status-text">Available for Opportunities</span>
-          </div>
         </div>
 
         <button class="info_more-btn" data-sidebar-btn>
@@ -3087,9 +3316,40 @@ html[data-theme="light"] .project-modal-close { background: rgba(15, 23, 42, 0.5
 
       </div>
 
-      <div class="sidebar-info_more">
+      <!-- Social links sit outside the drawer so they stay visible when it collapses -->
+      <ul class="social-list social-list--always">
 
-        <div class="separator"></div>
+        <li class="social-item">
+          <a href="https://github.com/pravinga513" class="social-link" aria-label="GitHub">
+            <ion-icon name="logo-github"></ion-icon>
+          </a>
+        </li>
+        <li class="social-item">
+          <a href="https://www.linkedin.com/in/pravinga513" class="social-link" aria-label="LinkedIn">
+            <ion-icon name="logo-linkedin"></ion-icon>
+          </a>
+        </li>
+
+        <li class="social-item">
+          <a href="https://www.youtube.com/@Pravinga513" class="social-link" aria-label="YouTube">
+            <ion-icon name="logo-youtube"></ion-icon>
+          </a>
+        </li>
+
+        <li class="social-item">
+          <a href="https://instagram.com/pravinga513" class="social-link" aria-label="Instagram">
+            <ion-icon name="logo-instagram"></ion-icon>
+          </a>
+        </li>
+        <li class="social-item">
+          <a href="https://play.google.com/store/apps/dev?id=8375254045273886932" class="social-link" aria-label="Google Play">
+            <ion-icon name="logo-google-playstore"></ion-icon>
+          </a>
+        </li>
+
+      </ul>
+
+      <div class="sidebar-info_more">
 
         <ul class="contacts-list">
 
@@ -3163,41 +3423,6 @@ html[data-theme="light"] .project-modal-close { background: rgba(15, 23, 42, 0.5
 
           </li>
 
-        </ul>
-
-        <div class="separator"></div>
-
-       <ul class="social-list">
-
-          <li class="social-item">
-            <a href="https://github.com/pravinga513" class="social-link" aria-label="GitHub">
-      <ion-icon name="logo-github"></ion-icon>       
-            </a>
-          </li>
-           <li class="social-item">
-            <a href="https://www.linkedin.com/in/pravinga513" class="social-link" aria-label="LinkedIn">
-   	<ion-icon name="logo-linkedin"></ion-icon>       
-            </a>
-          </li>
-
-          <li class="social-item">
-            <a href="https://www.youtube.com/@Pravinga513" class="social-link" aria-label="YouTube">
-              <ion-icon name="logo-youtube"></ion-icon>
-            </a>
-          </li>
-
-          <li class="social-item">
-            <a href="https://instagram.com/pravinga513" class="social-link" aria-label="Instagram">
-              <ion-icon name="logo-instagram"></ion-icon>
-            </a>
-          </li>
-<li class="social-item">
-            <a href="https://play.google.com/store/apps/dev?id=8375254045273886932" class="social-link" aria-label="Google Play">
-              <ion-icon name="logo-google-playstore"></ion-icon>
-            </a>
-          </li>
-         
-        
         </ul>
 
 
@@ -3550,16 +3775,45 @@ html[data-theme="light"] .project-modal-close { background: rgba(15, 23, 42, 0.5
           <h2 class="h2 article-title">Resume</h2>
         </header>
 
-        <div class="resume-header-bar">
-          <div class="resume-status">
-            <ion-icon name="checkmark-circle-outline"></ion-icon>
-            <span>Available for Software Development Roles &amp; Internships</span>
+        <section class="resume-hero" aria-label="Resume summary">
+
+          <div class="resume-hero-head">
+            <div>
+              <p class="resume-eyebrow">Curriculum Vitae</p>
+              <h3 class="resume-name">Pravin Gaikwad</h3>
+              <p class="resume-role">Web Developer · Aspiring Software Developer</p>
+            </div>
+
+            <span class="resume-availability">Open to opportunities</span>
           </div>
-          <a href="mailto:pravinga513@gmail.com?subject=Resume%20Inquiry%20-%20Pravin%20Gaikwad" class="resume-download-btn">
-            <ion-icon name="mail-outline"></ion-icon>
-            <span>Request Detailed Resume (PDF)</span>
-          </a>
-        </div>
+
+          <p class="resume-summary">
+            I build web apps, desktop software and games with JavaScript, PHP and Java.
+          </p>
+
+          <div class="resume-hero-foot">
+            <ul class="resume-facts">
+              <li>
+                <ion-icon name="location-outline"></ion-icon>
+                <span>Pune, India</span>
+              </li>
+              <li>
+                <ion-icon name="mail-outline"></ion-icon>
+                <a href="mailto:pravinga513@gmail.com">pravinga513@gmail.com</a>
+              </li>
+              <li>
+                <ion-icon name="call-outline"></ion-icon>
+                <a href="tel:+918600125548">+91 86001 25548</a>
+              </li>
+            </ul>
+
+            <a href="mailto:pravinga513@gmail.com?subject=Resume%20Inquiry%20-%20Pravin%20Gaikwad" class="resume-download-btn">
+              <ion-icon name="document-text-outline"></ion-icon>
+              <span>Request detailed resume</span>
+            </a>
+          </div>
+
+        </section>
 
         <section class="timeline">
 
@@ -3721,13 +3975,17 @@ html[data-theme="light"] .project-modal-close { background: rgba(15, 23, 42, 0.5
 
           <h3 class="h3 skills-title">My skills</h3>
 
-          <ul class="skills-list content-card">
+          <ul class="skills-list">
 
             <li class="skills-item">
 
-              <div class="title-wrapper">
-                <h5 class="h5">Web Development (HTML5, CSS3, JavaScript, Tailwind)</h5>
-                <data value="85">85%</data>
+              <div class="skill-head">
+                <span class="skill-icon"><ion-icon name="code-slash-outline"></ion-icon></span>
+                <div class="skill-copy">
+                  <h5 class="h5">Web Development</h5>
+                  <p class="skill-tags">HTML5 · CSS3 · JavaScript · Tailwind</p>
+                </div>
+                <data class="skill-level" value="85">85%</data>
               </div>
 
               <div class="skill-progress-bg">
@@ -3738,9 +3996,13 @@ html[data-theme="light"] .project-modal-close { background: rgba(15, 23, 42, 0.5
 
             <li class="skills-item">
 
-              <div class="title-wrapper">
-                <h5 class="h5">PHP & API Integration (REST, Google Apps Script)</h5>
-                <data value="78">78%</data>
+              <div class="skill-head">
+                <span class="skill-icon"><ion-icon name="git-network-outline"></ion-icon></span>
+                <div class="skill-copy">
+                  <h5 class="h5">PHP &amp; API Integration</h5>
+                  <p class="skill-tags">REST · Google Apps Script</p>
+                </div>
+                <data class="skill-level" value="78">78%</data>
               </div>
 
               <div class="skill-progress-bg">
@@ -3751,9 +4013,13 @@ html[data-theme="light"] .project-modal-close { background: rgba(15, 23, 42, 0.5
 
             <li class="skills-item">
 
-              <div class="title-wrapper">
-                <h5 class="h5">Databases (MySQL, SQLite, Firebase, IndexedDB)</h5>
-                <data value="75">75%</data>
+              <div class="skill-head">
+                <span class="skill-icon"><ion-icon name="server-outline"></ion-icon></span>
+                <div class="skill-copy">
+                  <h5 class="h5">Databases</h5>
+                  <p class="skill-tags">MySQL · SQLite · Firebase · IndexedDB</p>
+                </div>
+                <data class="skill-level" value="75">75%</data>
               </div>
 
               <div class="skill-progress-bg">
@@ -3764,9 +4030,13 @@ html[data-theme="light"] .project-modal-close { background: rgba(15, 23, 42, 0.5
 
             <li class="skills-item">
 
-              <div class="title-wrapper">
-                <h5 class="h5">Java & Desktop (JavaFX, Hibernate, Maven)</h5>
-                <data value="70">70%</data>
+              <div class="skill-head">
+                <span class="skill-icon"><ion-icon name="desktop-outline"></ion-icon></span>
+                <div class="skill-copy">
+                  <h5 class="h5">Java &amp; Desktop</h5>
+                  <p class="skill-tags">JavaFX · Hibernate · Maven</p>
+                </div>
+                <data class="skill-level" value="70">70%</data>
               </div>
 
               <div class="skill-progress-bg">
@@ -3777,9 +4047,13 @@ html[data-theme="light"] .project-modal-close { background: rgba(15, 23, 42, 0.5
 
             <li class="skills-item">
 
-              <div class="title-wrapper">
-                <h5 class="h5">Game Development (GDevelop, Godot, Play Store publishing)</h5>
-                <data value="75">75%</data>
+              <div class="skill-head">
+                <span class="skill-icon"><ion-icon name="game-controller-outline"></ion-icon></span>
+                <div class="skill-copy">
+                  <h5 class="h5">Game Development</h5>
+                  <p class="skill-tags">GDevelop · Godot · Play Store publishing</p>
+                </div>
+                <data class="skill-level" value="75">75%</data>
               </div>
 
               <div class="skill-progress-bg">
@@ -3790,9 +4064,13 @@ html[data-theme="light"] .project-modal-close { background: rgba(15, 23, 42, 0.5
 
             <li class="skills-item">
 
-              <div class="title-wrapper">
-                <h5 class="h5">Graphic Design & 3D (Photoshop, Illustrator, Canva, SketchUp)</h5>
-                <data value="80">80%</data>
+              <div class="skill-head">
+                <span class="skill-icon"><ion-icon name="color-palette-outline"></ion-icon></span>
+                <div class="skill-copy">
+                  <h5 class="h5">Graphic Design &amp; 3D</h5>
+                  <p class="skill-tags">Photoshop · Illustrator · Canva · SketchUp</p>
+                </div>
+                <data class="skill-level" value="80">80%</data>
               </div>
 
               <div class="skill-progress-bg">
@@ -3803,9 +4081,13 @@ html[data-theme="light"] .project-modal-close { background: rgba(15, 23, 42, 0.5
 
             <li class="skills-item">
 
-              <div class="title-wrapper">
-                <h5 class="h5">Python (currently learning)</h5>
-                <data value="50">50%</data>
+              <div class="skill-head">
+                <span class="skill-icon"><ion-icon name="logo-python"></ion-icon></span>
+                <div class="skill-copy">
+                  <h5 class="h5">Python</h5>
+                  <p class="skill-tags">Currently learning</p>
+                </div>
+                <data class="skill-level" value="50">50%</data>
               </div>
 
               <div class="skill-progress-bg">
@@ -3954,15 +4236,19 @@ html[data-theme="light"] .project-modal-close { background: rgba(15, 23, 42, 0.5
 
       <div class="project-modal-hero">
         <img data-project-modal-image src="" alt="">
+
+        <div class="project-modal-hero-scrim" aria-hidden="true"></div>
+
+        <div class="project-modal-hero-info">
+          <span class="featured-badge" data-project-modal-badge></span>
+
+          <h3 class="h2 project-modal-title" id="project-modal-title" data-project-modal-title></h3>
+
+          <p class="project-modal-category" data-project-modal-category></p>
+        </div>
       </div>
 
       <div class="project-modal-body">
-
-        <span class="featured-badge" data-project-modal-badge></span>
-
-        <h3 class="h2 project-modal-title" id="project-modal-title" data-project-modal-title></h3>
-
-        <p class="project-modal-category" data-project-modal-category></p>
 
         <p class="project-modal-desc" id="project-modal-desc" data-project-modal-desc></p>
 
