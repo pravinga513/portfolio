@@ -2807,6 +2807,165 @@ body.modal-open { overflow: hidden; }
 
 .project-modal-tags { margin: 0 0 20px; }
 
+.project-modal [hidden] { display: none !important; }
+
+/* ---------- README (rendered markdown) ---------- */
+
+.project-readme { margin-bottom: 18px; }
+
+.project-readme .project-modal-subtitle {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 15px;
+  margin-bottom: 10px;
+}
+
+.project-readme .project-modal-subtitle ion-icon {
+  color: var(--orange-yellow-crayola);
+  font-size: 17px;
+}
+
+.project-readme-status {
+  color: var(--light-gray-70);
+  font-size: 13px;
+  font-style: italic;
+}
+
+.project-readme-body {
+  display: grid;
+  gap: 10px;
+  color: var(--light-gray);
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+
+.project-readme-body > :first-child { margin-top: 0; }
+.project-readme-body > :last-child { margin-bottom: 0; }
+
+.project-readme-body h1,
+.project-readme-body h2,
+.project-readme-body h3,
+.project-readme-body h4,
+.project-readme-body h5 {
+  color: var(--white-2);
+  font-size: 14px;
+  font-weight: var(--fw-600);
+  line-height: 1.35;
+  margin: 6px 0 0;
+}
+
+.project-readme-body h1 { font-size: 17px; }
+.project-readme-body h2 { font-size: 15px; }
+
+.project-readme-body h1::after,
+.project-readme-body h2::after {
+  content: "";
+  display: block;
+  width: 34px;
+  height: 2px;
+  margin-top: 6px;
+  border-radius: 2px;
+  background: var(--text-gradient-yellow);
+}
+
+.project-readme-body p { margin: 0; }
+
+.project-readme-body a {
+  color: var(--orange-yellow-crayola);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  word-break: break-word;
+}
+
+.project-readme-body strong { color: var(--white-2); }
+
+.project-readme-body ul,
+.project-readme-body ol {
+  display: grid;
+  gap: 6px;
+  padding-left: 18px;
+  margin: 0;
+}
+
+.project-readme-body ul { list-style: disc; }
+.project-readme-body ol { list-style: decimal; }
+
+.project-readme-body li::marker { color: var(--orange-yellow-crayola); }
+
+.project-readme-body img {
+  max-width: 100%;
+  max-height: 260px;
+  height: auto;
+  object-fit: contain;
+  border-radius: 10px;
+  border: 1px solid var(--surface-border);
+  background: var(--surface-tint);
+}
+
+.project-readme-body hr {
+  border: none;
+  border-top: 1px solid var(--surface-border);
+  margin: 4px 0;
+}
+
+.project-readme-body blockquote {
+  border-left: 3px solid var(--orange-yellow-crayola);
+  padding: 2px 0 2px 12px;
+  color: var(--light-gray-70);
+  font-size: 13px;
+}
+
+.project-readme-body code {
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: var(--surface-tint);
+  border: 1px solid var(--surface-border);
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 12px;
+  word-break: break-word;
+}
+
+.project-readme-body pre {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--surface-tint);
+  border: 1px solid var(--surface-border);
+  overflow-x: auto;
+}
+
+.project-readme-body pre code {
+  padding: 0;
+  border: none;
+  background: none;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.project-readme-body table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+
+.project-readme-body th,
+.project-readme-body td {
+  padding: 7px 10px;
+  border: 1px solid var(--surface-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.project-readme-body th {
+  color: var(--white-2);
+  font-weight: var(--fw-600);
+  background: var(--surface-tint);
+  white-space: nowrap;
+}
+
+
 .project-modal-actions {
   display: flex;
   flex-wrap: wrap;
@@ -4074,9 +4233,26 @@ html[data-theme="light"] .project-modal-close { background: rgba(15, 23, 42, 0.5
 
         <p class="project-modal-desc" id="project-modal-desc" data-project-modal-desc></p>
 
-        <h4 class="h5 project-modal-subtitle">Highlights</h4>
+        <section class="project-readme" data-project-modal-readme hidden>
 
-        <ul class="project-modal-features" data-project-modal-features></ul>
+          <h4 class="h5 project-modal-subtitle">
+            <ion-icon name="logo-github"></ion-icon>
+            <span>From the README</span>
+          </h4>
+
+          <p class="project-readme-status" data-project-modal-readme-status>Loading README…</p>
+
+          <div class="project-readme-body" data-project-modal-readme-body></div>
+
+        </section>
+
+        <div data-project-modal-highlights>
+
+          <h4 class="h5 project-modal-subtitle">Highlights</h4>
+
+          <ul class="project-modal-features" data-project-modal-features></ul>
+
+        </div>
 
         <div class="project-tags" data-project-modal-tags></div>
 
@@ -4281,6 +4457,8 @@ const projectDetails = {
     title: "DV ONE | Aviation Institute Management",
     category: "Desktop application",
     badge: "🖥️ JavaFX Desktop System",
+    // When `repo` is present the dialog pulls the live README from GitHub.
+    repo: { slug: "pravinga513/DV-One", branch: "main" },
     description: "A management application for an aviation academy, covering student records, batches and the day-to-day administrative workflow — backed by a local SQLite database through Hibernate.",
     features: [
       "Student, batch and record management",
@@ -4431,6 +4609,8 @@ function openProjectModal(id, trigger) {
   projectModal.setAttribute("aria-hidden", "false");
   document.body.classList.add("modal-open");
 
+  loadProjectReadme(data);
+
   const closeBtn = projectModal.querySelector(".project-modal-close");
   if (closeBtn) closeBtn.focus();
 }
@@ -4446,6 +4626,271 @@ function closeProjectModal() {
     lastFocusedElement.focus();
   }
   lastFocusedElement = null;
+}
+
+/* ---------- GitHub README inside the project modal ---------- */
+/*
+ * Any project can point at a repository — add `repo: { slug: "user/name", branch: "main" }`
+ * to its entry above and the dialog renders that README live instead of the
+ * hand-written highlights. If the fetch fails (no README, offline, rate limit)
+ * the dialog quietly falls back to the highlights.
+ */
+
+const readmeCache = new Map();
+let readmeRequestId = 0;
+
+function escapeText(value) {
+  return String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function escapeAttribute(value) {
+  return escapeText(value).replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+
+function resolveReadmePath(path, repo, kind) {
+  const clean = String(path || "").trim().replace(/^<|>$/g, "");
+
+  if (!clean) return "";
+  if (/^(https?:|mailto:|data:|#)/i.test(clean)) return clean;
+  if (!repo) return clean;
+
+  const isDirectory = /\/$/.test(clean);
+  const base =
+    kind === "image"
+      ? "https://raw.githubusercontent.com/" + repo.slug + "/" + repo.branch + "/"
+      : "https://github.com/" + repo.slug + "/" + (isDirectory ? "tree" : "blob") + "/" + repo.branch + "/";
+
+  return base + clean.replace(/^\.?\//, "");
+}
+
+function renderInlineMarkdown(text, repo) {
+  let output = escapeText(text);
+
+  // Images first, so the link rule below cannot swallow them.
+  output = output.replace(/!\[([^\]]*)\]\(([^)\s]+)(?:\s+&quot;[^&]*&quot;)?\)/g, function (match, alt, src) {
+    return '<img src="' + escapeAttribute(resolveReadmePath(src, repo, "image")) + '" alt="' + escapeAttribute(alt) + '" loading="lazy">';
+  });
+
+  // Inline code is stashed so emphasis rules cannot touch it.
+  const codeSpans = [];
+  output = output.replace(/`([^`]+)`/g, function (match, code) {
+    codeSpans.push(code);
+    return "\u0000CODE" + (codeSpans.length - 1) + "\u0000";
+  });
+
+  output = output.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+  output = output.replace(/__([^_]+)__/g, "<strong>$1</strong>");
+  output = output.replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<em>$2</em>");
+  output = output.replace(/~~([^~]+)~~/g, "<del>$1</del>");
+
+  output = output.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, function (match, label, href) {
+    const url = resolveReadmePath(href, repo, "link");
+    if (!url) return label;
+    return '<a href="' + escapeAttribute(url) + '" target="_blank" rel="noopener noreferrer">' + label + "</a>";
+  });
+
+  output = output.replace(/\u0000CODE(\d+)\u0000/g, function (match, index) {
+    return "<code>" + escapeText(codeSpans[Number(index)]) + "</code>";
+  });
+
+  return output;
+}
+
+function renderMarkdown(markdown, repo) {
+  const lines = String(markdown).replace(/\r\n?/g, "\n").split("\n");
+  const blocks = [];
+  const isBlank = function (line) { return /^\s*$/.test(line); };
+  const isListItem = function (line) { return /^\s*(?:[-*+]|\d+\.)\s+/.test(line); };
+  const isTableRow = function (line) { return line.indexOf("|") !== -1; };
+  const splitRow = function (line) {
+    return line.replace(/^\s*\|/, "").replace(/\|\s*$/, "").split("|").map(function (cell) { return cell.trim(); });
+  };
+
+  let index = 0;
+
+  while (index < lines.length) {
+    const line = lines[index];
+
+    if (isBlank(line)) { index++; continue; }
+
+    // Fenced code block
+    const fence = line.match(/^\s*```\s*([\w+-]*)\s*$/);
+    if (fence) {
+      const buffer = [];
+      index++;
+      while (index < lines.length && !/^\s*```/.test(lines[index])) {
+        buffer.push(lines[index]);
+        index++;
+      }
+      index++;
+      blocks.push("<pre><code>" + escapeText(buffer.join("\n")) + "</code></pre>");
+      continue;
+    }
+
+    // Heading
+    const heading = line.match(/^(#{1,6})\s+(.*)$/);
+    if (heading) {
+      const level = Math.min(heading[1].length, 5);
+      blocks.push("<h" + level + ">" + renderInlineMarkdown(heading[2], repo) + "</h" + level + ">");
+      index++;
+      continue;
+    }
+
+    // Horizontal rule
+    if (/^\s*(?:-\s*){3,}$/.test(line) || /^\s*(?:\*\s*){3,}$/.test(line) || /^\s*(?:_\s*){3,}$/.test(line)) {
+      blocks.push("<hr>");
+      index++;
+      continue;
+    }
+
+    // Blockquote
+    if (/^\s*>/.test(line)) {
+      const buffer = [];
+      while (index < lines.length && !isBlank(lines[index])) {
+        buffer.push(lines[index].replace(/^\s*>\s?/, ""));
+        index++;
+      }
+      blocks.push("<blockquote>" + renderInlineMarkdown(buffer.join(" "), repo) + "</blockquote>");
+      continue;
+    }
+
+    // Table (header row + separator row)
+    if (isTableRow(line) && index + 1 < lines.length && /^\s*\|?\s*:?-{2,}:?\s*(?:\|\s*:?-{2,}:?\s*)*\|?\s*$/.test(lines[index + 1])) {
+      const header = splitRow(line);
+      index += 2;
+
+      const rows = [];
+      while (index < lines.length && isTableRow(lines[index]) && !isBlank(lines[index])) {
+        rows.push(splitRow(lines[index]));
+        index++;
+      }
+
+      let table = "<table><thead><tr>";
+      header.forEach(function (cell) {
+        table += "<th>" + renderInlineMarkdown(cell, repo) + "</th>";
+      });
+      table += "</tr></thead><tbody>";
+
+      rows.forEach(function (row) {
+        table += "<tr>";
+        header.forEach(function (cell, column) {
+          table += "<td>" + renderInlineMarkdown(row[column] || "", repo) + "</td>";
+        });
+        table += "</tr>";
+      });
+
+      blocks.push(table + "</tbody></table>");
+      continue;
+    }
+
+    // Lists
+    if (isListItem(line)) {
+      const ordered = /^\s*\d+\./.test(line);
+      const items = [];
+
+      while (index < lines.length && isListItem(lines[index])) {
+        let text = lines[index].replace(/^\s*(?:[-*+]|\d+\.)\s+/, "");
+        index++;
+
+        // Fold soft-wrapped continuation lines into the same item.
+        while (
+          index < lines.length &&
+          !isBlank(lines[index]) &&
+          !isListItem(lines[index]) &&
+          !/^#{1,6}\s/.test(lines[index]) &&
+          !/^\s*```/.test(lines[index])
+        ) {
+          text += " " + lines[index].trim();
+          index++;
+        }
+
+        items.push("<li>" + renderInlineMarkdown(text, repo) + "</li>");
+      }
+
+      const tag = ordered ? "ol" : "ul";
+      blocks.push("<" + tag + ">" + items.join("") + "</" + tag + ">");
+      continue;
+    }
+
+    // Paragraph
+    const paragraph = [];
+    while (
+      index < lines.length &&
+      !isBlank(lines[index]) &&
+      !/^(#{1,6})\s/.test(lines[index]) &&
+      !/^\s*```/.test(lines[index]) &&
+      !/^\s*>/.test(lines[index]) &&
+      !isListItem(lines[index])
+    ) {
+      paragraph.push(lines[index]);
+      index++;
+    }
+
+    if (paragraph.length) {
+      blocks.push("<p>" + renderInlineMarkdown(paragraph.join(" "), repo) + "</p>");
+    } else {
+      index++;
+    }
+  }
+
+  // The dialog already shows the project title, so the README's own H1 is redundant.
+  return blocks.join("").replace(/^<h1>[\s\S]*?<\/h1>/, "");
+}
+
+function loadProjectReadme(data) {
+  const section = projectModal.querySelector("[data-project-modal-readme]");
+  const status = projectModal.querySelector("[data-project-modal-readme-status]");
+  const body = projectModal.querySelector("[data-project-modal-readme-body]");
+  const highlights = projectModal.querySelector("[data-project-modal-highlights]");
+
+  if (!section || !status || !body || !highlights) return;
+
+  body.innerHTML = "";
+  body.hidden = true;
+
+  if (!data.repo) {
+    section.hidden = true;
+    highlights.hidden = false;
+    return;
+  }
+
+  const repo = data.repo;
+  const cacheKey = repo.slug + "@" + repo.branch;
+  const requestId = ++readmeRequestId;
+
+  section.hidden = false;
+  highlights.hidden = true;
+  status.hidden = false;
+  status.textContent = "Loading README…";
+
+  const showMarkdown = function (markdown) {
+    if (requestId !== readmeRequestId) return;
+    body.innerHTML = renderMarkdown(markdown, repo);
+    status.hidden = true;
+    body.hidden = false;
+  };
+
+  const showFallback = function () {
+    if (requestId !== readmeRequestId) return;
+    section.hidden = true;
+    highlights.hidden = false;
+  };
+
+  if (readmeCache.has(cacheKey)) {
+    showMarkdown(readmeCache.get(cacheKey));
+    return;
+  }
+
+  fetch("https://raw.githubusercontent.com/" + repo.slug + "/" + repo.branch + "/README.md")
+    .then(function (response) {
+      if (!response.ok) throw new Error("README unavailable");
+      return response.text();
+    })
+    .then(function (markdown) {
+      readmeCache.set(cacheKey, markdown);
+      showMarkdown(markdown);
+    })
+    .catch(showFallback);
 }
 
 document.querySelectorAll("[data-project-id]").forEach(function (card) {
