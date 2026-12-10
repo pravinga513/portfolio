@@ -501,6 +501,51 @@ main {
 /* A little breathing room only once the contact rows are open */
 .sidebar.active .social-list { margin-top: 16px; }
 
+/*
+ * Stacked layouts only: on Resume and Portfolio the identity card folds to a
+ * one-line chip so the page content starts higher. The desktop column has room
+ * to spare and keeps the full card.
+ */
+@media (max-width: 1249px) {
+  .sidebar.is-compact {
+    padding: 12px 14px;
+    margin-bottom: 14px;
+  }
+
+  .sidebar.is-compact .sidebar-info {
+    gap: 12px;
+  }
+
+  .sidebar.is-compact .avatar-box {
+    padding: 2px;
+    border-radius: 14px;
+  }
+
+  .sidebar.is-compact .avatar-box img {
+    width: 42px;
+    border-radius: 12px;
+  }
+
+  .sidebar.is-compact .info-content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .sidebar.is-compact .info-content .name {
+    margin-bottom: 0;
+    font-size: 15px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .sidebar.is-compact .info-content .title,
+  .sidebar.is-compact .social-list,
+  .sidebar.is-compact .sidebar-info_more,
+  .sidebar.is-compact .info_more-btn {
+    display: none;
+  }
+}
+
 .social-item .social-link {
   display: grid;
   place-items: center;
@@ -4660,6 +4705,9 @@ function activatePage(rawName, options) {
   pages.forEach(function (page) {
     page.classList.toggle("active", page.dataset.page.toLowerCase() === name);
   });
+
+  // The identity card folds to a chip while reading Resume or Portfolio.
+  sidebar.classList.toggle("is-compact", name === "resume" || name === "portfolio");
 
   navigationLinks.forEach(function (link) {
     link.classList.toggle("active", (link.dataset.navLink || "").toLowerCase() === name);
