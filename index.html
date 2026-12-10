@@ -21,6 +21,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pravin Gaikwad | Software & Web Developer Portfolio</title>
+  <meta name="theme-color" content="#111215">
 
 
   <!-- favicon -->
@@ -2446,12 +2447,209 @@ body::after {
   margin-bottom: 8px;
   width: fit-content;
 }
+
+/*-----------------------------------*\
+  #THEME SYSTEM
+\*-----------------------------------*/
+
+:root {
+  --surface-body: #111215;
+  --surface-border: rgba(255, 255, 255, 0.08);
+  --surface-tint: rgba(255, 255, 255, 0.04);
+  --nav-solid: rgba(18, 19, 23, 0.95);
+  --accent-soft: rgba(255, 219, 112, 0.12);
+  --accent-border: rgba(255, 219, 112, 0.35);
+  --success: #4ade80;
+  --success-bg: rgba(34, 197, 94, 0.12);
+  --success-border: rgba(34, 197, 94, 0.3);
+}
+
+html[data-theme="light"] {
+  --smoky-black: #eef1f6;
+  --eerie-black-1: #ffffff;
+  --eerie-black-2: #ffffff;
+  --jet: #e2e6ee;
+  --onyx: #f3f5f9;
+  --white-1: #0f172a;
+  --white-2: #0f172a;
+  --light-gray: #475467;
+  --light-gray-70: rgba(71, 84, 103, 0.78);
+  --orange-yellow-crayola: #b45309;
+  --vegas-gold: #a16207;
+  --bittersweet-shimmer: #dc2626;
+
+  --bg-gradient-onyx: linear-gradient(to bottom right, #e6eaf2 3%, #f8f9fc 97%);
+  --bg-gradient-jet: linear-gradient(to bottom right, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0) 100%), #ffffff;
+  --border-gradient-onyx: linear-gradient(to bottom right, #d9dfea 0%, rgba(217, 223, 234, 0) 55%);
+  --bg-gradient-yellow-1: linear-gradient(to bottom right, #fde68a 0%, rgba(253, 230, 138, 0) 50%);
+  --bg-gradient-yellow-2: linear-gradient(135deg, rgba(251, 191, 36, 0.18) 0%, rgba(251, 191, 36, 0) 60%), #ffffff;
+  --text-gradient-yellow: linear-gradient(to right, #d97706, #b45309);
+
+  --shadow-1: -4px 8px 24px rgba(15, 23, 42, 0.07);
+  --shadow-2: 0 16px 30px rgba(15, 23, 42, 0.07);
+  --shadow-3: 0 16px 40px rgba(15, 23, 42, 0.07);
+  --shadow-4: 0 25px 50px rgba(15, 23, 42, 0.07);
+  --shadow-5: 0 24px 60px rgba(15, 23, 42, 0.12);
+
+  --surface-body: #eef1f6;
+  --surface-border: rgba(15, 23, 42, 0.09);
+  --surface-tint: rgba(15, 23, 42, 0.04);
+  --nav-solid: rgba(255, 255, 255, 0.95);
+  --accent-soft: rgba(180, 83, 9, 0.1);
+  --accent-border: rgba(180, 83, 9, 0.32);
+  --success: #15803d;
+  --success-bg: rgba(22, 163, 74, 0.1);
+  --success-border: rgba(22, 163, 74, 0.28);
+}
+
+body { background-color: var(--surface-body); }
+
+.sidebar,
+.main-content { border: 1px solid var(--surface-border); }
+
+html[data-theme="light"] .sidebar,
+html[data-theme="light"] .main-content {
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.1), 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.status-badge {
+  background: var(--success-bg);
+  border-color: var(--success-border);
+  color: var(--success);
+}
+
+.status-dot {
+  background-color: var(--success);
+  box-shadow: 0 0 10px var(--success);
+}
+
+.resume-status { color: var(--success); }
+
+.clients-item,
+.filter-item button { background: var(--surface-tint); border-color: var(--surface-border); }
+
+.connect-card,
+.stat-card { border-color: var(--surface-border); }
+
+html[data-theme="light"] .clients-item:hover,
+html[data-theme="light"] .stat-card:hover,
+html[data-theme="light"] .connect-card:hover,
+html[data-theme="light"] .service-item:hover,
+html[data-theme="light"] .project-item:hover { border-color: var(--accent-border); }
+
+html[data-theme="light"] .resume-download-btn { color: #3d2400; }
+html[data-theme="light"] .select-item button:hover { --eerie-black-2: #e9edf4; }
+html[data-theme="light"] .overlay { background: hsl(215, 28%, 22%); }
+html[data-theme="light"] .navbar { background: rgba(255, 255, 255, 0.85); }
+html[data-theme="light"] .project-tag,
+html[data-theme="light"] .featured-badge {
+  background: rgba(180, 83, 9, 0.08);
+  border-color: rgba(180, 83, 9, 0.22);
+}
+
+@media (max-width: 1023px) {
+  html[data-theme="light"] .navbar {
+    background: var(--nav-solid) !important;
+    border-top-color: var(--surface-border) !important;
+    box-shadow: 0 -10px 30px rgba(15, 23, 42, 0.08) !important;
+  }
+}
+
+/*-----------------------------------*\
+  #THEME TOGGLE
+\*-----------------------------------*/
+
+.theme-toggle { justify-content: center; }
+
+.theme-toggle ion-icon {
+  font-size: 19px;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.theme-toggle:hover ion-icon { transform: rotate(35deg); }
+
+@media (max-width: 1023px) {
+  .navbar-item-theme { flex: 0 0 auto !important; }
+  .theme-toggle { padding: 6px 10px !important; }
+  .theme-toggle ion-icon { font-size: 20px; }
+}
+
+/*-----------------------------------*\
+  #MOTION
+\*-----------------------------------*/
+
+html { scroll-behavior: smooth; }
+
+article.active > * {
+  animation: revealUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+article.active > *:nth-child(1) { animation-delay: 0.02s; }
+article.active > *:nth-child(2) { animation-delay: 0.07s; }
+article.active > *:nth-child(3) { animation-delay: 0.13s; }
+article.active > *:nth-child(4) { animation-delay: 0.19s; }
+article.active > *:nth-child(5) { animation-delay: 0.25s; }
+article.active > *:nth-child(n + 6) { animation-delay: 0.3s; }
+
+@keyframes revealUp {
+  0% { opacity: 0; transform: translateY(14px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.navbar-link {
+  position: relative;
+  border-radius: 12px;
+  transition: color 0.25s ease, background-color 0.25s ease;
+}
+
+.navbar-link.active { background: var(--accent-soft); }
+
+.skill-progress-fill { transform-origin: left center; }
+
+article.active .skill-progress-fill {
+  animation: growBar 1s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+}
+
+@keyframes growBar {
+  0% { transform: scaleX(0); }
+  100% { transform: scaleX(1); }
+}
+
+:focus-visible {
+  outline: 2px solid var(--orange-yellow-crayola);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
   </style>
 
   <!-- - google font link -->
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com"/>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+
+  <!-- Apply saved/system theme before first paint to avoid a flash -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("theme");
+        var systemLight = window.matchMedia("(prefers-color-scheme: light)").matches;
+        document.documentElement.setAttribute("data-theme", saved || (systemLight ? "light" : "dark"));
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
 </head>
 
 <body>
@@ -2532,7 +2730,7 @@ body::after {
             <div class="contact-info">
               <p class="contact-title">Website</p>
 
-              <a href="https://pg513.in" target="_blank" class="contact-link">pg513.in</a>
+              <a href="https://pg513.in" target="_blank" rel="noopener noreferrer" class="contact-link">pg513.in</a>
             </div>
 
           </li>
@@ -2572,12 +2770,12 @@ body::after {
        <ul class="social-list">
 
           <li class="social-item">
-            <a href="https://github.com/pravinga513" class="social-link">
+            <a href="https://github.com/pravinga513" class="social-link" aria-label="GitHub">
       <ion-icon name="logo-github"></ion-icon>       
             </a>
           </li>
            <li class="social-item">
-            <a href="https://www.linkedin.com/in/pravinga513" class="social-link">
+            <a href="https://www.linkedin.com/in/pravinga513" class="social-link" aria-label="LinkedIn">
    	<ion-icon name="logo-linkedin"></ion-icon>       
             </a>
           </li>
@@ -2589,7 +2787,7 @@ body::after {
           </li>
 
           <li class="social-item">
-            <a href="https://instagram.com/pravinga513" class="social-link">
+            <a href="https://instagram.com/pravinga513" class="social-link" aria-label="Instagram">
               <ion-icon name="logo-instagram"></ion-icon>
             </a>
           </li>
@@ -2646,6 +2844,12 @@ body::after {
             <button class="navbar-link" data-nav-link="contact">
               <ion-icon name="chatbubble-ellipses-outline"></ion-icon>
               <span>Contact</span>
+            </button>
+          </li>
+
+          <li class="navbar-item navbar-item-theme">
+            <button class="navbar-link theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme" title="Switch to light theme">
+              <ion-icon name="sunny-outline"></ion-icon>
             </button>
           </li>
 
@@ -3233,7 +3437,7 @@ body::after {
           <ul class="project-list">
 
             <li class="project-item active" data-filter-item data-category="applications">
-              <a href="https://github.com/pravinga513" target="_blank">
+              <a href="https://github.com/pravinga513" target="_blank" rel="noopener noreferrer">
 
                 <figure class="project-img">
                   <div class="project-item-icon-box">
@@ -3265,7 +3469,7 @@ body::after {
             </li>
 
             <li class="project-item active" data-filter-item data-category="web development">
-              <a href="https://github.com/pravinga513" target="_blank">
+              <a href="https://github.com/pravinga513" target="_blank" rel="noopener noreferrer">
 
                 <figure class="project-img">
                   <div class="project-item-icon-box">
@@ -3297,7 +3501,7 @@ body::after {
             </li>
 
             <li class="project-item active" data-filter-item data-category="game development">
-              <a href="https://play.google.com/store/apps/dev?id=8375254045273886932" target="_blank">
+              <a href="https://play.google.com/store/apps/dev?id=8375254045273886932" target="_blank" rel="noopener noreferrer">
 
                 <figure class="project-img">
                   <div class="project-item-icon-box">
@@ -3328,7 +3532,7 @@ body::after {
             </li>
 
             <li class="project-item active" data-filter-item data-category="game development">
-              <a href="https://github.com/pravinga513" target="_blank">
+              <a href="https://github.com/pravinga513" target="_blank" rel="noopener noreferrer">
 
                 <figure class="project-img">
                   <div class="project-item-icon-box">
@@ -3359,7 +3563,7 @@ body::after {
             </li>
 
             <li class="project-item active" data-filter-item data-category="web development">
-              <a href="https://pg513.in" target="_blank">
+              <a href="https://pg513.in" target="_blank" rel="noopener noreferrer">
 
                 <figure class="project-img">
                   <div class="project-item-icon-box">
@@ -3418,7 +3622,7 @@ body::after {
         <section class="quick-connect">
           <h3 class="h3 form-title">Direct Connect</h3>
           <div class="connect-cards">
-            <a href="https://wa.me/918600125548" target="_blank" class="connect-card">
+            <a href="https://wa.me/918600125548" target="_blank" rel="noopener noreferrer" class="connect-card">
               <ion-icon name="logo-whatsapp"></ion-icon>
               <div>
                 <h4>WhatsApp</h4>
@@ -3432,7 +3636,7 @@ body::after {
                 <p>pravinga513@gmail.com</p>
               </div>
             </a>
-            <a href="https://www.linkedin.com/in/pravinga513" target="_blank" class="connect-card">
+            <a href="https://www.linkedin.com/in/pravinga513" target="_blank" rel="noopener noreferrer" class="connect-card">
               <ion-icon name="logo-linkedin"></ion-icon>
               <div>
                 <h4>LinkedIn</h4>
@@ -3483,43 +3687,125 @@ if (sidebarBtn) {
   sidebarBtn.addEventListener("click", function () { elementToggleFunc(sidebar); });
 }
 
-// Navigation functionality
-const navigationLinks = document.querySelectorAll("[data-nav-link]");
-const pages = document.querySelectorAll("[data-page]");
+/* ---------- Theme toggle ---------- */
+const themeToggleBtn = document.querySelector("[data-theme-toggle]");
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-navigationLinks.forEach(btn => {
-  btn.addEventListener("click", function () {
-    const targetPage = (this.dataset.navLink || this.textContent).trim().toLowerCase();
+function syncThemeButton(theme) {
+  if (!themeToggleBtn) return;
 
-    // Auto-minimize sidebar contacts on mobile except when Contact is clicked
-    if (sidebar) {
-      if (targetPage === "contact") {
-        sidebar.classList.add("active");
-      } else {
-        sidebar.classList.remove("active");
-      }
+  const icon = themeToggleBtn.querySelector("ion-icon");
+  const isLight = theme === "light";
+
+  if (icon) icon.setAttribute("name", isLight ? "moon-outline" : "sunny-outline");
+
+  const label = isLight ? "Switch to dark theme" : "Switch to light theme";
+  themeToggleBtn.setAttribute("aria-label", label);
+  themeToggleBtn.setAttribute("title", label);
+
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute("content", isLight ? "#eef1f6" : "#111215");
+}
+
+syncThemeButton(document.documentElement.getAttribute("data-theme") || "dark");
+
+if (themeToggleBtn) {
+  themeToggleBtn.addEventListener("click", function () {
+    const next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+
+    document.documentElement.setAttribute("data-theme", next);
+    syncThemeButton(next);
+
+    try { localStorage.setItem("theme", next); } catch (e) { /* storage unavailable */ }
+  });
+}
+
+/* ---------- Stats count-up ---------- */
+const statNumbers = document.querySelectorAll(".stat-num");
+
+function playStats() {
+  if (prefersReducedMotion.matches) return;
+
+  statNumbers.forEach(function (el) {
+    const match = el.textContent.trim().match(/^(\d+)(.*)$/);
+    if (!match) return;
+
+    const target = parseInt(match[1], 10);
+    const suffix = match[2] || "";
+    const duration = 900;
+    const startTime = performance.now();
+
+    function tick(now) {
+      const progress = Math.min((now - startTime) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+
+      el.textContent = Math.round(target * eased) + suffix;
+      if (progress < 1) requestAnimationFrame(tick);
     }
 
-    pages.forEach(page => {
-      if (page.dataset.page.toLowerCase() === targetPage) {
-        page.classList.add("active");
-      } else {
-        page.classList.remove("active");
-      }
-    });
+    el.textContent = "0" + suffix;
+    requestAnimationFrame(tick);
+  });
+}
 
-    navigationLinks.forEach(b => {
-      const bTarget = (b.dataset.navLink || b.textContent).trim().toLowerCase();
-      if (bTarget === targetPage) {
-        b.classList.add("active");
-      } else {
-        b.classList.remove("active");
-      }
-    });
+/* ---------- Page routing (hash based) ---------- */
+const navigationLinks = document.querySelectorAll("[data-nav-link]");
+const pages = document.querySelectorAll("[data-page]");
+const pageNames = ["about", "resume", "portfolio", "contact"];
+const baseTitle = "Pravin Gaikwad | Software & Web Developer Portfolio";
+const pageTitles = {
+  about: baseTitle,
+  resume: "Resume — Pravin Gaikwad",
+  portfolio: "Portfolio — Pravin Gaikwad",
+  contact: "Contact — Pravin Gaikwad"
+};
 
-    window.scrollTo({ top: 0, behavior: "smooth" });
+function activatePage(rawName, options) {
+  const opts = options || {};
+  let name = (rawName || "").trim().toLowerCase();
+
+  if (pageNames.indexOf(name) === -1) name = "about";
+
+  pages.forEach(function (page) {
+    page.classList.toggle("active", page.dataset.page.toLowerCase() === name);
+  });
+
+  navigationLinks.forEach(function (link) {
+    link.classList.toggle("active", (link.dataset.navLink || "").toLowerCase() === name);
+  });
+
+  document.title = pageTitles[name] || baseTitle;
+
+  // Auto-expand sidebar contacts when Contact is opened, collapse otherwise
+  if (sidebar) sidebar.classList.toggle("active", name === "contact");
+
+  if (name === "about") playStats();
+
+  if (opts.scroll !== false) {
+    window.scrollTo({
+      top: 0,
+      behavior: prefersReducedMotion.matches ? "auto" : "smooth"
+    });
+  }
+}
+
+navigationLinks.forEach(function (link) {
+  link.addEventListener("click", function () {
+    const name = (link.dataset.navLink || "").toLowerCase();
+
+    if (window.location.hash === "#" + name) {
+      activatePage(name);
+    } else {
+      window.location.hash = name;
+    }
   });
 });
+
+window.addEventListener("hashchange", function () {
+  activatePage(window.location.hash.slice(1));
+});
+
+activatePage(window.location.hash.slice(1), { scroll: false });
 
 // Project filter functionality
 const filterBtns = document.querySelectorAll("[data-filter-btn]");
