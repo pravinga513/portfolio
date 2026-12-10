@@ -98,3 +98,44 @@ hide: Tech Stack, Roadmap
   hiding a caveat paragraph or an internal note while keeping it in the repo.
 - If the fetch fails (no README, offline, rate limit) the dialog silently falls back to
   the hand-written `features` list — projects are never blank.
+
+## Resume variants live in `resume.js`
+
+The Resume page has a picker with one option per target role. Adding or editing a
+variant is a data change in `resume.js`, not a markup change in `index.html`:
+
+```js
+window.RESUME_DATA = {
+  "default": "web",
+  "variants": [
+    {
+      "id": "web",
+      "label": "Web Developer",             // switcher button text
+      "icon": "code-slash-outline",         // ionicons name
+      "role": "Web Developer",              // under the name in the header
+      "summary": "Two or three sentences.",
+      "pdf": "assets/resumes/Pravin_Gaikwad_Web_Developer_Resume.pdf",
+      "pdfLabel": "Download web résumé",    // button label + aria-label
+      "projectsLabel": "Projects",          // heading above the project list
+      "skills": [
+        { "icon": "code-slash-outline", "title": "Web Development",
+          "tags": "HTML5 · CSS3 · Tailwind", "level": 88 }
+      ],
+      "projects": [
+        { "tag": "PWA", "title": "PrOS — Personal Operating System",
+          "summary": "…", "tech": "JavaScript · PWA · Firebase",
+          "url": "https://example.com" }
+      ]
+    }
+  ]
+};
+```
+
+- A variant swaps the role, summary, skills list, project list and PDF link; the shared
+  sections (education, experience, achievements) stay in `index.html` and never change.
+- `level` is 0–100 and drives both the percentage and the progress bar width.
+- A project without `url` renders as plain text; with `url` the title becomes a link.
+- The chosen variant is remembered in `localStorage` under `resumeVariant`; the picker
+  falls back to `default` if that id no longer exists.
+- PDFs sit in `assets/resumes/` so the `download` link works on `file://`, on GitHub
+  Pages and offline. Keep the copied PDFs in sync with the source documents.

@@ -2422,6 +2422,54 @@ body::after {
   letter-spacing: 0.2px;
 }
 
+/* Resume variant picker */
+.resume-switcher {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-bottom: 20px;
+  padding: 5px;
+  background: var(--surface-tint);
+  border: 1px solid var(--surface-border);
+  border-radius: 12px;
+}
+
+.resume-option {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: none;
+  color: var(--light-gray-70);
+  font-size: 11.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: var(--transition-1);
+}
+
+.resume-option ion-icon { font-size: 15px; }
+
+.resume-option:hover { color: var(--white-2); }
+
+.resume-option.is-active {
+  color: var(--orange-yellow-crayola);
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+}
+
+@media (max-width: 380px) {
+  .resume-option {
+    gap: 4px;
+    font-size: 10.5px;
+    padding: 8px 6px;
+  }
+
+  .resume-option ion-icon { display: none; }
+}
+
 /* Resume summary card */
 .resume-hero {
   position: relative;
@@ -2622,6 +2670,10 @@ body::after {
   margin-bottom: 4px;
 }
 
+.resume .timeline-item-title a { color: inherit; }
+
+.resume .timeline-item-title a:hover { color: var(--orange-yellow-crayola); }
+
 .resume .timeline-list span {
   grid-column: 1;
   grid-row: 1 / span 2;
@@ -2644,6 +2696,16 @@ body::after {
   color: var(--light-gray);
   font-size: 12.5px;
   line-height: 1.6;
+}
+
+.resume .timeline-tech {
+  grid-column: 2;
+  grid-row: 3;
+  margin-top: 4px;
+  color: var(--orange-yellow-crayola);
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1.5;
 }
 
 @media (max-width: 579px) {
@@ -3785,20 +3847,24 @@ html[data-theme="light"] .project-modal-close { background: rgba(15, 23, 42, 0.5
           <h2 class="h2 article-title">Resume</h2>
         </header>
 
+        <div class="resume-switcher" data-resume-switcher role="group" aria-label="Choose resume version"></div>
+
         <section class="resume-hero" aria-label="Resume summary">
 
           <div class="resume-hero-head">
             <div>
               <p class="resume-eyebrow">Curriculum Vitae</p>
               <h3 class="resume-name">Pravin Gaikwad</h3>
-              <p class="resume-role">Web Developer · Aspiring Software Developer</p>
+              <p class="resume-role" data-resume-role>Web Developer</p>
             </div>
 
             <span class="resume-availability">Open to opportunities</span>
           </div>
 
-          <p class="resume-summary">
-            I build web apps, desktop software and games with JavaScript, PHP and Java.
+          <p class="resume-summary" data-resume-summary>
+            B.Com (Computer Applications) student with hands-on experience building responsive web
+            apps using JavaScript, PHP, HTML, CSS and SQL — including API integrations, browser
+            notifications and data-driven workflows.
           </p>
 
           <div class="resume-hero-foot">
@@ -3817,11 +3883,25 @@ html[data-theme="light"] .project-modal-close { background: rgba(15, 23, 42, 0.5
               </li>
             </ul>
 
-            <a href="mailto:pravinga513@gmail.com?subject=Resume%20Inquiry%20-%20Pravin%20Gaikwad" class="resume-download-btn">
-              <ion-icon name="document-text-outline"></ion-icon>
-              <span>Request detailed resume</span>
+            <a href="assets/resumes/Pravin_Gaikwad_Web_Developer_Resume.pdf" download class="resume-download-btn" data-resume-download>
+              <ion-icon name="download-outline"></ion-icon>
+              <span data-resume-download-label>Download web résumé</span>
             </a>
           </div>
+
+        </section>
+
+        <section class="timeline" data-resume-projects-section hidden>
+
+          <div class="title-wrapper">
+            <div class="icon-box">
+              <ion-icon name="layers-outline"></ion-icon>
+            </div>
+
+            <h3 class="h3" data-resume-projects-title>Projects</h3>
+          </div>
+
+          <ol class="timeline-list" data-resume-projects></ol>
 
         </section>
 
@@ -3991,7 +4071,7 @@ html[data-theme="light"] .project-modal-close { background: rgba(15, 23, 42, 0.5
             <h3 class="h3 skills-title">My skills</h3>
           </div>
 
-          <ul class="skills-list">
+          <ul class="skills-list" data-resume-skills>
 
             <li class="skills-item">
 
@@ -4354,6 +4434,7 @@ html[data-theme="light"] .project-modal-close { background: rgba(15, 23, 42, 0.5
   </nav>
 
 <script src="content.js"></script>
+<script src="resume.js"></script>
 
 <script>
 // Element toggle function
@@ -5174,6 +5255,129 @@ if (form && formInputs.length && formBtn) {
     window.open(whatsappURL, "_blank");
   });
 }
+
+/* ---------- Resume versions (resume.js) ---------- */
+/*
+ * Each variant supplies its own role, summary, skills, projects and PDF.
+ * Shared sections (education, experience, achievements) stay in the markup.
+ */
+(function () {
+  const data = window.RESUME_DATA;
+  const variants = data && Array.isArray(data.variants) ? data.variants : [];
+  if (!variants.length) return;
+
+  const switcher = document.querySelector("[data-resume-switcher]");
+  const roleEl = document.querySelector("[data-resume-role]");
+  const summaryEl = document.querySelector("[data-resume-summary]");
+  const downloadEl = document.querySelector("[data-resume-download]");
+  const downloadLabel = document.querySelector("[data-resume-download-label]");
+  const projectsSection = document.querySelector("[data-resume-projects-section]");
+  const projectsTitle = document.querySelector("[data-resume-projects-title]");
+  const projectsList = document.querySelector("[data-resume-projects]");
+  const skillsList = document.querySelector("[data-resume-skills]");
+  const storageKey = "resumeVariant";
+
+  function skillMarkup(skill) {
+    const level = Math.max(0, Math.min(100, Number(skill.level) || 0));
+
+    return (
+      '<li class="skills-item">' +
+        '<div class="skill-head">' +
+          '<span class="skill-icon"><ion-icon name="' + escapeAttribute(skill.icon || "ellipse-outline") + '"></ion-icon></span>' +
+          '<div class="skill-copy">' +
+            '<h5 class="h5">' + escapeText(skill.title) + '</h5>' +
+            '<p class="skill-tags">' + escapeText(skill.tags) + '</p>' +
+          '</div>' +
+          '<data class="skill-level" value="' + level + '">' + level + '%</data>' +
+        '</div>' +
+        '<div class="skill-progress-bg">' +
+          '<div class="skill-progress-fill" style="width: ' + level + '%;"></div>' +
+        '</div>' +
+      '</li>'
+    );
+  }
+
+  function projectMarkup(project) {
+    const title = project.url
+      ? '<a href="' + escapeAttribute(project.url) + '" target="_blank" rel="noopener noreferrer">' +
+          escapeText(project.title) + '</a>'
+      : escapeText(project.title);
+
+    return (
+      '<li class="timeline-item">' +
+        '<span>' + escapeText(project.tag || "Project") + '</span>' +
+        '<h4 class="h4 timeline-item-title">' + title + '</h4>' +
+        '<p class="timeline-text">' + escapeText(project.summary || "") + '</p>' +
+        (project.tech ? '<p class="timeline-text timeline-tech">' + escapeText(project.tech) + '</p>' : '') +
+      '</li>'
+    );
+  }
+
+  function renderVariant(id) {
+    const variant = variants.find(function (item) { return item.id === id; }) || variants[0];
+    if (!variant) return;
+
+    if (roleEl) roleEl.textContent = variant.role;
+    if (summaryEl) summaryEl.textContent = variant.summary;
+
+    if (downloadEl) {
+      downloadEl.href = variant.pdf;
+      downloadEl.setAttribute("aria-label", variant.pdfLabel + " (PDF)");
+    }
+    if (downloadLabel) downloadLabel.textContent = variant.pdfLabel;
+
+    if (skillsList) skillsList.innerHTML = (variant.skills || []).map(skillMarkup).join("");
+
+    if (projectsSection && projectsList) {
+      const projects = variant.projects || [];
+      projectsSection.hidden = !projects.length;
+      if (projectsTitle) projectsTitle.textContent = variant.projectsLabel || "Selected Projects";
+      projectsList.innerHTML = projects.map(projectMarkup).join("");
+    }
+
+    if (switcher) {
+      Array.prototype.forEach.call(switcher.querySelectorAll("[data-resume-variant]"), function (btn) {
+        const active = btn.dataset.resumeVariant === variant.id;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-pressed", String(active));
+      });
+    }
+
+    document.documentElement.setAttribute("data-resume", variant.id);
+
+    try {
+      localStorage.setItem(storageKey, variant.id);
+    } catch (error) {
+      /* storage may be blocked on file:// in some browsers */
+    }
+  }
+
+  if (switcher) {
+    switcher.innerHTML = variants.map(function (variant) {
+      return (
+        '<button class="resume-option" type="button" data-resume-variant="' + escapeAttribute(variant.id) + '" aria-pressed="false">' +
+          '<ion-icon name="' + escapeAttribute(variant.icon || "document-text-outline") + '" aria-hidden="true"></ion-icon>' +
+          '<span>' + escapeText(variant.label) + '</span>' +
+        '</button>'
+      );
+    }).join("");
+
+    switcher.addEventListener("click", function (event) {
+      const button = event.target.closest("[data-resume-variant]");
+      if (button) renderVariant(button.dataset.resumeVariant);
+    });
+  }
+
+  let saved = null;
+  try {
+    saved = localStorage.getItem(storageKey);
+  } catch (error) {
+    saved = null;
+  }
+
+  const known = variants.some(function (variant) { return variant.id === saved; });
+  renderVariant(known ? saved : (data.default || variants[0].id));
+})();
 </script>
 
   <!-- ionicon link= -->
