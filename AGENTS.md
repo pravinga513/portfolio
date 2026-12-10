@@ -22,13 +22,54 @@ Personal portfolio of Pravin Gaikwad — a single self-contained page: `index.ht
 - Respect `prefers-reduced-motion` for any new animation.
 - Line endings: the repo stores CRLF; keep `core.autocrlf=false` locally so diffs stay clean.
 
-## Project content lives in GitHub READMEs
+## Project content lives in `content.js`
+
+The portfolio cards and the detail popup are rendered from `content.js` — edit that
+file, not `index.html`, to change project copy, order, links, tags or images.
+
+```js
+window.PORTFOLIO_DATA = {
+  "projects": [
+    {
+      "id": "dv-one",                       // unique, used by card + popup
+      "title": "DV ONE | Aviation Institute Management",
+      "filter": "Applications",             // filter button it belongs to
+      "category": "Desktop application",    // shown inside the popup
+      "badge": "🖥️ JavaFX Desktop System",
+      "image": "https://…/dashboard.png",   // card cover + popup hero
+      "alt": "DV ONE dashboard",
+      "link": "https://github.com/pravinga513",
+      "linkText": "View on GitHub",
+      "repo": { "slug": "pravinga513/DV-One", "branch": "main" },  // optional
+      "description": "…",
+      "features": ["…", "…"],
+      "tags": ["Java", "JavaFX"]
+    }
+  ]
+};
+```
+
+- Filter buttons are generated from the `filter` values present in the data, so a new
+  category needs no markup change.
+- A new project is one more object in the array; order in the file is order on the page.
+- Values are plain text — the renderer escapes them, so HTML in a string is shown literally.
+- Fallback: if `content.js` fails to load, the portfolio section prints a short
+  "content could not be loaded" line instead of breaking the page.
+
+### Why a `.js` file and not `fetch("content.json")`
+
+`fetch` of a local file is blocked by the browser when `index.html` is opened from disk
+(`file://`), which is how the site is previewed locally. A `<script src="content.js">`
+works over `file://`, on GitHub Pages, and offline. The file is JSON wrapped in one
+assignment, so the contents stay pure JSON.
+
+## Project READMEs
 
 Project copy is not maintained in `index.html`. Each project card opens a dialog that
 fetches `https://raw.githubusercontent.com/<slug>/<branch>/README.md` — so editing a
 README updates the site with no code change and no deploy.
 
-To route a project to its README, add to its entry in the `projectDetails` object:
+`content.js` routes a project to its README with:
 
 ```js
 repo: { slug: "pravinga513/DV-One", branch: "main" }
