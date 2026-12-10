@@ -4511,15 +4511,43 @@ const elementToggleFunc = function (elem) { elem.classList.toggle("active"); };
 // Collapse/expand the contact details panel; identity and socials stay visible
 const sidebar = document.querySelector("[data-sidebar]");
 const sidebarBtn = document.querySelector("[data-sidebar-btn]");
+
+function setSidebarExpanded(expanded) {
+  if (!sidebar || !sidebarBtn) return;
+
+  sidebar.classList.toggle("active", expanded);
+
+  const label = expanded ? "Hide contact details" : "Show contact details";
+  sidebarBtn.setAttribute("aria-expanded", String(expanded));
+  sidebarBtn.setAttribute("aria-label", label);
+  sidebarBtn.setAttribute("title", label);
+}
+
 if (sidebar && sidebarBtn) {
   sidebarBtn.addEventListener("click", function () {
-    const expanded = sidebar.classList.toggle("active");
-    const label = expanded ? "Hide contact details" : "Show contact details";
-    sidebarBtn.setAttribute("aria-expanded", String(expanded));
-    sidebarBtn.setAttribute("aria-label", label);
-    sidebarBtn.setAttribute("title", label);
+    setSidebarExpanded(!sidebar.classList.contains("active"));
   });
 }
+
+/*
+ * Stacked layouts put the sidebar above the page, so it follows the active
+ * page: About and Contact open the contact details, Resume and Portfolio fold
+ * the card away again. Desktop keeps the card open on every page.
+ */
+const sidebarFollowsQuery = window.matchMedia("(max-width: 1249px)");
+
+function syncSidebarToPage(name) {
+  if (!sidebarFollowsQuery.matches) return;
+  setSidebarExpanded(name === "about" || name === "contact");
+}
+
+// Keep the rule true when the layout switches between stacked and side-by-side
+sidebarFollowsQuery.addEventListener("change", function (event) {
+  if (!event.matches) return;
+
+  const activePage = document.querySelector("[data-page].active");
+  syncSidebarToPage(activePage ? activePage.dataset.page.toLowerCase() : "about");
+});
 
 /* ---------- Portfolio content from content.js ---------- */
 /*
@@ -4708,6 +4736,9 @@ function activatePage(rawName, options) {
 
   // The identity card folds to a chip while reading Resume or Portfolio.
   sidebar.classList.toggle("is-compact", name === "resume" || name === "portfolio");
+
+  // On stacked layouts the contact details follow that same rule.
+  syncSidebarToPage(name);
 
   navigationLinks.forEach(function (link) {
     link.classList.toggle("active", (link.dataset.navLink || "").toLowerCase() === name);
