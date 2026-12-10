@@ -3897,7 +3897,7 @@ html[data-theme="light"] .project-modal-close { background: rgba(15, 23, 42, 0.5
                     <ion-icon name="eye-outline"></ion-icon>
                   </div>
 
-                  <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=700&q=80" alt="DV ONE Aviation Institute Management System" loading="lazy">
+                  <img src="https://raw.githubusercontent.com/pravinga513/DV-One/main/docs/screenshots/dashboard.png" alt="DV ONE dashboard — operational overview" loading="lazy">
                 </figure>
 
                 <span class="featured-badge">🖥️ JavaFX Desktop System</span>
@@ -4354,6 +4354,38 @@ if (themeToggleBtn) {
 
     try { localStorage.setItem("theme", next); } catch (e) { /* storage unavailable */ }
   });
+}
+
+/* ---------- Navbar placement ---------- */
+/*
+ * On mobile the navbar must be a direct child of <body>: the content card has
+ * `backdrop-filter`, which would otherwise become the containing block for the
+ * fixed navbar and pin it inside the card instead of the viewport.
+ * From 1024px up the opposite is true — the navbar is absolutely positioned in
+ * the card's top-right corner, so it has to live inside `.main-content`.
+ */
+
+const navbarElement = document.querySelector(".navbar");
+const navbarCardHost = document.querySelector(".main-content");
+const desktopNavQuery = window.matchMedia("(min-width: 1024px)");
+
+function syncNavbarPlacement() {
+  if (!navbarElement || !navbarCardHost) return;
+
+  if (desktopNavQuery.matches) {
+    if (navbarElement.parentElement !== navbarCardHost) navbarCardHost.prepend(navbarElement);
+    return;
+  }
+
+  if (navbarElement.parentElement !== document.body) document.body.appendChild(navbarElement);
+}
+
+syncNavbarPlacement();
+
+if (typeof desktopNavQuery.addEventListener === "function") {
+  desktopNavQuery.addEventListener("change", syncNavbarPlacement);
+} else if (typeof desktopNavQuery.addListener === "function") {
+  desktopNavQuery.addListener(syncNavbarPlacement);
 }
 
 /* ---------- Stats count-up ---------- */
@@ -4966,6 +4998,22 @@ function loadProjectReadme(data) {
     const meta = parsePortfolioMeta(markdown);
     applyPortfolioMeta(meta);
     body.innerHTML = renderMarkdown(stripHtmlComments(markdown), repo, meta.hide);
+
+    // Don't show the cover image twice: the first README image often is the one
+    // already used as the dialog hero, so drop it and its now-empty heading.
+    const heroSrc = projectModal.querySelector("[data-project-modal-image]").getAttribute("src");
+    const firstImage = body.querySelector("img");
+
+    if (heroSrc && firstImage && firstImage.getAttribute("src") === heroSrc) {
+      const wrapper = firstImage.parentElement;
+      const heading = wrapper ? wrapper.previousElementSibling : null;
+
+      firstImage.remove();
+      if (wrapper && wrapper.tagName === "P" && !wrapper.textContent.trim() && !wrapper.querySelector("img")) {
+        wrapper.remove();
+      }
+      if (heading && /^H[1-6]$/.test(heading.tagName)) heading.remove();
+    }
 
     section.hidden = false;
     highlights.hidden = true;
