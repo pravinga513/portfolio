@@ -2826,12 +2826,6 @@ body.modal-open { overflow: hidden; }
   font-size: 17px;
 }
 
-.project-readme-status {
-  color: var(--light-gray-70);
-  font-size: 13px;
-  font-style: italic;
-}
-
 .project-readme-body {
   display: grid;
   gap: 10px;
@@ -4240,8 +4234,6 @@ html[data-theme="light"] .project-modal-close { background: rgba(15, 23, 42, 0.5
             <span>From the README</span>
           </h4>
 
-          <p class="project-readme-status" data-project-modal-readme-status>Loading README…</p>
-
           <div class="project-readme-body" data-project-modal-readme-body></div>
 
         </section>
@@ -4474,6 +4466,8 @@ const projectDetails = {
     title: "PrOS | Personal Operating System",
     category: "Web application / PWA",
     badge: "🧩 Modular Productivity PWA",
+    // Shows the README automatically as soon as the repo has one.
+    repo: { slug: "pravinga513/PrOS", branch: "main" },
     description: "A modular personal productivity system that brings tasks, habits, goals, finances and notes into a single installable app with offline-first storage and cloud sync.",
     features: [
       "Tasks, habits and goal tracking",
@@ -4490,6 +4484,7 @@ const projectDetails = {
     title: "Class Timetable & Event Reminder System",
     category: "Web application",
     badge: "🏆 2nd Place · SM Techno Vanza 2K26",
+    repo: { slug: "pravinga513/classManagement", branch: "main" },
     description: "A college communication platform built with a teammate. Students check class timetables and college events, and get browser push notifications when the schedule changes.",
     features: [
       "Live class timetable for students",
@@ -4647,8 +4642,7 @@ function escapeAttribute(value) {
   return escapeText(value).replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 }
 
-function resolveReadmePath(path, repo, kind) {
-  const clean = String(path || "").trim().replace(/^<|>$/g, "");
+function resolveReadmePath(path, repo, kind) {  const clean = String(path || "").trim().replace(/^<|>$/g, "");
 
   if (!clean) return "";
   if (/^(https?:|mailto:|data:|#)/i.test(clean)) return clean;
@@ -4696,7 +4690,82 @@ function renderInlineMarkdown(text, repo) {
   return output;
 }
 
-function renderMarkdown(markdown, repo) {
+/* ---------- README metadata ---------- */
+/*
+ * Content lives in the project's README, not in this file. To control what the
+ * dialog shows, put an HTML comment at the very top of the README — GitHub hides
+ * it from readers, the portfolio reads it:
+ *
+ *   <!-- portfolio
+ *   title: DV ONE | Aviation Institute Management
+ *   category: Desktop application
+ *   badge: JavaFX Desktop System
+ *   summary: One or two sentences a visitor understands.
+ *   tags: Java, JavaFX, SQLite
+ *   link: https://example.com
+ *   linktext: Visit live site
+ *   hide: Tech Stack, Roadmap
+ *   -->
+ */
+
+function parsePortfolioMeta(markdown) {
+  const match = String(markdown).match(/<!--\s*portfolio\b([\s\S]*?)-->/i);
+  if (!match) return {};
+
+  const meta = {};
+
+  match[1].split("\n").forEach(function (line) {
+    const pair = line.match(/^\s*([\w-]+)\s*:\s*(.+?)\s*$/);
+    if (!pair) return;
+
+    const key = pair[1].toLowerCase();
+    const value = pair[2];
+
+    if (key === "tags" || key === "hide") {
+      meta[key] = value.split(",").map(function (item) { return item.trim(); }).filter(Boolean);
+    } else {
+      meta[key] = value.replace(/^["']|["']$/g, "");
+    }
+  });
+
+  return meta;
+}
+
+function stripHtmlComments(markdown) {
+  return String(markdown).replace(/<!--[\s\S]*?-->/g, "");
+}
+
+// Sections that make sense on GitHub but are noise in a portfolio dialog.
+const README_HIDDEN_SECTIONS = [
+  "getting started",
+  "installation",
+  "install",
+  "setup",
+  "build",
+  "run",
+  "running",
+  "development",
+  "contributing",
+  "license",
+  "author",
+  "credits",
+  "repository screenshots"
+];
+
+function shouldHideSection(headingText, hiddenSections) {
+  const label = String(headingText).toLowerCase().trim();
+
+  return hiddenSections.some(function (entry) {
+    return label === entry || label.indexOf(entry + " ") === 0;
+  });
+}
+
+function renderMarkdown(markdown, repo, hiddenSections) {
+  const hidden = README_HIDDEN_SECTIONS
+    .concat(hiddenSections || [])
+    .map(function (entry) { return String(entry).toLowerCase().trim(); })
+    .filter(Boolean);
+
   const lines = String(markdown).replace(/\r\n?/g, "\n").split("\n");
   const blocks = [];
   const isBlank = function (line) { return /^\s*$/.test(line); };
@@ -4731,6 +4800,19 @@ function renderMarkdown(markdown, repo) {
     const heading = line.match(/^(#{1,6})\s+(.*)$/);
     if (heading) {
       const level = Math.min(heading[1].length, 5);
+      const headingText = heading[2].replace(/[*_`]/g, "").trim();
+
+      if (shouldHideSection(headingText, hidden)) {
+        const depth = heading[1].length;
+        index++;
+        while (index < lines.length) {
+          const next = lines[index].match(/^(#{1,6})\s+/);
+          if (next && next[1].length <= depth) break;
+          index++;
+        }
+        continue;
+      }
+
       blocks.push("<h" + level + ">" + renderInlineMarkdown(heading[2], repo) + "</h" + level + ">");
       index++;
       continue;
@@ -4837,39 +4919,60 @@ function renderMarkdown(markdown, repo) {
   return blocks.join("").replace(/^<h1>[\s\S]*?<\/h1>/, "");
 }
 
+function applyPortfolioMeta(meta) {
+  if (!meta) return;
+
+  if (meta.title) projectModal.querySelector("[data-project-modal-title]").textContent = meta.title;
+  if (meta.badge) projectModal.querySelector("[data-project-modal-badge]").textContent = meta.badge;
+  if (meta.category) projectModal.querySelector("[data-project-modal-category]").textContent = meta.category;
+  if (meta.summary) projectModal.querySelector("[data-project-modal-desc]").textContent = meta.summary;
+
+  if (meta.tags && meta.tags.length) {
+    const tagsWrapper = projectModal.querySelector("[data-project-modal-tags]");
+    tagsWrapper.innerHTML = "";
+    meta.tags.forEach(function (tag) {
+      const span = document.createElement("span");
+      span.className = "project-tag";
+      span.textContent = tag;
+      tagsWrapper.appendChild(span);
+    });
+  }
+
+  if (meta.link) projectModal.querySelector("[data-project-modal-link]").href = meta.link;
+  if (meta.linktext) projectModal.querySelector("[data-project-modal-link-text]").textContent = meta.linktext;
+}
+
 function loadProjectReadme(data) {
   const section = projectModal.querySelector("[data-project-modal-readme]");
-  const status = projectModal.querySelector("[data-project-modal-readme-status]");
   const body = projectModal.querySelector("[data-project-modal-readme-body]");
   const highlights = projectModal.querySelector("[data-project-modal-highlights]");
 
-  if (!section || !status || !body || !highlights) return;
+  if (!section || !body || !highlights) return;
 
   body.innerHTML = "";
   body.hidden = true;
+  section.hidden = true;
+  highlights.hidden = false;
 
-  if (!data.repo) {
-    section.hidden = true;
-    highlights.hidden = false;
-    return;
-  }
+  if (!data.repo) return;
 
   const repo = data.repo;
   const cacheKey = repo.slug + "@" + repo.branch;
   const requestId = ++readmeRequestId;
 
-  section.hidden = false;
-  highlights.hidden = true;
-  status.hidden = false;
-  status.textContent = "Loading README…";
-
   const showMarkdown = function (markdown) {
     if (requestId !== readmeRequestId) return;
-    body.innerHTML = renderMarkdown(markdown, repo);
-    status.hidden = true;
+
+    const meta = parsePortfolioMeta(markdown);
+    applyPortfolioMeta(meta);
+    body.innerHTML = renderMarkdown(stripHtmlComments(markdown), repo, meta.hide);
+
+    section.hidden = false;
+    highlights.hidden = true;
     body.hidden = false;
   };
 
+  // No README (yet), offline or rate-limited: the hand-written highlights stay.
   const showFallback = function () {
     if (requestId !== readmeRequestId) return;
     section.hidden = true;
