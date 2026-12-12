@@ -22,10 +22,47 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pravin Gaikwad | Software & Web Developer Portfolio</title>
   <meta name="theme-color" content="#111215">
+  <meta name="description" content="Portfolio of Pravin Gaikwad — a software and web developer in Pune building web apps, JavaFX desktop tools and Android games with 30,000+ downloads.">
+  <link rel="canonical" href="https://pravinga513.github.io/portfolio/">
 
+  <!-- Open Graph / social preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Pravin Gaikwad">
+  <meta property="og:title" content="Pravin Gaikwad | Software & Web Developer Portfolio">
+  <meta property="og:description" content="Web apps, desktop software and Android games — built by Pravin Gaikwad, a software and web developer in Pune.">
+  <meta property="og:url" content="https://pravinga513.github.io/portfolio/">
+  <meta property="og:image" content="https://raw.githubusercontent.com/pravinga513/DV-One/main/docs/screenshots/dashboard.png">
+  <meta property="og:image:alt" content="DV ONE aviation institute management dashboard">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Pravin Gaikwad | Software & Web Developer Portfolio">
+  <meta name="twitter:description" content="Web apps, desktop software and Android games — built by Pravin Gaikwad, a software and web developer in Pune.">
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/pravinga513/DV-One/main/docs/screenshots/dashboard.png">
 
-  <!-- favicon -->
-  <link rel="shortcut icon" href="https://codewithsadee.github.io/vcard-personal-portfolio/assets/images/logo.ico" type="image/x-icon"/>
+  <!-- favicon (inline SVG, no extra request) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111215'/%3E%3Ctext x='32' y='43' font-family='Poppins,Arial,sans-serif' font-size='27' font-weight='600' fill='%23ffdb70' text-anchor='middle'%3EPG%3C/text%3E%3C/svg%3E" type="image/svg+xml">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Pravin Gaikwad",
+    "url": "https://pravinga513.github.io/portfolio/",
+    "jobTitle": "Software & Web Developer",
+    "email": "mailto:pravinga513@gmail.com",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Pune",
+      "addressRegion": "Maharashtra",
+      "addressCountry": "IN"
+    },
+    "sameAs": [
+      "https://github.com/pravinga513",
+      "https://www.linkedin.com/in/pravinga513",
+      "https://instagram.com/pravinga513",
+      "https://www.youtube.com/@Pravinga513"
+    ]
+  }
+  </script>
 
  <style>/*-----------------------------------*\
   #style.css
@@ -2734,7 +2771,7 @@ html[data-theme="light"] {
   --white-1: #0f172a;
   --white-2: #0f172a;
   --light-gray: #475467;
-  --light-gray-70: rgba(71, 84, 103, 0.78);
+  --light-gray-70: rgba(55, 67, 84, 0.8);
   --orange-yellow-crayola: #b45309;
   --vegas-gold: #a16207;
   --bittersweet-shimmer: #dc2626;
@@ -2899,6 +2936,48 @@ article.active .skill-progress-fill {
     transition-duration: 0.001ms !important;
   }
 }
+
+/*-----------------------------------*\
+  #UTILITIES
+\*-----------------------------------*/
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 20000;
+  padding: 11px 18px;
+  border: 1px solid var(--surface-border);
+  border-radius: 10px;
+  background: var(--eerie-black-2);
+  color: var(--orange-yellow-crayola);
+  font-size: var(--fs-7);
+  font-weight: var(--fw-500);
+  box-shadow: var(--shadow-2);
+  transform: translateY(calc(-100% - 24px));
+  transition: transform 0.2s ease;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+  outline: 2px solid var(--orange-yellow-crayola);
+  outline-offset: 2px;
+}
+
+.main-content:focus { outline: none; }
 
 /*-----------------------------------*\
   #PROJECT MODAL
@@ -3074,6 +3153,37 @@ body.modal-open { overflow: hidden; }
 .project-modal-tags { margin: 0 0 20px; }
 
 .project-modal [hidden] { display: none !important; }
+
+/* Skeleton while a README is being fetched */
+.project-readme-skeleton {
+  display: grid;
+  gap: 10px;
+  padding: 4px 0 10px;
+}
+
+.project-readme-skeleton span {
+  display: block;
+  height: 12px;
+  border-radius: 6px;
+  background: linear-gradient(
+    90deg,
+    var(--surface-tint) 25%,
+    var(--surface-border) 37%,
+    var(--surface-tint) 63%
+  );
+  background-size: 400% 100%;
+  animation: readmeShimmer 1.4s ease infinite;
+}
+
+.project-readme-skeleton span:nth-child(2) { width: 92%; }
+.project-readme-skeleton span:nth-child(3) { width: 100%; }
+.project-readme-skeleton span:nth-child(4) { width: 78%; }
+.project-readme-skeleton span:nth-child(5) { width: 86%; height: 120px; border-radius: 12px; }
+
+@keyframes readmeShimmer {
+  0% { background-position: 100% 0; }
+  100% { background-position: 0 0; }
+}
 
 /* ---------- README (rendered markdown) ---------- */
 
@@ -3503,6 +3613,8 @@ html[data-theme="light"] .project-modal-close { background: rgba(15, 23, 42, 0.5
 
 <body>
 
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
   <!-- #MAIN -->
 
   <main>
@@ -3647,7 +3759,7 @@ html[data-theme="light"] .project-modal-close { background: rgba(15, 23, 42, 0.5
 
     <!--#main-content -->
 
-    <div class="main-content">
+    <div class="main-content" id="main-content" tabindex="-1">
 
       <!-- - #ABOUT-->
 
@@ -3740,42 +3852,42 @@ html[data-theme="light"] .project-modal-close { background: rgba(15, 23, 42, 0.5
           <ul class="about-techs-list has-scrollbar">
 
             <li class="about-techs-item">
-              <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/javascript/javascript-plain.svg" alt="JavaScript">
+              <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/javascript/javascript-plain.svg" alt="JavaScript" width="48" height="48" loading="lazy">
               <span>JavaScript</span>
             </li>
 
             <li class="about-techs-item">
-              <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/typescript/typescript-plain.svg" alt="TypeScript">
+              <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/typescript/typescript-plain.svg" alt="TypeScript" width="48" height="48" loading="lazy">
               <span>TypeScript</span>
             </li>
 
             <li class="about-techs-item">
-              <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/html5/html5-plain.svg" alt="HTML5">
+              <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/html5/html5-plain.svg" alt="HTML5" width="48" height="48" loading="lazy">
               <span>HTML5</span>
             </li>
 
             <li class="about-techs-item">
-              <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/css3/css3-plain.svg" alt="CSS3">
+              <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/css3/css3-plain.svg" alt="CSS3" width="48" height="48" loading="lazy">
               <span>CSS3</span>
             </li>
 
             <li class="about-techs-item">
-              <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/java/java-plain.svg" alt="Java">
+              <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/java/java-plain.svg" alt="Java" width="48" height="48" loading="lazy">
               <span>Java</span>
             </li>
 
             <li class="about-techs-item">
-              <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/php/php-plain.svg" alt="PHP">
+              <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/php/php-plain.svg" alt="PHP" width="48" height="48" loading="lazy">
               <span>PHP</span>
             </li>
 
             <li class="about-techs-item">
-              <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/mysql/mysql-plain.svg" alt="MySQL">
+              <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/mysql/mysql-original.svg" alt="MySQL" width="48" height="48" loading="lazy">
               <span>MySQL</span>
             </li>
 
             <li class="about-techs-item">
-              <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/git/git-plain.svg" alt="Git">
+              <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/git/git-plain.svg" alt="Git" width="48" height="48" loading="lazy">
               <span>Git</span>
             </li>
 
@@ -4017,7 +4129,7 @@ html[data-theme="light"] .project-modal-close { background: rgba(15, 23, 42, 0.5
               <div class="skill-head">
                 <span class="skill-icon"><ion-icon name="code-slash-outline"></ion-icon></span>
                 <div class="skill-copy">
-                  <h5 class="h5">Web Development</h5>
+                  <h4 class="h5">Web Development</h4>
                   <p class="skill-tags">HTML5 · CSS3 · JavaScript · Tailwind</p>
                 </div>
                 <data class="skill-level" value="85">85%</data>
@@ -4034,7 +4146,7 @@ html[data-theme="light"] .project-modal-close { background: rgba(15, 23, 42, 0.5
               <div class="skill-head">
                 <span class="skill-icon"><ion-icon name="git-network-outline"></ion-icon></span>
                 <div class="skill-copy">
-                  <h5 class="h5">PHP &amp; API Integration</h5>
+                  <h4 class="h5">PHP &amp; API Integration</h4>
                   <p class="skill-tags">REST · Google Apps Script</p>
                 </div>
                 <data class="skill-level" value="78">78%</data>
@@ -4051,7 +4163,7 @@ html[data-theme="light"] .project-modal-close { background: rgba(15, 23, 42, 0.5
               <div class="skill-head">
                 <span class="skill-icon"><ion-icon name="server-outline"></ion-icon></span>
                 <div class="skill-copy">
-                  <h5 class="h5">Databases</h5>
+                  <h4 class="h5">Databases</h4>
                   <p class="skill-tags">MySQL · SQLite · Firebase · IndexedDB</p>
                 </div>
                 <data class="skill-level" value="75">75%</data>
@@ -4068,7 +4180,7 @@ html[data-theme="light"] .project-modal-close { background: rgba(15, 23, 42, 0.5
               <div class="skill-head">
                 <span class="skill-icon"><ion-icon name="desktop-outline"></ion-icon></span>
                 <div class="skill-copy">
-                  <h5 class="h5">Java &amp; Desktop</h5>
+                  <h4 class="h5">Java &amp; Desktop</h4>
                   <p class="skill-tags">JavaFX · Hibernate · Maven</p>
                 </div>
                 <data class="skill-level" value="70">70%</data>
@@ -4085,7 +4197,7 @@ html[data-theme="light"] .project-modal-close { background: rgba(15, 23, 42, 0.5
               <div class="skill-head">
                 <span class="skill-icon"><ion-icon name="game-controller-outline"></ion-icon></span>
                 <div class="skill-copy">
-                  <h5 class="h5">Game Development</h5>
+                  <h4 class="h5">Game Development</h4>
                   <p class="skill-tags">GDevelop · Godot · Play Store publishing</p>
                 </div>
                 <data class="skill-level" value="75">75%</data>
@@ -4102,7 +4214,7 @@ html[data-theme="light"] .project-modal-close { background: rgba(15, 23, 42, 0.5
               <div class="skill-head">
                 <span class="skill-icon"><ion-icon name="color-palette-outline"></ion-icon></span>
                 <div class="skill-copy">
-                  <h5 class="h5">Graphic Design &amp; 3D</h5>
+                  <h4 class="h5">Graphic Design &amp; 3D</h4>
                   <p class="skill-tags">Photoshop · Illustrator · Canva · SketchUp</p>
                 </div>
                 <data class="skill-level" value="80">80%</data>
@@ -4119,7 +4231,7 @@ html[data-theme="light"] .project-modal-close { background: rgba(15, 23, 42, 0.5
               <div class="skill-head">
                 <span class="skill-icon"><ion-icon name="logo-python"></ion-icon></span>
                 <div class="skill-copy">
-                  <h5 class="h5">Python</h5>
+                  <h4 class="h5">Python</h4>
                   <p class="skill-tags">Currently learning</p>
                 </div>
                 <data class="skill-level" value="50">50%</data>
@@ -4155,11 +4267,11 @@ html[data-theme="light"] .project-modal-close { background: rgba(15, 23, 42, 0.5
 
         <section class="projects">
 
-          <ul class="filter-list"></ul>
+          <ul class="filter-list" role="group" aria-label="Filter projects by category"></ul>
 
           <div class="filter-select-box">
 
-            <button class="filter-select" data-select>
+            <button class="filter-select" type="button" data-select aria-expanded="false" aria-label="Filter projects by category">
 
               <div class="select-value" data-selecct-value>Select category</div>
 
@@ -4173,6 +4285,8 @@ html[data-theme="light"] .project-modal-close { background: rgba(15, 23, 42, 0.5
           </div>
 
           <ul class="project-list"></ul>
+
+          <p class="sr-only" role="status" aria-live="polite" data-filter-status></p>
 
         </section>
 
@@ -4274,7 +4388,7 @@ html[data-theme="light"] .project-modal-close { background: rgba(15, 23, 42, 0.5
       </button>
 
       <div class="project-modal-hero">
-        <img data-project-modal-image src="" alt="">
+        <img data-project-modal-image alt="">
 
         <button class="project-modal-expand" type="button" data-project-modal-expand aria-label="View screenshot full size" title="View screenshot full size">
           <ion-icon name="expand-outline"></ion-icon>
@@ -4318,7 +4432,7 @@ html[data-theme="light"] .project-modal-close { background: rgba(15, 23, 42, 0.5
 
         <div class="project-modal-actions">
 
-          <a class="project-modal-visit" data-project-modal-link target="_blank" rel="noopener noreferrer">
+          <a class="project-modal-visit" data-project-modal-link href="https://github.com/pravinga513" target="_blank" rel="noopener noreferrer">
             <span data-project-modal-link-text>Visit project</span>
             <ion-icon name="arrow-forward-outline"></ion-icon>
           </a>
@@ -4380,7 +4494,7 @@ html[data-theme="light"] .project-modal-close { background: rgba(15, 23, 42, 0.5
         <ion-icon name="chevron-forward-outline"></ion-icon>
       </button>
 
-      <a class="image-viewer-btn" data-viewer-open target="_blank" rel="noopener noreferrer" aria-label="Open image in a new tab" title="Open image in a new tab">
+      <a class="image-viewer-btn" data-viewer-open href="https://raw.githubusercontent.com/pravinga513/DV-One/main/docs/screenshots/dashboard.png" target="_blank" rel="noopener noreferrer" aria-label="Open image in a new tab" title="Open image in a new tab">
         <ion-icon name="open-outline"></ion-icon>
       </a>
 
@@ -4395,7 +4509,7 @@ html[data-theme="light"] .project-modal-close { background: rgba(15, 23, 42, 0.5
     <ul class="navbar-list">
 
       <li class="navbar-item">
-        <button class="navbar-link active" data-nav-link="about">
+        <button class="navbar-link active" data-nav-link="about" aria-current="page">
           <ion-icon name="person-outline"></ion-icon>
           <span>About</span>
         </button>
@@ -4500,7 +4614,7 @@ function projectCardMarkup(project) {
       '<a href="' + escapeAttribute(project.link || "#") + '" target="_blank" rel="noopener noreferrer" data-project-id="' + escapeAttribute(project.id) + '">' +
         '<figure class="project-img">' +
           '<div class="project-item-icon-box"><ion-icon name="eye-outline"></ion-icon></div>' +
-          '<img src="' + escapeAttribute(project.image || "") + '" alt="' + escapeAttribute(project.alt || project.title || "") + '" loading="lazy">' +
+          '<img src="' + escapeAttribute(project.image || "") + '" alt="' + escapeAttribute(project.alt || project.title || "") + '" width="700" height="440" loading="lazy" decoding="async">' +
         "</figure>" +
         '<div class="project-body">' +
           '<span class="featured-badge">' + escapeText(project.badge || "") + "</span>" +
@@ -4538,13 +4652,14 @@ function renderProjectFilters() {
 
   if (filterList) {
     filterList.innerHTML = labels.map(function (label, index) {
-      return '<li class="filter-item"><button' + (index === 0 ? ' class="active"' : "") + " data-filter-btn>" + escapeText(label) + "</button></li>";
+      const isActive = index === 0;
+      return '<li class="filter-item"><button type="button"' + (isActive ? ' class="active"' : "") + ' aria-pressed="' + isActive + '" data-filter-btn>' + escapeText(label) + "</button></li>";
     }).join("");
   }
 
   if (selectList) {
-    selectList.innerHTML = labels.map(function (label) {
-      return '<li class="select-item"><button data-select-item>' + escapeText(label) + "</button></li>";
+    selectList.innerHTML = labels.map(function (label, index) {
+      return '<li class="select-item"><button type="button" aria-pressed="' + (index === 0) + '" data-select-item>' + escapeText(label) + "</button></li>";
     }).join("");
   }
 }
@@ -4671,7 +4786,14 @@ function activatePage(rawName, options) {
   syncSidebarToPage(name);
 
   navigationLinks.forEach(function (link) {
-    link.classList.toggle("active", (link.dataset.navLink || "").toLowerCase() === name);
+    const isActive = (link.dataset.navLink || "").toLowerCase() === name;
+
+    link.classList.toggle("active", isActive);
+
+    if (link.classList.contains("navbar-link")) {
+      if (isActive) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    }
   });
 
   document.title = pageTitles[name] || baseTitle;
@@ -4704,6 +4826,21 @@ window.addEventListener("hashchange", function () {
 
 activatePage(window.location.hash.slice(1), { scroll: false });
 
+/* ---------- Skip to content ---------- */
+const skipLink = document.querySelector(".skip-link");
+const mainContent = document.getElementById("main-content");
+
+if (skipLink && mainContent) {
+  skipLink.addEventListener("click", function (event) {
+    event.preventDefault();
+    mainContent.focus({ preventScroll: true });
+    mainContent.scrollIntoView({
+      behavior: prefersReducedMotion.matches ? "auto" : "smooth",
+      block: "start"
+    });
+  });
+}
+
 /* ---------- Project detail modal ---------- */
 // Popup copy comes from the same content.js entries as the cards.
 const projectDetails = {};
@@ -4713,6 +4850,13 @@ portfolioProjects.forEach(function (project) {
 
 const projectModal = document.querySelector("[data-project-modal]");
 let lastFocusedElement = null;
+
+// Keep everything behind the dialog out of the tab order and the a11y tree.
+function setBackgroundInert(inert) {
+  const main = document.querySelector("main");
+  if (main) main.toggleAttribute("inert", inert);
+  if (navbarElement) navbarElement.toggleAttribute("inert", inert);
+}
 
 function openProjectModal(id, trigger) {
   const data = projectDetails[id];
@@ -4755,6 +4899,7 @@ function openProjectModal(id, trigger) {
   projectModal.classList.add("active");
   projectModal.setAttribute("aria-hidden", "false");
   document.body.classList.add("modal-open");
+  setBackgroundInert(true);
 
   loadProjectReadme(data);
 
@@ -4768,6 +4913,7 @@ function closeProjectModal() {
   projectModal.classList.remove("active");
   projectModal.setAttribute("aria-hidden", "true");
   document.body.classList.remove("modal-open");
+  setBackgroundInert(false);
 
   if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
     lastFocusedElement.focus();
@@ -5107,6 +5253,24 @@ if (imageViewer) {
 const readmeCache = new Map();
 let readmeRequestId = 0;
 
+const README_STORAGE_PREFIX = "readme:";
+
+function readStoredReadme(key) {
+  try {
+    return sessionStorage.getItem(README_STORAGE_PREFIX + key);
+  } catch (e) {
+    return null;
+  }
+}
+
+function storeReadme(key, markdown) {
+  try {
+    sessionStorage.setItem(README_STORAGE_PREFIX + key, markdown);
+  } catch (e) {
+    // Storage disabled or full: the in-memory cache still works for this visit.
+  }
+}
+
 function escapeText(value) {
   return String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
@@ -5425,6 +5589,7 @@ function loadProjectReadme(data) {
   body.innerHTML = "";
   body.hidden = true;
   section.hidden = true;
+  section.removeAttribute("aria-busy");
   highlights.hidden = false;
 
   if (!data.repo) return;
@@ -5457,6 +5622,7 @@ function loadProjectReadme(data) {
     }
 
     section.hidden = false;
+    section.removeAttribute("aria-busy");
     highlights.hidden = true;
     body.hidden = false;
   };
@@ -5464,7 +5630,10 @@ function loadProjectReadme(data) {
   // No README (yet), offline or rate-limited: the hand-written highlights stay.
   const showFallback = function () {
     if (requestId !== readmeRequestId) return;
+    body.innerHTML = "";
+    body.hidden = true;
     section.hidden = true;
+    section.removeAttribute("aria-busy");
     highlights.hidden = false;
   };
 
@@ -5473,6 +5642,23 @@ function loadProjectReadme(data) {
     return;
   }
 
+  const stored = readStoredReadme(cacheKey);
+  if (stored) {
+    readmeCache.set(cacheKey, stored);
+    showMarkdown(stored);
+    return;
+  }
+
+  // Reserve the README space while the request is in flight.
+  body.innerHTML =
+    '<div class="project-readme-skeleton" aria-hidden="true">' +
+      "<span></span><span></span><span></span><span></span><span></span>" +
+    "</div>";
+  body.hidden = false;
+  section.hidden = false;
+  section.setAttribute("aria-busy", "true");
+  highlights.hidden = true;
+
   fetch("https://raw.githubusercontent.com/" + repo.slug + "/" + repo.branch + "/README.md")
     .then(function (response) {
       if (!response.ok) throw new Error("README unavailable");
@@ -5480,6 +5666,7 @@ function loadProjectReadme(data) {
     })
     .then(function (markdown) {
       readmeCache.set(cacheKey, markdown);
+      storeReadme(cacheKey, markdown);
       showMarkdown(markdown);
     })
     .catch(showFallback);
@@ -5538,15 +5725,30 @@ if (projectModal) {
 // Project filter functionality
 function applyProjectFilter(label) {
   const value = String(label).trim().toLowerCase();
+  let visibleCount = 0;
 
   document.querySelectorAll("[data-filter-btn]").forEach(function (btn) {
-    btn.classList.toggle("active", btn.textContent.trim().toLowerCase() === value);
+    const isActive = btn.textContent.trim().toLowerCase() === value;
+    btn.classList.toggle("active", isActive);
+    btn.setAttribute("aria-pressed", String(isActive));
+  });
+
+  document.querySelectorAll("[data-select-item]").forEach(function (item) {
+    item.setAttribute("aria-pressed", String(item.textContent.trim().toLowerCase() === value));
   });
 
   document.querySelectorAll("[data-filter-item]").forEach(function (item) {
     const category = (item.dataset.category || "").toLowerCase();
-    item.classList.toggle("active", value === "all" || value === category);
+    const isActive = value === "all" || value === category;
+    item.classList.toggle("active", isActive);
+    if (isActive) visibleCount += 1;
   });
+
+  const status = document.querySelector("[data-filter-status]");
+  if (status) {
+    status.textContent = "Showing " + visibleCount + (visibleCount === 1 ? " project" : " projects") +
+      (value === "all" ? "." : " in " + String(label).trim() + ".");
+  }
 }
 
 const filterBtns = document.querySelectorAll("[data-filter-btn]");
@@ -5565,6 +5767,7 @@ const selectValue = document.querySelector("[data-selecct-value]");
 if (selectBtn && selectBox) {
   selectBtn.addEventListener("click", function () {
     selectBtn.classList.toggle("active");
+    selectBtn.setAttribute("aria-expanded", String(selectBtn.classList.contains("active")));
   });
 
   selectBox.querySelectorAll("[data-select-item]").forEach(function (item) {
@@ -5575,11 +5778,15 @@ if (selectBtn && selectBox) {
 
       applyProjectFilter(label);
       selectBtn.classList.remove("active");
+      selectBtn.setAttribute("aria-expanded", "false");
     });
   });
 
   document.addEventListener("click", function (event) {
-    if (!selectBox.contains(event.target)) selectBtn.classList.remove("active");
+    if (!selectBox.contains(event.target)) {
+      selectBtn.classList.remove("active");
+      selectBtn.setAttribute("aria-expanded", "false");
+    }
   });
 }
 
@@ -5643,7 +5850,7 @@ if (form && formInputs.length && formBtn) {
         '<div class="skill-head">' +
           '<span class="skill-icon"><ion-icon name="' + escapeAttribute(skill.icon || "ellipse-outline") + '"></ion-icon></span>' +
           '<div class="skill-copy">' +
-            '<h5 class="h5">' + escapeText(skill.title) + '</h5>' +
+            '<h4 class="h5">' + escapeText(skill.title) + '</h4>' +
             '<p class="skill-tags">' + escapeText(skill.tags) + '</p>' +
           '</div>' +
           '<data class="skill-level" value="' + level + '">' + level + '%</data>' +
