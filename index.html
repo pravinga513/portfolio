@@ -1963,15 +1963,83 @@ body::after {
   backdrop-filter: blur(12px);
 }
 
-/* Project Item Modern Hover */
+/* Portfolio intro */
+.portfolio-intro {
+  color: var(--light-gray-70);
+  font-size: var(--fs-6);
+  font-weight: var(--fw-300);
+  line-height: 1.65;
+  max-width: 60ch;
+  margin: -12px 0 24px;
+}
+
+/* Project Card */
 .project-item {
+  position: relative;
+  background: var(--surface-tint);
+  border: 1px solid var(--surface-border);
+  border-radius: 18px;
+  overflow: hidden;
   transition: transform 0.3s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
-.project-item:hover {
-  transform: translateY(-5px);
-  border-color: rgba(255, 219, 112, 0.35);
-  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45), 0 0 15px rgba(255, 219, 112, 0.08);
+@media (hover: hover) and (pointer: fine) {
+  .project-item:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent-border);
+    box-shadow: var(--shadow-3);
+  }
+}
+
+.project-item > a {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-radius: inherit;
+}
+
+.project-item > a:focus-visible {
+  outline: 2px solid var(--orange-yellow-crayola);
+  outline-offset: -2px;
+}
+
+.project-img {
+  border-radius: 0;
+  margin-bottom: 0;
+}
+
+.project-body {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  gap: 6px;
+  padding: 14px 16px 18px;
+}
+
+.project-body .featured-badge { margin-bottom: 0; }
+
+.project-title,
+.project-category { margin-left: 0; }
+
+.project-title {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.project-body .project-tags { margin: 2px 0 0; }
+
+.project-body .project-link-badge {
+  margin-top: auto;
+  padding-top: 10px;
+}
+
+.project-empty {
+  padding: 28px 20px;
+  color: var(--light-gray-70);
+  font-size: var(--fs-6);
+  text-align: center;
 }
 
 /* Project Card Tags & Badges */
@@ -4079,6 +4147,10 @@ html[data-theme="light"] .project-modal-close { background: rgba(15, 23, 42, 0.5
 
         <header>
           <h2 class="h2 article-title">Portfolio</h2>
+          <p class="portfolio-intro">
+            Apps, tools and experiments I've designed and shipped — desktop systems,
+            installable web apps and Play Store games.
+          </p>
         </header>
 
         <section class="projects">
@@ -4430,11 +4502,13 @@ function projectCardMarkup(project) {
           '<div class="project-item-icon-box"><ion-icon name="eye-outline"></ion-icon></div>' +
           '<img src="' + escapeAttribute(project.image || "") + '" alt="' + escapeAttribute(project.alt || project.title || "") + '" loading="lazy">' +
         "</figure>" +
-        '<span class="featured-badge">' + escapeText(project.badge || "") + "</span>" +
-        '<h3 class="project-title">' + escapeText(project.title || "") + "</h3>" +
-        '<p class="project-category">' + escapeText(project.filter || "") + "</p>" +
-        '<div class="project-tags">' + tags + "</div>" +
-        '<div class="project-link-badge"><span>View details</span><ion-icon name="arrow-forward-outline"></ion-icon></div>' +
+        '<div class="project-body">' +
+          '<span class="featured-badge">' + escapeText(project.badge || "") + "</span>" +
+          '<h3 class="project-title">' + escapeText(project.title || "") + "</h3>" +
+          '<p class="project-category">' + escapeText(project.filter || "") + "</p>" +
+          '<div class="project-tags">' + tags + "</div>" +
+          '<div class="project-link-badge"><span>View details</span><ion-icon name="arrow-forward-outline"></ion-icon></div>' +
+        "</div>" +
       "</a>" +
     "</li>"
   );
