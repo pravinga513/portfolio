@@ -2170,6 +2170,138 @@ body::after {
   gap: 10px;
 }
 
+/* Banner styles for horizontal showcase cards */
+.banner-item {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 24px 0;
+}
+
+.banner-container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  padding: 20px;
+  background: var(--border-gradient-onyx);
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--white-2);
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  text-align: center;
+}
+
+.banner-container:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+@media (min-width: 1200px) {
+  .banner-container {
+    grid-template-columns: 1fr 1fr;
+    text-align: left;
+  }
+}
+
+.banner-logo-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+@media (min-width: 1200px) {
+  .banner-logo-row {
+    justify-content: flex-start;
+  }
+}
+
+.banner-title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.banner-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  background: var(--orange-yellow-crayola);
+  color: var(--black-1);
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.banner-description {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+  opacity: 0.9;
+}
+
+.banner-links-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+@media (min-width: 1200px) {
+  .banner-links-row {
+    justify-content: flex-end;
+  }
+}
+
+.banner-social {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.banner-social a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background: var(--border-gradient-onyx);
+  border-radius: 8px;
+  color: var(--white-2);
+  text-decoration: none;
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.banner-social a:hover {
+  transform: translateY(-2px);
+  background: var(--accent-container);
+  color: var(--accent);
+}
+
+.banner-social ion-icon {
+  font-size: 1.1rem;
+}
+
+.banner-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.banner-link:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+@media (min-width: 1200px) {
+  .banner-link:hover .banner-container {
+    transform: translateY(-2px);
+  }
+}
+
 /* Skills Progress Glowing Fill */
 .skill-progress-fill {
   background: linear-gradient(90deg, #ffdb70, #ffaa00) !important;
@@ -4903,10 +5035,10 @@ sidebarFollowsQuery.addEventListener("change", function (event) {
 const portfolioData = window.PORTFOLIO_DATA || { projects: [] };
 const portfolioProjects = Array.isArray(portfolioData.projects) ? portfolioData.projects : [];
 
-// Cards with `"type": "link"` open their link directly, so they are skipped by
-// the detail popup and by the prev/next walk through projects.
+// Cards with `"type": "link"` or `"type": "banner"` open their link directly or
+// render as a banner, so they are skipped by the detail popup and by the prev/next walk through projects.
 const detailProjects = portfolioProjects.filter(function (project) {
-  return project && project.type !== "link";
+  return project && project.type !== "link" && project.type !== "banner";
 });
 
 function projectCoverPlateMarkup(icon, label) {
@@ -4918,6 +5050,7 @@ function projectCoverPlateMarkup(icon, label) {
 
 function projectCardMarkup(project) {
   const isExternal = project.type === "link";
+  const isBanner = project.type === "banner";
   const hasImage = Boolean(project.image);
   const coverIcon = project.icon || (isExternal ? "link-outline" : "image-outline");
   const coverLabel = project.coverLabel || project.category || project.title || "";
@@ -4925,8 +5058,32 @@ function projectCardMarkup(project) {
     return '<span class="project-tag">' + escapeText(tag) + "</span>";
   }).join("");
 
-  // Cards without a picture (or whose picture fails to load) get a branded
-  // plate instead of an empty frame.
+  // Banners render as horizontal banners at the top of their filter section
+  if (isBanner) {
+    const baseUrl = project.link || "#";
+    const socialIcons = (project.social || []).map(function (s) {
+      return '<a href="' + escapeAttribute(s.url) + '" target="_blank" rel="noopener noreferrer" aria-label="' + escapeAttribute(s.label) + '"><ion-icon name="' + escapeAttribute(s.icon) + '"></ion-icon></a>';
+    }).join("");
+    return (
+      '<li class="project-item banner-item active" data-filter-item data-category="' + escapeAttribute(project.filter || "") + '">' +
+        '<a href="' + escapeAttribute(baseUrl) + '" target="_blank" rel="noopener noreferrer" class="banner-link">' +
+          '<div class="banner-container">' +
+            '<div class="banner-content">' +
+              '<div class="banner-logo-row">' +
+                '<h2 class="banner-title">' + escapeText(project.title || "") + '</h2>' +
+                '<span class="banner-badge">' + escapeText(project.badge || "") + '</span>' +
+              '</div>' +
+              '<p class="banner-description">' + escapeText(project.description || "") + '</p>' +
+            '</div>' +
+            '<div class="banner-links-row">' +
+              (socialIcons ? '<div class="banner-social">' + socialIcons + '</div>' : '') +
+            '</div>' +
+          '</div>' +
+        '</a>' +
+      '</li>'
+    );
+  }
+
   const cover = hasImage
     ? '<img src="' + escapeAttribute(project.image) + '" alt="' + escapeAttribute(project.alt || project.title || "") + '" width="700" height="440" loading="lazy" decoding="async">'
     : projectCoverPlateMarkup(coverIcon, coverLabel);

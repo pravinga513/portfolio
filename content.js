@@ -129,6 +129,23 @@ window.PORTFOLIO_DATA = {
       "tags": ["JavaScript", "WebRTC", "P2P", "Real-time"]
     },
     {
+      "id": "games513-banner",
+      "type": "banner",
+      "title": "Games513 | Video & Platforms",
+      "filter": "Game development",
+      "badge": "🕹️ Games513",
+      "coverLabel": "Games513",
+      "link": "https://games.pg513.in",
+      "linkTarget": "_blank",
+      "description": "A creative studio making mobile games, web experiences, and game dev videos. Explore our games, watch devlogs, and follow the journey.",
+      "social": [
+        { "icon": "logo-youtube", "url": "https://youtube.com/@games513", "label": "YouTube" },
+        { "icon": "logo-google-play", "url": "https://play.google.com/store/apps/dev?id=8375254045273886932&hl=en", "label": "Play Store" },
+        { "icon": "code-working", "url": "https://games513.itch.io", "label": "itch.io" },
+        { "icon": "logo-github", "url": "https://github.com/games513", "label": "GitHub" }
+      ]
+    },
+    {
       "id": "games513-channel",
       "type": "link",
       "title": "Games513 | Video & Platforms",
