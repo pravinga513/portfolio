@@ -2393,9 +2393,9 @@ body::after {
   display: flex !important;
   justify-content: flex-start;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   padding: 4px 2px 14px;
-  margin-bottom: 22px;
+  margin-bottom: 20px;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
@@ -2413,11 +2413,11 @@ body::after {
   color: var(--light-gray);
   font-size: 13px;
   font-weight: 500;
-  padding: 8px 18px;
+  padding: 6px 16px;
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  transition: all 0.25s ease;
+  transition: all 0.2s ease;
   white-space: nowrap;
 }
 
@@ -2428,10 +2428,10 @@ body::after {
 }
 
 .filter-item button.active {
-  background: rgba(255, 219, 112, 0.15);
-  border-color: var(--orange-yellow-crayola);
-  color: var(--orange-yellow-crayola);
-  box-shadow: 0 0 14px rgba(255, 219, 112, 0.22);
+  background: var(--accent-container);
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow: 0 0 12px rgba(255, 219, 112, 0.22);
 }
 
 /* Mobile App-Style Bottom Navbar */
@@ -2951,8 +2951,10 @@ body::after {
   --surface-border: rgba(255, 255, 255, 0.08);
   --surface-tint: rgba(255, 255, 255, 0.04);
   --nav-solid: rgba(18, 19, 23, 0.95);
+  --accent: #fbb631;
+  --accent-container: rgba(251, 182, 49, 0.15);
+  --accent-border: rgba(251, 182, 49, 0.35);
   --accent-soft: rgba(255, 219, 112, 0.12);
-  --accent-border: rgba(255, 219, 112, 0.35);
   --success: #4ade80;
   --success-bg: rgba(34, 197, 94, 0.12);
   --success-border: rgba(34, 197, 94, 0.3);
@@ -2981,6 +2983,9 @@ html[data-theme="light"] {
   --orange-yellow-crayola: #b45309;
   --vegas-gold: #a16207;
   --bittersweet-shimmer: #dc2626;
+  --accent: #b45309;
+  --accent-container: rgba(180, 83, 9, 0.15);
+  --accent-border: rgba(180, 83, 9, 0.32);
   --btn-primary-text: #0f172a;
 
   --bg-gradient-onyx: linear-gradient(to bottom right, #e6eaf2 3%, #f8f9fc 97%);
