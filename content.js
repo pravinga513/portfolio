@@ -249,24 +249,42 @@ window.PORTFOLIO_DATA = {
       "tags": ["Runner", "Action", "Endless", "Android"]
     },
     {
-      "id": "three-d-work",
-      "title": "3D Work & Misc",
+      "id": "3d-medical-models",
+      "title": "Medical 3D Models",
       "filter": "3D & misc",
-      "category": "3D artwork",
-      "badge": "🧊 Blender & SketchUp",
-      "icon": "cube-outline",
-      "coverLabel": "3D renders",
-      "alt": "3D renders and experiments",
-      "link": "https://github.com/pravinga513",
-      "linkText": "View on GitHub",
-      "description": "Renders, models and one-off experiments — lighting studies and props built in Blender, layout scenes in SketchUp, and the odd idea that doesn't fit a category.",
+      "category": "3D medical visualization",
+      "badge": "🏥 Medical Models",
+      "image": "assets/3d/medical-model.png",
+      "alt": "3D medical anatomical model",
+      "link": "#",
+      "linkText": "View models",
+      "description": "A collection of 3D medical models created in Blender for educational purposes, featuring detailed anatomical structures and multiple viewing angles.",
       "features": [
-        "Blender renders and lighting studies",
-        "Hard-surface models and props",
-        "SketchUp scene layouts",
-        "Small side experiments"
+        "Human anatomy visualizations",
+        "Multiple view angles per model",
+        "Detailed mesh topology",
+        "Medical education focus"
       ],
-      "tags": ["Blender", "SketchUp", "3D"]
+      "tags": ["Blender", "Medical", "3D Modeling", "Education"]
+    },
+    {
+      "id": "3d-1bhk-flat",
+      "title": "1BHK Flat 3D Model",
+      "filter": "3D & misc",
+      "category": "Architectural 3D model",
+      "badge": "🏠 Interior Design",
+      "image": "assets/3d/1bhk-flat.png",
+      "alt": "3D model of a 1BHK flat interior",
+      "link": "#",
+      "linkText": "View model",
+      "description": "A realistic 3D model of a 1BHK (one-bedroom hall-kitchen) flat interior, showcasing interior design layouts and spatial planning.",
+      "features": [
+        "Complete interior layout",
+        "Realistic lighting setup",
+        "Furniture placement planning",
+        "Architectural visualization"
+      ],
+      "tags": ["Blender", "Architecture", "Interior", "3D Modeling"]
     }
   ]
 };
