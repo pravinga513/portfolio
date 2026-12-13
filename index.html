@@ -5156,6 +5156,29 @@ function renderProjectFilters() {
 renderProjects();
 renderProjectFilters();
 
+/* ---------- Filter button scroll on click (mobile) ---------- */
+document.querySelectorAll(".filter-item button").forEach(function(btn) {
+  btn.addEventListener("click", function() {
+    const filterList = btn.closest(".filter-list");
+    if (!filterList) return;
+    
+    const item = btn.closest(".filter-item");
+    if (!item) return;
+    
+    const scrollLeft = filterList.scrollLeft;
+    const containerWidth = filterList.clientWidth;
+    const itemLeft = item.offsetLeft;
+    const itemWidth = item.offsetWidth;
+    
+    // Scroll to show the clicked item fully
+    const targetScrollLeft = itemLeft - (containerWidth / 2) + (itemWidth / 2);
+    filterList.scrollTo({
+      left: targetScrollLeft,
+      behavior: "smooth"
+    });
+  });
+});
+
 /*
  * A cover that fails to load (missing local file, rate-limited raw host) falls
  * back to the branded plate, so a card is never a broken image icon.
