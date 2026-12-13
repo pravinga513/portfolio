@@ -4061,13 +4061,15 @@ html[data-theme="light"] .project-modal-close { background: rgba(15, 23, 42, 0.5
       <div class="sidebar-info">
 
         <figure class="avatar-box">
-          <img src="https://codewithsadee.github.io/vcard-personal-portfolio/assets/images/my-avatar.png" alt="Pravin Gaikwad" width="80">
+          <img src="assets/images/avatar.png" alt="Pravin Gaikwad" width="80" data-sidebar-avatar>
         </figure>
 
         <div class="info-content">
           <h1 class="name" title="Pravin Gaikwad">Pravin Gaikwad</h1>
 
-          <p class="title">Web Developer<br><span class="title-sub">Aspiring Software Developer</span></p>
+          <p class="title" data-sidebar-title>
+            <span class="title-main">Web Developer</span><br><span class="title-sub">Aspiring Software Developer</span>
+          </p>
         </div>
 
         <button class="info_more-btn" type="button" data-sidebar-btn aria-expanded="false" aria-controls="sidebar-details" aria-label="Show contact details" title="Show contact details">
@@ -6751,6 +6753,10 @@ if (form && formInputs.length && formBtn) {
   const variants = data && Array.isArray(data.variants) ? data.variants : [];
   if (!variants.length) return;
 
+  const siteInfo = window.SITE_INFO || {};
+  const titles = siteInfo.titles || {};
+  const defaultTitle = siteInfo.defaultTitle || "web";
+
   const switcher = document.querySelector("[data-resume-switcher]");
   const roleEl = document.querySelector("[data-resume-role]");
   const summaryEl = document.querySelector("[data-resume-summary]");
@@ -6797,7 +6803,16 @@ if (form && formInputs.length && formBtn) {
 
     if (skillsList) skillsList.innerHTML = (variant.skills || []).map(skillMarkup).join("");
 
-    if (projectsLink) {
+  // Update sidebar title based on resume variant
+  if (sidebarTitle) {
+    const titleKey = variant.id === "software" ? "software" : "web";
+    const titleConfig = titles[titleKey] || titles[defaultTitle] || { main: variant.role, sub: "Aspiring Software Developer" };
+    sidebarTitle.textContent = titleConfig.main;
+    const titleSub = sidebarTitle.closest(".title")?.querySelector(".title-sub");
+    if (titleSub) titleSub.textContent = titleConfig.sub;
+  }
+
+  if (projectsLink) {
       activeFilter = variant.projectsFilter || "";
       if (projectsLabel) projectsLabel.textContent = variant.projectsLabel || "View projects";
       projectsLink.hidden = !activeFilter;

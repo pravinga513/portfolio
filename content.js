@@ -288,3 +288,21 @@ window.PORTFOLIO_DATA = {
     }
   ]
 };
+
+/* Site Info - dynamic sidebar configuration */
+window.SITE_INFO = {
+  "name": "Pravin Gaikwad",
+  "avatar": "assets/images/avatar.png",
+  "avatarAlt": "Pravin Gaikwad - Software & Web Developer",
+  "titles": {
+    "web": {
+      "main": "Web Developer",
+      "sub": "Aspiring Software Developer"
+    },
+    "software": {
+      "main": "Software Developer",
+      "sub": "Aspiring Software Developer"
+    }
+  },
+  "defaultTitle": "web"
+};
