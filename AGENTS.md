@@ -43,6 +43,9 @@ window.PORTFOLIO_DATA = {
       "link": "https://github.com/pravinga513",
       "linkText": "View on GitHub",
       "repo": { "slug": "pravinga513/DV-One", "branch": "main" },  // optional
+      "type": "link",                       // optional: card opens `link`, no popup
+      "icon": "cube-outline",               // optional plate icon when there is no image
+      "coverLabel": "3D renders",           // optional plate caption
       "description": "…",
       "features": ["…", "…"],
       "tags": ["Java", "JavaFX"]
@@ -57,6 +60,21 @@ window.PORTFOLIO_DATA = {
 - Values are plain text — the renderer escapes them, so HTML in a string is shown literally.
 - Fallback: if `content.js` fails to load, the portfolio section prints a short
   "content could not be loaded" line instead of breaking the page.
+
+### Cards that are not projects
+
+Two kinds of card break the "opens the detail popup" rule:
+
+- `"type": "link"` — a channel, playlist or other outside destination. The card opens
+  `link` directly in a new tab (and is skipped by the popup's prev/next walk). Used by
+  the Games513 YouTube channel card.
+- no `image` at all — the cover becomes a branded plate (an ionicon plus
+  `coverLabel`, both themable through CSS variables). Used by "3D Work & Misc".
+
+A card image that fails to load (missing local file, rate-limited raw host) falls back
+to the same plate, so a broken cover never shows a broken-image icon. Drop render files
+into `assets/3d/` and set `"image": "assets/3d/<file>"` to replace a plate with a real
+cover.
 
 ### Why a `.js` file and not `fetch("content.json")`
 

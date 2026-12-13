@@ -2061,6 +2061,46 @@ body::after {
   margin-bottom: 0;
 }
 
+/* Cards that point somewhere else (a channel, a playlist) have no screenshot of
+   their own, so they get a branded cover plate instead of an empty frame. */
+.project-img.has-plate::before { content: none; }
+
+.project-cover-plate {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  height: 100%;
+  padding: 20px;
+  text-align: center;
+  background:
+    radial-gradient(120% 100% at 50% 0%, var(--accent-soft) 0%, transparent 68%),
+    linear-gradient(160deg, var(--eerie-black-1) 0%, var(--onyx) 100%);
+}
+
+.project-cover-plate ion-icon {
+  font-size: 44px;
+  color: var(--orange-yellow-crayola);
+  transition: transform 0.25s ease;
+}
+
+.project-item > a:hover .project-cover-plate ion-icon { transform: scale(1.12); }
+
+.project-cover-plate span {
+  font-size: var(--fs-8);
+  font-weight: var(--fw-500);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--light-gray-70);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-cover-plate ion-icon { transition: none; }
+  .project-item > a:hover .project-cover-plate ion-icon { transform: none; }
+}
+
 .project-body {
   display: flex;
   flex-direction: column;
@@ -3211,14 +3251,21 @@ html[data-theme="light"] .project-modal-card {
   inset: 0;
   z-index: 1;
   display: none;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 10px;
   color: var(--light-gray-70);
   font-size: 11px;
   font-weight: var(--fw-500);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   pointer-events: none;
+}
+
+.project-modal-hero-fallback ion-icon {
+  font-size: 38px;
+  color: var(--orange-yellow-crayola);
 }
 
 .project-modal-hero.is-missing .project-modal-hero-fallback { display: flex; }
@@ -4615,7 +4662,10 @@ html[data-theme="light"] .project-modal-close { background: rgba(15, 23, 42, 0.5
       <div class="project-modal-hero" data-loading="false">
         <img data-project-modal-image alt="">
 
-        <p class="project-modal-hero-fallback" aria-hidden="true">Screenshot coming soon</p>
+        <div class="project-modal-hero-fallback" aria-hidden="true">
+          <ion-icon data-project-modal-fallback-icon name="image-outline"></ion-icon>
+          <span data-project-modal-fallback-label>Screenshot coming soon</span>
+        </div>
 
         <button class="project-modal-expand" type="button" data-project-modal-expand aria-label="View screenshot full size" title="View screenshot full size">
           <ion-icon name="expand-outline"></ion-icon>
@@ -4854,24 +4904,49 @@ sidebarFollowsQuery.addEventListener("change", function (event) {
 const portfolioData = window.PORTFOLIO_DATA || { projects: [] };
 const portfolioProjects = Array.isArray(portfolioData.projects) ? portfolioData.projects : [];
 
+// Cards with `"type": "link"` open their link directly, so they are skipped by
+// the detail popup and by the prev/next walk through projects.
+const detailProjects = portfolioProjects.filter(function (project) {
+  return project && project.type !== "link";
+});
+
+function projectCoverPlateMarkup(icon, label) {
+  return '<div class="project-cover-plate">' +
+    '<ion-icon name="' + escapeAttribute(icon || "cube-outline") + '"></ion-icon>' +
+    '<span>' + escapeText(label || "") + "</span>" +
+    "</div>";
+}
+
 function projectCardMarkup(project) {
+  const isExternal = project.type === "link";
+  const hasImage = Boolean(project.image);
+  const coverIcon = project.icon || (isExternal ? "link-outline" : "image-outline");
+  const coverLabel = project.coverLabel || project.category || project.title || "";
   const tags = (project.tags || []).map(function (tag) {
     return '<span class="project-tag">' + escapeText(tag) + "</span>";
   }).join("");
 
+  // Cards without a picture (or whose picture fails to load) get a branded
+  // plate instead of an empty frame.
+  const cover = hasImage
+    ? '<img src="' + escapeAttribute(project.image) + '" alt="' + escapeAttribute(project.alt || project.title || "") + '" width="700" height="440" loading="lazy" decoding="async">'
+    : projectCoverPlateMarkup(coverIcon, coverLabel);
+
   return (
     '<li class="project-item active" data-filter-item data-category="' + escapeAttribute(project.filter || "") + '">' +
-      '<a href="' + escapeAttribute(project.link || "#") + '" target="_blank" rel="noopener noreferrer" data-project-id="' + escapeAttribute(project.id) + '">' +
-        '<figure class="project-img">' +
-          '<div class="project-item-icon-box"><ion-icon name="eye-outline"></ion-icon></div>' +
-          '<img src="' + escapeAttribute(project.image || "") + '" alt="' + escapeAttribute(project.alt || project.title || "") + '" width="700" height="440" loading="lazy" decoding="async">' +
+      '<a href="' + escapeAttribute(project.link || "#") + '" target="_blank" rel="noopener noreferrer" data-project-id="' + escapeAttribute(project.id) + '"' +
+        ' data-cover-icon="' + escapeAttribute(coverIcon) + '" data-cover-label="' + escapeAttribute(coverLabel) + '"' +
+        (isExternal ? ' data-project-external="true"' : "") + '>' +
+        '<figure class="project-img' + (hasImage ? "" : " has-plate") + '">' +
+          '<div class="project-item-icon-box"><ion-icon name="' + (isExternal ? "open-outline" : "eye-outline") + '"></ion-icon></div>' +
+          cover +
         "</figure>" +
         '<div class="project-body">' +
           '<span class="featured-badge">' + escapeText(project.badge || "") + "</span>" +
           '<h3 class="project-title">' + escapeText(project.title || "") + "</h3>" +
           '<p class="project-category">' + escapeText(project.filter || "") + "</p>" +
           '<div class="project-tags">' + tags + "</div>" +
-          '<div class="project-link-badge"><span>View details</span><ion-icon name="arrow-forward-outline"></ion-icon></div>' +
+          '<div class="project-link-badge"><span>' + (isExternal ? escapeText(project.linkText || "Open link") : "View details") + "</span><ion-icon name=\"" + (isExternal ? "open-outline" : "arrow-forward-outline") + '"></ion-icon></div>' +
         "</div>" +
       "</a>" +
     "</li>"
@@ -4916,6 +4991,31 @@ function renderProjectFilters() {
 
 renderProjects();
 renderProjectFilters();
+
+/*
+ * A cover that fails to load (missing local file, rate-limited raw host) falls
+ * back to the branded plate, so a card is never a broken image icon.
+ */
+function watchProjectCovers() {
+  document.querySelectorAll("[data-project-id]").forEach(function (card) {
+    const img = card.querySelector(".project-img img");
+    if (!img) return;
+
+    const replace = function () {
+      const figure = img.closest(".project-img");
+      if (!figure || figure.classList.contains("has-plate")) return;
+
+      figure.classList.add("has-plate");
+      img.insertAdjacentHTML("afterend", projectCoverPlateMarkup(card.dataset.coverIcon, card.dataset.coverLabel));
+      img.remove();
+    };
+
+    img.addEventListener("error", replace);
+    if (img.complete && img.naturalWidth === 0) replace();
+  });
+}
+
+watchProjectCovers();
 
 /* ---------- Theme toggle ---------- */
 const themeToggleBtn = document.querySelector("[data-theme-toggle]");
@@ -5142,7 +5242,7 @@ function storeReadme(key, markdown) {
 }
 
 const projectDetails = {};
-portfolioProjects.forEach(function (project) {
+detailProjects.forEach(function (project) {
   if (project && project.id) projectDetails[project.id] = project;
 });
 
@@ -5159,15 +5259,15 @@ const projectLive = projectModal ? projectModal.querySelector("[data-project-liv
 let shareFeedbackTimer = null;
 
 function projectIndexById(id) {
-  return portfolioProjects.findIndex(function (project) { return project.id === id; });
+  return detailProjects.findIndex(function (project) { return project.id === id; });
 }
 
 function syncProjectNav(id) {
   const index = projectIndexById(id);
   if (index === -1) return;
 
-  const prev = portfolioProjects[index - 1];
-  const next = portfolioProjects[index + 1];
+  const prev = detailProjects[index - 1];
+  const next = detailProjects[index + 1];
 
   if (projectPrevBtn) {
     projectPrevBtn.disabled = !prev;
@@ -5182,7 +5282,7 @@ function syncProjectNav(id) {
   }
 
   if (projectNavCount) {
-    projectNavCount.textContent = (index + 1) + " of " + portfolioProjects.length;
+    projectNavCount.textContent = (index + 1) + " of " + detailProjects.length;
   }
 }
 
@@ -5191,14 +5291,14 @@ function announceProject(project) {
 
   const index = projectIndexById(project.id);
   projectLive.textContent = (project.title || "Project") + ", project " +
-    (index + 1) + " of " + portfolioProjects.length;
+    (index + 1) + " of " + detailProjects.length;
 }
 
 function stepProject(direction) {
   if (!activeProjectId) return;
 
   const index = projectIndexById(activeProjectId);
-  const target = portfolioProjects[index + direction];
+  const target = detailProjects[index + direction];
   if (!target) return;
 
   openProjectModal(target.id, null);
@@ -5256,10 +5356,15 @@ function setBackgroundInert(inert) {
   if (navbarElement) navbarElement.toggleAttribute("inert", inert);
 }
 
-function setHeroImage(hero, img, src, alt) {
+function setHeroImage(hero, img, src, alt, fallbackIcon, fallbackLabel) {
   if (!hero || !img) return;
 
   hero.classList.remove("is-missing");
+  const fallbackIconEl = hero.querySelector("[data-project-modal-fallback-icon]");
+  const fallbackLabelEl = hero.querySelector("[data-project-modal-fallback-label]");
+
+  if (fallbackIconEl) fallbackIconEl.setAttribute("name", fallbackIcon || "image-outline");
+  if (fallbackLabelEl) fallbackLabelEl.textContent = fallbackLabel || "Screenshot coming soon";
 
   if (!src) {
     hero.dataset.loading = "false";
@@ -6334,6 +6439,9 @@ function loadProjectReadme(data) {
 
 document.querySelectorAll("[data-project-id]").forEach(function (card) {
   card.addEventListener("click", function (event) {
+    // Link cards (channels, playlists) open their own destination
+    if (card.dataset.projectExternal === "true") return;
+
     // Let modifier clicks, middle clicks and open-in-new-tab behave normally
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
 

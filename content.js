@@ -16,6 +16,12 @@
                   README, so set `image` only for projects without a README screenshot.
    - `repo`      optional: { slug: "user/repo", branch: "main" }. When set, the popup
                  renders that README (see AGENTS.md). Remove it to use `features`.
+   - `type`      optional: "link" makes the card open `link` directly instead of
+                  opening the detail popup. Use it for channels, playlists and other
+                  destinations that are not a project of yours.
+   - `icon`      optional ionicons name for the cover plate of a `type: "link"` card
+                  with no `image` (default "link-outline").
+   - `coverLabel` optional caption under that icon (defaults to `category`).
    - Strings support plain text only — no HTML.
 
    Order of the `projects` array is the order on the page.
@@ -159,6 +165,41 @@ window.PORTFOLIO_DATA = {
         "Game jam participation"
       ],
       "tags": ["GDevelop", "Godot", "Play Store", "itch.io"]
+    },
+    {
+      "id": "games513-channel",
+      "type": "link",
+      "title": "Games513 | YouTube Channel",
+      "filter": "Game development",
+      "category": "YouTube channel",
+      "badge": "📺 Videos from Games513",
+      "icon": "logo-youtube",
+      "coverLabel": "Games513 on YouTube",
+      "alt": "Games513 YouTube channel",
+      "link": "https://www.youtube.com/@Pravinga513",
+      "linkText": "Open channel",
+      "description": "The video side of Games513 — devlogs, gameplay and experiments from the games I build, published on YouTube.",
+      "tags": ["Devlogs", "Gameplay", "YouTube"]
+    },
+    {
+      "id": "three-d-work",
+      "title": "3D Work & Misc",
+      "filter": "3D & misc",
+      "category": "3D artwork",
+      "badge": "🧊 Blender & SketchUp",
+      "icon": "cube-outline",
+      "coverLabel": "3D renders",
+      "alt": "3D renders and experiments",
+      "link": "https://github.com/pravinga513",
+      "linkText": "View on GitHub",
+      "description": "Renders, models and one-off experiments — lighting studies and props built in Blender, layout scenes in SketchUp, and the odd idea that doesn't fit a category.",
+      "features": [
+        "Blender renders and lighting studies",
+        "Hard-surface models and props",
+        "SketchUp scene layouts",
+        "Small side experiments"
+      ],
+      "tags": ["Blender", "SketchUp", "3D"]
     }
   ]
 };
