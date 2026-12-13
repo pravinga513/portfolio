@@ -2178,20 +2178,6 @@ body::after {
   grid-column: 1 / -1;
 }
 
-.banner-logo-img {
-  display: block;
-  max-width: 140px;
-  height: auto;
-  margin: 0 auto 8px;
-  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
-}
-
-@media (min-width: 1200px) {
-  .banner-logo-img {
-    margin: 0;
-  }
-}
-
 .banner-container {
   display: grid;
   grid-template-columns: 1fr;
@@ -2213,25 +2199,43 @@ body::after {
 
 @media (min-width: 1200px) {
   .banner-container {
-    grid-template-columns: 1fr 2fr;
+    grid-template-columns: auto 2fr;
     gap: 24px;
     text-align: left;
     align-items: center;
   }
 }
 
-.banner-top {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 10px;
+.banner-logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 @media (min-width: 1200px) {
-  .banner-top {
-    grid-template-columns: auto 1fr;
-    align-items: center;
-    gap: 16px;
+  .banner-logo {
+    order: -1;
   }
+}
+
+.banner-logo-img {
+  display: block;
+  max-width: 140px;
+  height: auto;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+}
+
+.banner-badge-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin-bottom: 8px;
+}
+
+.banner-badge-icon ion-icon {
+  font-size: 1.6rem;
 }
 
 .banner-info {
@@ -2278,9 +2282,11 @@ body::after {
 }
 
 .banner-links-row {
+  margin-top: 8px;
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+  justify-content: center;
 }
 
 @media (min-width: 1200px) {
@@ -5083,14 +5089,14 @@ function projectCardMarkup(project) {
     }).join("");
     return (
       '<li class="project-item banner-item active" data-filter-item data-category="' + escapeAttribute(project.filter || "") + '"' + (project.showOnly ? ' data-show-only="' + escapeAttribute(project.showOnly) + '"' : '') + '>' +
-        (project.image ? '<img src="' + escapeAttribute(project.image) + '" alt="' + escapeAttribute(project.alt || project.title || "") + '" class="banner-logo-img" loading="lazy" decoding="async">' : '') +
         '<div class="banner-container">' +
-          '<div class="banner-top">' +
-            '<div class="banner-info">' +
-              '<h2 class="banner-title">' + escapeText(project.title || "") + '</h2>' +
-              '<span class="banner-badge">' + (project.image ? '' : '<ion-icon name="' + escapeAttribute(badgeIcon) + '"></ion-icon> ') + escapeText(project.badge || "") + '</span>' +
-              '<p class="banner-description">' + escapeText(project.description || "") + '</p>' +
-            '</div>' +
+          '<div class="banner-logo">' +
+            (project.image ? '<img src="' + escapeAttribute(project.image) + '" alt="' + escapeAttribute(project.alt || project.title || "") + '" class="banner-logo-img" loading="lazy" decoding="async">' : '<div class="banner-badge-icon"><ion-icon name="' + escapeAttribute(badgeIcon) + '"></ion-icon></div>') +
+          '</div>' +
+          '<div class="banner-info">' +
+            '<h2 class="banner-title">' + escapeText(project.title || "") + '</h2>' +
+            '<span class="banner-badge">' + escapeText(project.badge || "") + '</span>' +
+            '<p class="banner-description">' + escapeText(project.description || "") + '</p>' +
           '</div>' +
           '<div class="banner-links-row">' +
             '<div class="banner-social">' + socialIcons + '</div>' +
