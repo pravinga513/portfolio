@@ -2181,7 +2181,8 @@ body::after {
 .banner-container {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 14px;
+  grid-template-rows: auto auto auto;
+  gap: 14px 0;
   padding: 16px;
   background: var(--border-gradient-onyx);
   border-radius: 16px;
@@ -2200,20 +2201,23 @@ body::after {
 @media (min-width: 1200px) {
   .banner-container {
     grid-template-columns: auto 2fr;
-    gap: 24px;
+    grid-template-rows: auto auto auto;
+    gap: 24px 16px;
     text-align: left;
     align-items: center;
   }
 }
 
-.banner-logo-row {
-  margin-bottom: 12px;
+.banner-logo-img-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 @media (min-width: 1200px) {
-  .banner-logo-row {
-    order: -1;
-    margin-bottom: 0;
+  .banner-logo-img-wrapper {
+    grid-column: 1;
+    grid-row: 1 / 3;
   }
 }
 
@@ -2230,24 +2234,10 @@ body::after {
   justify-content: center;
   width: 32px;
   height: 32px;
-  margin-bottom: 8px;
 }
 
 .banner-badge-icon ion-icon {
   font-size: 1.3rem;
-}
-
-.banner-info {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-}
-
-@media (min-width: 1200px) {
-  .banner-info {
-    align-items: flex-start;
-  }
 }
 
 .banner-title {
@@ -2257,6 +2247,13 @@ body::after {
   line-height: 1.2;
 }
 
+@media (min-width: 1200px) {
+  .banner-title {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+
 .banner-description {
   margin: 0;
   font-size: 0.9rem;
@@ -2264,19 +2261,26 @@ body::after {
   opacity: 0.9;
 }
 
-.banner-icon-row {
-  margin-top: 10px;
+@media (min-width: 1200px) {
+  .banner-description {
+    grid-column: 2;
+    grid-row: 2;
+  }
 }
 
 .banner-social {
   display: flex;
   justify-content: center;
   gap: 8px;
+  margin-top: 8px;
 }
 
 @media (min-width: 1200px) {
   .banner-social {
+    grid-column: 1 / 3;
+    grid-row: 3;
     justify-content: flex-end;
+    margin-top: 0;
   }
 }
 
@@ -5060,26 +5064,24 @@ function projectCardMarkup(project) {
   }).join("");
 
   // Banners render as horizontal banners at the top of their filter section
+  // Layout: 3 rows x 2 cols, logo spans rows 1-2 in col 1, title/desc in col 2, icons span both cols on row 3
   // No outer anchor wrapper: each social icon and the main site link get
   // their own <a> tag (nested <a> tags are invalid HTML and break rendering).
   if (isBanner) {
     const badgeIcon = project.icon || "globe-outline";
+    const logoHtml = project.image 
+      ? '<img src="' + escapeAttribute(project.image) + '" alt="' + escapeAttribute(project.alt || project.title || "") + '" class="banner-logo-img" loading="lazy" decoding="async">'
+      : '<div class="banner-badge-icon"><ion-icon name="' + escapeAttribute(badgeIcon) + '"></ion-icon></div>';
     const socialIcons = (project.social || []).map(function (s) {
       return '<a href="' + escapeAttribute(s.url) + '" target="_blank" rel="noopener noreferrer" aria-label="' + escapeAttribute(s.label) + '"><ion-icon name="' + escapeAttribute(s.icon) + '"></ion-icon></a>';
     }).join("");
     return (
       '<li class="project-item banner-item active" data-filter-item data-category="' + escapeAttribute(project.filter || "") + '"' + (project.showOnly ? ' data-show-only="' + escapeAttribute(project.showOnly) + '"' : '') + '>' +
         '<div class="banner-container">' +
-          '<div class="banner-logo-row">' +
-            (project.image ? '<img src="' + escapeAttribute(project.image) + '" alt="' + escapeAttribute(project.alt || project.title || "") + '" class="banner-logo-img" loading="lazy" decoding="async">' : '<div class="banner-badge-icon"><ion-icon name="' + escapeAttribute(badgeIcon) + '"></ion-icon></div>') +
-          '</div>' +
-          '<div class="banner-info">' +
-            '<h2 class="banner-title">' + escapeText(project.title || "") + '</h2>' +
-            '<p class="banner-description">' + escapeText(project.description || "") + '</p>' +
-          '</div>' +
-          '<div class="banner-icon-row">' +
-            '<div class="banner-social">' + socialIcons + '</div>' +
-          '</div>' +
+          '<div class="banner-logo-img-wrapper">' + logoHtml + '</div>' +
+          '<div class="banner-title">' + escapeText(project.title || "") + '</div>' +
+          '<div class="banner-description">' + escapeText(project.description || "") + '</div>' +
+          '<div class="banner-social">' + socialIcons + '</div>' +
         '</div>' +
       '</li>'
     );
