@@ -5403,7 +5403,6 @@ function openProjectModal(id, trigger) {
 
   activeProjectId = data.id;
   loadProjectReadme(data);
-  syncProjectNav(data.id);
 
   document.title = (data.title || "Project") + " — Pravin Gaikwad";
 
@@ -6418,65 +6417,9 @@ if (projectModal) {
     el.addEventListener("click", closeProjectModal);
   });
 
-  if (projectPrevBtn) {
-    projectPrevBtn.addEventListener("click", function () { stepProject(-1); });
-  }
-
-  if (projectNextBtn) {
-    projectNextBtn.addEventListener("click", function () { stepProject(1); });
-  }
-
   if (projectShareBtn) {
     projectShareBtn.addEventListener("click", copyProjectLink);
   }
-
-  // Swipe left/right on the hero to move between projects (touch devices).
-  const modalHeroEl = projectModal.querySelector(".project-modal-hero");
-  let heroTouchStart = null;
-
-  if (modalHeroEl) {
-    modalHeroEl.addEventListener("touchstart", function (event) {
-      if (event.touches.length !== 1) return;
-      heroTouchStart = { x: event.touches[0].clientX, y: event.touches[0].clientY };
-    }, { passive: true });
-
-    modalHeroEl.addEventListener("touchend", function (event) {
-      if (!heroTouchStart) return;
-
-      const touch = event.changedTouches[0];
-      const dx = touch.clientX - heroTouchStart.x;
-      const dy = touch.clientY - heroTouchStart.y;
-      heroTouchStart = null;
-
-      if (Math.abs(dx) < 56 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
-      stepProject(dx < 0 ? 1 : -1);
-    }, { passive: true });
-
-    modalHeroEl.addEventListener("touchcancel", function () {
-      heroTouchStart = null;
-    }, { passive: true });
-  }
-
-  document.addEventListener("keydown", function (event) {
-    // The image viewer sits on top and handles its own keys
-    if (imageViewer && imageViewer.classList.contains("active")) return;
-    if (!projectModal.classList.contains("active")) return;
-
-    if (event.key === "Escape") {
-      closeProjectModal();
-      return;
-    }
-
-    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
-
-    // Let README tables and form fields keep their own arrow-key behaviour
-    const target = event.target;
-    if (target && typeof target.closest === "function" &&
-        target.closest(".project-readme-body, input, textarea, select")) return;
-
-    event.preventDefault();
-    stepProject(event.key === "ArrowLeft" ? -1 : 1);
-  });
 
   document.addEventListener("keydown", function (event) {
     if (event.key !== "Tab" || !projectModal.classList.contains("active")) return;
@@ -6498,6 +6441,14 @@ if (projectModal) {
       event.preventDefault();
       first.focus();
     }
+  });
+
+  // Close modal with Escape key
+  document.addEventListener("keydown", function (event) {
+    if (event.key !== "Escape") return;
+    if (!projectModal || !projectModal.classList.contains("active")) return;
+
+    closeProjectModal();
   });
 }
 
