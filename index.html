@@ -2996,24 +2996,66 @@ body.modal-open { overflow: hidden; }
   padding: 16px;
   visibility: hidden;
   pointer-events: none;
+  /* Hold visibility until the exit transition has played */
+  transition: visibility 0s linear 0.45s;
 }
 
 .project-modal.active {
   visibility: visible;
   pointer-events: auto;
+  transition-delay: 0s;
 }
 
 .project-modal-backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(0, 0, 0, 0.72);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(255, 219, 112, 0.12) 0%, rgba(255, 219, 112, 0) 58%),
+    radial-gradient(80% 70% at 50% 100%, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0) 72%),
+    rgba(8, 9, 12, 0.6);
+  -webkit-backdrop-filter: blur(12px) saturate(125%);
+  backdrop-filter: blur(12px) saturate(125%);
   opacity: 0;
-  transition: opacity 0.25s ease;
+  transform: scale(1.03);
+  transition: opacity 0.3s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.project-modal.active .project-modal-backdrop { opacity: 1; }
+/* Fine grain stops the blur from looking like flat paint */
+.project-modal-backdrop::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+  opacity: 0.045;
+  pointer-events: none;
+  mix-blend-mode: overlay;
+}
+
+/* Soft light bloom behind the card so it reads as floating */
+.project-modal-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(58% 55% at 50% 44%, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0) 72%);
+  pointer-events: none;
+}
+
+.project-modal.active .project-modal-backdrop {
+  opacity: 1;
+  transform: scale(1);
+}
+
+html[data-theme="light"] .project-modal-backdrop {
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(180, 83, 9, 0.12) 0%, rgba(180, 83, 9, 0) 58%),
+    radial-gradient(80% 70% at 50% 100%, rgba(15, 23, 42, 0.18) 0%, rgba(15, 23, 42, 0) 72%),
+    rgba(238, 241, 246, 0.58);
+}
+
+html[data-theme="light"] .project-modal-backdrop::after {
+  background: radial-gradient(58% 55% at 50% 44%, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0) 72%);
+}
 
 .project-modal-card {
   position: relative;
@@ -3022,19 +3064,30 @@ body.modal-open { overflow: hidden; }
   width: 100%;
   max-width: 620px;
   max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
   overflow: hidden;
   background: var(--eerie-black-2);
   border: 1px solid var(--jet);
   border-radius: 20px;
-  box-shadow: var(--shadow-5);
-  transform: translateY(18px) scale(0.98);
+  box-shadow:
+    0 0 0 1px hsla(0, 0%, 100%, 0.04),
+    var(--shadow-5),
+    0 40px 120px -30px hsla(0, 0%, 0%, 0.7);
+  transform: translateY(26px) scale(0.96);
   opacity: 0;
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
 }
 
 .project-modal.active .project-modal-card {
   transform: translateY(0) scale(1);
   opacity: 1;
+}
+
+html[data-theme="light"] .project-modal-card {
+  box-shadow:
+    0 0 0 1px rgba(15, 23, 42, 0.05),
+    var(--shadow-5),
+    0 40px 100px -40px rgba(15, 23, 42, 0.35);
 }
 
 .project-modal-close {
@@ -3047,26 +3100,84 @@ body.modal-open { overflow: hidden; }
   display: flex;
   align-items: center;
   justify-content: center;
+  border: 1px solid hsla(0, 0%, 100%, 0.16);
   border-radius: 10px;
-  background: rgba(0, 0, 0, 0.55);
+  background: rgba(10, 11, 14, 0.52);
   color: var(--white-2);
   font-size: 20px;
-  transition: background-color 0.2s ease;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 
-.project-modal-close:hover { background: rgba(0, 0, 0, 0.8); }
+.project-modal-close:hover {
+  background: rgba(10, 11, 14, 0.8);
+  border-color: hsla(0, 0%, 100%, 0.32);
+  transform: scale(1.06);
+}
 
 .project-modal-hero {
   position: relative;
   flex-shrink: 0;
   height: 240px;
   overflow: hidden;
+  background: var(--eerie-black-1);
 }
 
 .project-modal-hero img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: opacity 0.3s ease;
+}
+
+/* Shimmer while the screenshot is still downloading */
+.project-modal-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 18%, var(--surface-tint) 42%, transparent 66%);
+  background-size: 220% 100%;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.project-modal-hero[data-loading="true"]::before {
+  opacity: 1;
+  animation: project-hero-shimmer 1.4s linear infinite;
+}
+
+.project-modal-hero[data-loading="true"] img { opacity: 0; }
+
+/* No screenshot: keep the gradient plate instead of a broken image icon */
+.project-modal-hero.is-missing {
+  background: linear-gradient(135deg, var(--eerie-black-1) 0%, var(--eerie-black-2) 55%, var(--accent-soft) 100%);
+}
+
+.project-modal-hero.is-missing img { visibility: hidden; }
+
+.project-modal-hero-fallback {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  color: var(--light-gray-70);
+  font-size: 11px;
+  font-weight: var(--fw-500);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.project-modal-hero.is-missing .project-modal-hero-fallback { display: flex; }
+
+@keyframes project-hero-shimmer {
+  from { background-position: 120% 0; }
+  to { background-position: -120% 0; }
 }
 
 /* Readability veil under the overlaid title block */
@@ -3108,8 +3219,20 @@ body.modal-open { overflow: hidden; }
 .project-modal-body {
   padding: 22px 22px 24px;
   overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--jet) transparent;
   -webkit-overflow-scrolling: touch;
 }
+
+.project-modal-body::-webkit-scrollbar { width: 8px; }
+
+.project-modal-body::-webkit-scrollbar-thumb {
+  background: var(--jet);
+  border-radius: 999px;
+}
+
+.project-modal-body::-webkit-scrollbar-track { background: transparent; }
 
 .project-modal-desc {
   color: var(--light-gray);
@@ -3335,6 +3458,53 @@ body.modal-open { overflow: hidden; }
   white-space: nowrap;
 }
 
+
+/* ---------- Project navigation ---------- */
+
+.project-modal-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 0 16px;
+  padding-top: 4px;
+}
+
+.project-modal-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 8px 12px;
+  border: 1px solid var(--surface-border);
+  border-radius: 10px;
+  background: var(--surface-tint);
+  color: var(--light-gray);
+  font-size: 12.5px;
+  font-weight: var(--fw-500);
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.project-modal-nav-btn ion-icon { font-size: 15px; }
+
+.project-modal-nav-btn:hover:not(:disabled),
+.project-modal-nav-btn:focus-visible:not(:disabled) {
+  color: var(--orange-yellow-crayola);
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+}
+
+.project-modal-nav-btn:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+.project-modal-nav-count {
+  color: var(--light-gray-70);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
 
 .project-modal-actions {
   display: flex;
@@ -3588,7 +3758,18 @@ html[data-theme="light"] .project-modal-close { background: rgba(15, 23, 42, 0.5
   .image-viewer,
   .image-viewer-img,
   .image-viewer-btn,
+  .project-modal,
+  .project-modal-backdrop,
+  .project-modal-card,
+  .project-modal-close,
+  .project-modal-nav-btn,
+  .project-modal-hero img,
   .project-modal-expand { transition: none; }
+
+  .project-modal-hero::before { animation: none; }
+
+  .project-modal-card,
+  .project-modal-backdrop { transform: none; }
 }
   </style>
 
@@ -4387,8 +4568,10 @@ html[data-theme="light"] .project-modal-close { background: rgba(15, 23, 42, 0.5
         <ion-icon name="close-outline"></ion-icon>
       </button>
 
-      <div class="project-modal-hero">
+      <div class="project-modal-hero" data-loading="false">
         <img data-project-modal-image alt="">
+
+        <p class="project-modal-hero-fallback" aria-hidden="true">Screenshot coming soon</p>
 
         <button class="project-modal-expand" type="button" data-project-modal-expand aria-label="View screenshot full size" title="View screenshot full size">
           <ion-icon name="expand-outline"></ion-icon>
@@ -4430,12 +4613,35 @@ html[data-theme="light"] .project-modal-close { background: rgba(15, 23, 42, 0.5
 
         <div class="project-tags" data-project-modal-tags></div>
 
+        <nav class="project-modal-nav" aria-label="Browse projects">
+
+          <button class="project-modal-nav-btn" type="button" data-project-prev aria-label="Previous project">
+            <ion-icon name="chevron-back-outline" aria-hidden="true"></ion-icon>
+            <span>Previous</span>
+          </button>
+
+          <span class="project-modal-nav-count" data-project-nav-count></span>
+
+          <button class="project-modal-nav-btn" type="button" data-project-next aria-label="Next project">
+            <span>Next</span>
+            <ion-icon name="chevron-forward-outline" aria-hidden="true"></ion-icon>
+          </button>
+
+        </nav>
+
+        <p class="sr-only" role="status" aria-live="polite" data-project-live></p>
+
         <div class="project-modal-actions">
 
           <a class="project-modal-visit" data-project-modal-link href="https://github.com/pravinga513" target="_blank" rel="noopener noreferrer">
             <span data-project-modal-link-text>Visit project</span>
             <ion-icon name="arrow-forward-outline"></ion-icon>
           </a>
+
+          <button class="project-modal-secondary" type="button" data-project-share>
+            <ion-icon name="link-outline"></ion-icon>
+            <span data-project-share-label aria-live="polite">Copy link</span>
+          </button>
 
           <button class="project-modal-secondary" type="button" data-project-modal-close>
             <ion-icon name="close-outline"></ion-icon>
@@ -4772,9 +4978,24 @@ const pageTitles = {
   contact: "Contact — Pravin Gaikwad"
 };
 
+let pendingProjectId = "";
+let openProjectFromRoute = null;
+
+// `#portfolio/dv-one` opens that project's dialog; plain `#portfolio` is the list.
+function parseRoute(raw) {
+  const value = (raw || "").trim().toLowerCase();
+  const slash = value.indexOf("/");
+
+  return {
+    page: slash === -1 ? value : value.slice(0, slash),
+    projectId: slash === -1 ? "" : value.slice(slash + 1)
+  };
+}
+
 function activatePage(rawName, options) {
   const opts = options || {};
-  let name = (rawName || "").trim().toLowerCase();
+  const route = parseRoute(rawName);
+  let name = route.page;
 
   if (pageNames.indexOf(name) === -1) name = "about";
 
@@ -4800,6 +5021,11 @@ function activatePage(rawName, options) {
 
   if (name === "about") playStats();
 
+  if (name === "portfolio" && route.projectId) {
+    if (openProjectFromRoute) openProjectFromRoute(route.projectId);
+    else pendingProjectId = route.projectId;
+  }
+
   if (opts.scroll !== false) {
     window.scrollTo({
       top: 0,
@@ -4821,7 +5047,14 @@ navigationLinks.forEach(function (link) {
 });
 
 window.addEventListener("hashchange", function () {
-  activatePage(window.location.hash.slice(1));
+  const raw = window.location.hash.slice(1);
+  activatePage(raw);
+
+  // Navigating away from a project link closes the dialog.
+  if (projectModal && projectModal.classList.contains("active") &&
+      !parseRoute(raw).projectId) {
+    closeProjectModal();
+  }
 });
 
 activatePage(window.location.hash.slice(1), { scroll: false });
@@ -4843,6 +5076,27 @@ if (skipLink && mainContent) {
 
 /* ---------- Project detail modal ---------- */
 // Popup copy comes from the same content.js entries as the cards.
+const readmeCache = new Map();
+let readmeRequestId = 0;
+
+const README_STORAGE_PREFIX = "readme:";
+
+function readStoredReadme(key) {
+  try {
+    return sessionStorage.getItem(README_STORAGE_PREFIX + key);
+  } catch (e) {
+    return null;
+  }
+}
+
+function storeReadme(key, markdown) {
+  try {
+    sessionStorage.setItem(README_STORAGE_PREFIX + key, markdown);
+  } catch (e) {
+    // Storage disabled or full: the in-memory cache still works for this visit.
+  }
+}
+
 const projectDetails = {};
 portfolioProjects.forEach(function (project) {
   if (project && project.id) projectDetails[project.id] = project;
@@ -4850,6 +5104,106 @@ portfolioProjects.forEach(function (project) {
 
 const projectModal = document.querySelector("[data-project-modal]");
 let lastFocusedElement = null;
+let activeProjectId = null;
+
+const projectPrevBtn = projectModal ? projectModal.querySelector("[data-project-prev]") : null;
+const projectNextBtn = projectModal ? projectModal.querySelector("[data-project-next]") : null;
+const projectNavCount = projectModal ? projectModal.querySelector("[data-project-nav-count]") : null;
+const projectShareBtn = projectModal ? projectModal.querySelector("[data-project-share]") : null;
+const projectShareLabel = projectShareBtn ? projectShareBtn.querySelector("[data-project-share-label]") : null;
+const projectLive = projectModal ? projectModal.querySelector("[data-project-live]") : null;
+let shareFeedbackTimer = null;
+
+function projectIndexById(id) {
+  return portfolioProjects.findIndex(function (project) { return project.id === id; });
+}
+
+function syncProjectNav(id) {
+  const index = projectIndexById(id);
+  if (index === -1) return;
+
+  const prev = portfolioProjects[index - 1];
+  const next = portfolioProjects[index + 1];
+
+  if (projectPrevBtn) {
+    projectPrevBtn.disabled = !prev;
+    projectPrevBtn.setAttribute("aria-label", prev ? "Previous project: " + prev.title : "No previous project");
+    projectPrevBtn.title = prev ? prev.title : "";
+  }
+
+  if (projectNextBtn) {
+    projectNextBtn.disabled = !next;
+    projectNextBtn.setAttribute("aria-label", next ? "Next project: " + next.title : "No next project");
+    projectNextBtn.title = next ? next.title : "";
+  }
+
+  if (projectNavCount) {
+    projectNavCount.textContent = (index + 1) + " of " + portfolioProjects.length;
+  }
+}
+
+function announceProject(project) {
+  if (!projectLive || !project) return;
+
+  const index = projectIndexById(project.id);
+  projectLive.textContent = (project.title || "Project") + ", project " +
+    (index + 1) + " of " + portfolioProjects.length;
+}
+
+function stepProject(direction) {
+  if (!activeProjectId) return;
+
+  const index = projectIndexById(activeProjectId);
+  const target = portfolioProjects[index + direction];
+  if (!target) return;
+
+  openProjectModal(target.id, null);
+  announceProject(target);
+}
+
+function legacyCopyText(text) {
+  const field = document.createElement("textarea");
+  field.value = text;
+  field.setAttribute("readonly", "");
+  field.style.position = "fixed";
+  field.style.top = "-1000px";
+  field.style.opacity = "0";
+  document.body.appendChild(field);
+  field.select();
+
+  let copied = false;
+  try { copied = document.execCommand("copy"); } catch (e) { copied = false; }
+
+  field.remove();
+  return copied;
+}
+
+function copyProjectLink() {
+  if (!activeProjectId) return;
+
+  const url = window.location.href;
+
+  const showFeedback = function (message) {
+    if (projectShareLabel) projectShareLabel.textContent = message;
+    if (shareFeedbackTimer) clearTimeout(shareFeedbackTimer);
+
+    shareFeedbackTimer = setTimeout(function () {
+      if (projectShareLabel) projectShareLabel.textContent = "Copy link";
+    }, 1800);
+  };
+
+  const fallback = function () {
+    showFeedback(legacyCopyText(url) ? "Link copied" : "Copy failed");
+  };
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(function () {
+      showFeedback("Link copied");
+    }).catch(fallback);
+  } else {
+    fallback();
+  }
+}
 
 // Keep everything behind the dialog out of the tab order and the a11y tree.
 function setBackgroundInert(inert) {
@@ -4858,15 +5212,50 @@ function setBackgroundInert(inert) {
   if (navbarElement) navbarElement.toggleAttribute("inert", inert);
 }
 
+function setHeroImage(hero, img, src, alt) {
+  if (!hero || !img) return;
+
+  hero.classList.remove("is-missing");
+
+  if (!src) {
+    hero.dataset.loading = "false";
+    hero.classList.add("is-missing");
+    img.removeAttribute("src");
+    img.alt = "";
+    return;
+  }
+
+  hero.dataset.loading = "true";
+  img.alt = alt || "";
+
+  img.onload = function () {
+    hero.dataset.loading = "false";
+  };
+
+  img.onerror = function () {
+    hero.dataset.loading = "false";
+    hero.classList.add("is-missing");
+  };
+
+  img.src = src;
+
+  // A cached screenshot can be complete before the handlers above are attached.
+  if (img.complete && img.naturalWidth > 0) {
+    hero.dataset.loading = "false";
+  }
+}
+
 function openProjectModal(id, trigger) {
   const data = projectDetails[id];
   if (!projectModal || !data) return;
 
+  const wasOpen = projectModal.classList.contains("active");
   const sourceImg = trigger ? trigger.querySelector(".project-img img") : null;
   const modalImg = projectModal.querySelector("[data-project-modal-image]");
+  const modalHero = projectModal.querySelector(".project-modal-hero");
 
-  modalImg.src = sourceImg ? sourceImg.src : "";
-  modalImg.alt = sourceImg ? sourceImg.alt : data.title;
+  setHeroImage(modalHero, modalImg, sourceImg ? sourceImg.src : (data.image || ""),
+    sourceImg ? sourceImg.alt : (data.alt || data.title));
 
   projectModal.querySelector("[data-project-modal-badge]").textContent = data.badge;
   projectModal.querySelector("[data-project-modal-title]").textContent = data.title;
@@ -4894,17 +5283,34 @@ function openProjectModal(id, trigger) {
   link.href = data.link;
   projectModal.querySelector("[data-project-modal-link-text]").textContent = data.linkText;
 
-  lastFocusedElement = trigger || document.activeElement;
+  if (!wasOpen) {
+    lastFocusedElement = trigger || document.activeElement;
+  }
 
   projectModal.classList.add("active");
   projectModal.setAttribute("aria-hidden", "false");
   document.body.classList.add("modal-open");
   setBackgroundInert(true);
 
+  activeProjectId = data.id;
   loadProjectReadme(data);
+  syncProjectNav(data.id);
 
-  const closeBtn = projectModal.querySelector(".project-modal-close");
-  if (closeBtn) closeBtn.focus();
+  document.title = (data.title || "Project") + " — Pravin Gaikwad";
+
+  try {
+    if (window.location.hash !== "#portfolio/" + data.id) {
+      window.history.replaceState(null, "", "#portfolio/" + data.id);
+    }
+  } catch (e) { /* history unavailable (file://) */ }
+
+  const modalBody = projectModal.querySelector(".project-modal-body");
+  if (modalBody) modalBody.scrollTop = 0;
+
+  if (!wasOpen) {
+    const closeBtn = projectModal.querySelector(".project-modal-close");
+    if (closeBtn) closeBtn.focus();
+  }
 }
 
 function closeProjectModal() {
@@ -4914,12 +5320,31 @@ function closeProjectModal() {
   projectModal.setAttribute("aria-hidden", "true");
   document.body.classList.remove("modal-open");
   setBackgroundInert(false);
+  activeProjectId = null;
+
+  try {
+    if (window.location.hash.indexOf("#portfolio/") === 0) {
+      window.history.replaceState(null, "", "#portfolio");
+    }
+  } catch (e) { /* history unavailable (file://) */ }
+
+  const activePage = document.querySelector("[data-page].active");
+  document.title = pageTitles[(activePage && activePage.dataset.page) || "about"] || baseTitle;
 
   if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
     lastFocusedElement.focus();
   }
   lastFocusedElement = null;
 }
+
+/* ---------- Project deep links ---------- */
+openProjectFromRoute = function (id) {
+  if (projectDetails[id]) {
+    openProjectModal(id, null);
+  } else if (projectModal.classList.contains("active")) {
+    closeProjectModal();
+  }
+};
 
 /* ---------- Project image viewer ---------- */
 /*
@@ -5080,11 +5505,16 @@ if (projectModal && imageViewer) {
   const readmeBody = projectModal.querySelector("[data-project-modal-readme-body]");
 
   if (heroImage) {
-    heroImage.addEventListener("click", function () { openViewerFor(heroImage); });
+    heroImage.addEventListener("click", function () {
+      if (heroImage.getAttribute("src")) openViewerFor(heroImage);
+    });
   }
 
   if (expandBtn) {
-    expandBtn.addEventListener("click", function () { openViewerFor(heroImage); });
+    expandBtn.addEventListener("click", function () {
+      const hasHero = heroImage && heroImage.getAttribute("src");
+      openViewerFor(hasHero ? heroImage : null);
+    });
   }
 
   if (readmeBody) {
@@ -5249,27 +5679,6 @@ if (imageViewer) {
  * hand-written highlights. If the fetch fails (no README, offline, rate limit)
  * the dialog quietly falls back to the highlights.
  */
-
-const readmeCache = new Map();
-let readmeRequestId = 0;
-
-const README_STORAGE_PREFIX = "readme:";
-
-function readStoredReadme(key) {
-  try {
-    return sessionStorage.getItem(README_STORAGE_PREFIX + key);
-  } catch (e) {
-    return null;
-  }
-}
-
-function storeReadme(key, markdown) {
-  try {
-    sessionStorage.setItem(README_STORAGE_PREFIX + key, markdown);
-  } catch (e) {
-    // Storage disabled or full: the in-memory cache still works for this visit.
-  }
-}
 
 function escapeText(value) {
   return String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -5690,13 +6099,64 @@ if (projectModal) {
     el.addEventListener("click", closeProjectModal);
   });
 
+  if (projectPrevBtn) {
+    projectPrevBtn.addEventListener("click", function () { stepProject(-1); });
+  }
+
+  if (projectNextBtn) {
+    projectNextBtn.addEventListener("click", function () { stepProject(1); });
+  }
+
+  if (projectShareBtn) {
+    projectShareBtn.addEventListener("click", copyProjectLink);
+  }
+
+  // Swipe left/right on the hero to move between projects (touch devices).
+  const modalHeroEl = projectModal.querySelector(".project-modal-hero");
+  let heroTouchStart = null;
+
+  if (modalHeroEl) {
+    modalHeroEl.addEventListener("touchstart", function (event) {
+      if (event.touches.length !== 1) return;
+      heroTouchStart = { x: event.touches[0].clientX, y: event.touches[0].clientY };
+    }, { passive: true });
+
+    modalHeroEl.addEventListener("touchend", function (event) {
+      if (!heroTouchStart) return;
+
+      const touch = event.changedTouches[0];
+      const dx = touch.clientX - heroTouchStart.x;
+      const dy = touch.clientY - heroTouchStart.y;
+      heroTouchStart = null;
+
+      if (Math.abs(dx) < 56 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+      stepProject(dx < 0 ? 1 : -1);
+    }, { passive: true });
+
+    modalHeroEl.addEventListener("touchcancel", function () {
+      heroTouchStart = null;
+    }, { passive: true });
+  }
+
   document.addEventListener("keydown", function (event) {
     // The image viewer sits on top and handles its own keys
     if (imageViewer && imageViewer.classList.contains("active")) return;
+    if (!projectModal.classList.contains("active")) return;
 
-    if (event.key === "Escape" && projectModal.classList.contains("active")) {
+    if (event.key === "Escape") {
       closeProjectModal();
+      return;
     }
+
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+
+    // Let README tables and form fields keep their own arrow-key behaviour
+    const target = event.target;
+    if (target && typeof target.closest === "function" &&
+        target.closest(".project-readme-body, input, textarea, select")) return;
+
+    event.preventDefault();
+    stepProject(event.key === "ArrowLeft" ? -1 : 1);
   });
 
   document.addEventListener("keydown", function (event) {
@@ -5948,6 +6408,15 @@ if (form && formInputs.length && formBtn) {
   const known = variants.some(function (variant) { return variant.id === saved; });
   renderVariant(known ? saved : (data.default || variants[0].id));
 })();
+
+/* ---------- Deep link on first load ---------- */
+// Runs last so every dialog helper and constant is initialised.
+if (pendingProjectId) {
+  const initialProjectId = pendingProjectId;
+  pendingProjectId = "";
+
+  if (projectDetails[initialProjectId]) openProjectModal(initialProjectId, null);
+}
 </script>
 
   <!-- ionicon link= -->
