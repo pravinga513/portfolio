@@ -129,57 +129,25 @@ window.PORTFOLIO_DATA = {
       "tags": ["JavaScript", "WebRTC", "P2P", "Real-time"]
     },
     {
-      "id": "chai-piyo",
-      "title": "Chai Piyo Biscuit Khao",
-      "filter": "Game development",
-      "category": "Mobile game",
-      "badge": "⬇️ 30,000+ Play Store Downloads",
-      "image": "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=700&q=80",
-      "alt": "Chai Piyo Biscuit Khao mobile game",
-      "link": "https://games.pg513.in",
-      "linkText": "Visit games portfolio",
-      "description": "A parody mobile game inspired by TMKOC that crossed 30,000 downloads on Google Play — one of the earliest games published under Games513.",
-      "features": [
-        "30,000+ installs on Google Play",
-        "Published under the Games513 label",
-        "Lightweight 2D gameplay",
-        "Built with GDevelop"
-      ],
-      "tags": ["GDevelop", "Android", "Google Play"]
-    },
-    {
-      "id": "games513",
-      "title": "Games513 | Game Portfolio",
-      "filter": "Game development",
-      "category": "Game studio",
-      "badge": "🕹️ Games513 Studio",
-      "image": "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=700&q=80",
-      "alt": "Games513 game portfolio",
-      "link": "https://games.pg513.in",
-      "linkText": "Visit games portfolio",
-      "description": "The collection of games published under Games513 — including Mr. Driving (my first 3D game), Flappy Bird experiments, Pets (a 2D puzzle-platformer game-jam entry) and Birdy.",
-      "features": [
-        "5+ games shipped",
-        "Google Play and itch.io releases",
-        "2D and 3D projects",
-        "Game jam participation"
-      ],
-      "tags": ["GDevelop", "Godot", "Play Store", "itch.io"]
-    },
-    {
       "id": "games513-channel",
       "type": "link",
-      "title": "Games513 | YouTube Channel",
+      "title": "Games513 | Video & Platforms",
       "filter": "Game development",
-      "category": "YouTube channel",
-      "badge": "📺 Videos from Games513",
-      "icon": "logo-youtube",
-      "coverLabel": "Games513 on YouTube",
-      "alt": "Games513 YouTube channel",
-      "link": "https://www.youtube.com/@Pravinga513",
-      "linkText": "Open channel",
-      "description": "The video side of Games513 — devlogs, gameplay and experiments from the games I build, published on YouTube.",
-      "tags": ["Devlogs", "Gameplay", "YouTube"]
+      "category": "Creative studio",
+      "badge": "🕹️ Games513",
+      "icon": "globe-outline",
+      "coverLabel": "Games513",
+      "alt": "Games513 creative studio banner",
+      "link": "https://games.pg513.in",
+      "linkText": "View games portfolio",
+      "description": "A creative studio making mobile games, web experiences, and game dev videos. Explore our games, watch devlogs, and follow the journey.",
+      "features": [
+        "Mobile games with 30,000+ downloads",
+        "YouTube devlogs and gameplay videos",
+        "Free games on itch.io",
+        "Play Store and Google Play releases"
+      ],
+      "tags": ["GDevelop", "Godot", "YouTube", "itch.io", "Play Store"]
     },
     {
       "id": "three-d-work",

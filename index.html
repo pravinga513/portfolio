@@ -3607,6 +3607,23 @@ html[data-theme="light"] .project-modal-card {
   gap: 10px;
 }
 
+.project-modal-actions.compact {
+  flex-direction: row;
+  gap: 6px;
+}
+
+.project-modal-actions.compact .project-modal-visit,
+.project-modal-actions.compact .project-modal-secondary {
+  padding: 9px 12px;
+  font-size: 12px;
+  gap: 6px;
+}
+
+.project-modal-actions.compact .project-modal-visit ion-icon,
+.project-modal-actions.compact .project-modal-secondary ion-icon {
+  font-size: 14px;
+}
+
 .project-modal-visit,
 .project-modal-secondary {
   display: inline-flex;
@@ -4707,29 +4724,12 @@ html[data-theme="light"] .project-modal-close { background: rgba(15, 23, 42, 0.5
 
         <div class="project-tags" data-project-modal-tags></div>
 
-        <nav class="project-modal-nav" aria-label="Browse projects">
-
-          <button class="project-modal-nav-btn" type="button" data-project-prev aria-label="Previous project">
-            <ion-icon name="chevron-back-outline" aria-hidden="true"></ion-icon>
-            <span>Previous</span>
-          </button>
-
-          <span class="project-modal-nav-count" data-project-nav-count></span>
-
-          <button class="project-modal-nav-btn" type="button" data-project-next aria-label="Next project">
-            <span>Next</span>
-            <ion-icon name="chevron-forward-outline" aria-hidden="true"></ion-icon>
-          </button>
-
-        </nav>
-
         <p class="sr-only" role="status" aria-live="polite" data-project-live></p>
 
-        <div class="project-modal-actions">
-
+        <div class="project-modal-actions compact">
           <a class="project-modal-visit" data-project-modal-link href="https://github.com/pravinga513" target="_blank" rel="noopener noreferrer">
-            <span data-project-modal-link-text>Visit project</span>
             <ion-icon name="arrow-forward-outline"></ion-icon>
+            <span data-project-modal-link-text>Visit project</span>
           </a>
 
           <button class="project-modal-secondary" type="button" data-project-share>
@@ -4739,7 +4739,6 @@ html[data-theme="light"] .project-modal-close { background: rgba(15, 23, 42, 0.5
 
           <button class="project-modal-secondary" type="button" data-project-modal-close>
             <ion-icon name="close-outline"></ion-icon>
-            <span>Close</span>
           </button>
 
         </div>
@@ -5250,9 +5249,6 @@ const projectModal = document.querySelector("[data-project-modal]");
 let lastFocusedElement = null;
 let activeProjectId = null;
 
-const projectPrevBtn = projectModal ? projectModal.querySelector("[data-project-prev]") : null;
-const projectNextBtn = projectModal ? projectModal.querySelector("[data-project-next]") : null;
-const projectNavCount = projectModal ? projectModal.querySelector("[data-project-nav-count]") : null;
 const projectShareBtn = projectModal ? projectModal.querySelector("[data-project-share]") : null;
 const projectShareLabel = projectShareBtn ? projectShareBtn.querySelector("[data-project-share-label]") : null;
 const projectLive = projectModal ? projectModal.querySelector("[data-project-live]") : null;
@@ -5262,47 +5258,11 @@ function projectIndexById(id) {
   return detailProjects.findIndex(function (project) { return project.id === id; });
 }
 
-function syncProjectNav(id) {
-  const index = projectIndexById(id);
-  if (index === -1) return;
-
-  const prev = detailProjects[index - 1];
-  const next = detailProjects[index + 1];
-
-  if (projectPrevBtn) {
-    projectPrevBtn.disabled = !prev;
-    projectPrevBtn.setAttribute("aria-label", prev ? "Previous project: " + prev.title : "No previous project");
-    projectPrevBtn.title = prev ? prev.title : "";
-  }
-
-  if (projectNextBtn) {
-    projectNextBtn.disabled = !next;
-    projectNextBtn.setAttribute("aria-label", next ? "Next project: " + next.title : "No next project");
-    projectNextBtn.title = next ? next.title : "";
-  }
-
-  if (projectNavCount) {
-    projectNavCount.textContent = (index + 1) + " of " + detailProjects.length;
-  }
-}
-
 function announceProject(project) {
   if (!projectLive || !project) return;
 
   const index = projectIndexById(project.id);
-  projectLive.textContent = (project.title || "Project") + ", project " +
-    (index + 1) + " of " + detailProjects.length;
-}
-
-function stepProject(direction) {
-  if (!activeProjectId) return;
-
-  const index = projectIndexById(activeProjectId);
-  const target = detailProjects[index + direction];
-  if (!target) return;
-
-  openProjectModal(target.id, null);
-  announceProject(target);
+  projectLive.textContent = project.title || "Project";
 }
 
 function legacyCopyText(text) {
