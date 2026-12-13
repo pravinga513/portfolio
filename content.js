@@ -140,9 +140,10 @@ window.PORTFOLIO_DATA = {
       "description": "A creative studio making mobile games, web experiences, and game dev videos. Explore our games, watch devlogs, and follow the journey.",
       "social": [
         { "icon": "logo-youtube", "url": "https://youtube.com/@games513", "label": "YouTube" },
-        { "icon": "logo-google-play", "url": "https://play.google.com/store/apps/dev?id=8375254045273886932&hl=en", "label": "Play Store" },
-        { "icon": "code-working", "url": "https://games513.itch.io/", "label": "itch.io" },
-        { "icon": "logo-github", "url": "https://github.com/games513", "label": "GitHub" }
+        { "icon": "logo-google-playstore", "url": "https://play.google.com/store/apps/dev?id=8375254045273886932&hl=en", "label": "Play Store" },
+        { "icon": "logo-chrome", "url": "https://games513.itch.io/", "label": "itch.io" },
+        { "icon": "logo-github", "url": "https://github.com/games513", "label": "GitHub" },
+        { "icon": "globe-outline", "url": "https://games.pg513.in/", "label": "Website" }
       ]
     },
     {
