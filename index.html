@@ -5688,7 +5688,8 @@ function escapeAttribute(value) {
   return escapeText(value).replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 }
 
-function resolveReadmePath(path, repo, kind) {  const clean = String(path || "").trim().replace(/^<|>$/g, "");
+function resolveReadmePath(path, repo, kind) {
+  const clean = String(path || "").trim().replace(/^<|>$/g, "");
 
   if (!clean) return "";
   if (/^(https?:|mailto:|data:|#)/i.test(clean)) return clean;
@@ -5988,6 +5989,211 @@ function applyPortfolioMeta(meta) {
   if (meta.linktext) projectModal.querySelector("[data-project-modal-link-text]").textContent = meta.linktext;
 }
 
+/* ---------- Covers from the README ---------- */
+/*
+ * A project's cover is the first real picture in its README: the card image and
+ * the dialog hero both use it. `image` in content.js is only the fallback for
+ * repos with no README or no screenshot inside it, so covers never have to be
+ * kept in sync by hand.
+ */
+
+const README_BADGE_HOSTS = [
+  "img.shields.io",
+  "badgen.net",
+  "badge.fury.io",
+  "travis-ci.org",
+  "travis-ci.com",
+  "circleci.com",
+  "codecov.io",
+  "coveralls.io",
+  "api.codacy.com",
+  "app.codacy.com",
+  "snyk.io",
+  "deepsource.io",
+  "sonarcloud.io",
+  "opencollective.com",
+  "visitor-badge.laobi.icu",
+  "hits.seeyoufarm.com",
+  "komarev.com"
+];
+
+const readmeRequests = new Map();
+const coverCache = new Map();
+
+function readmeKey(repo) {
+  return repo.slug + "@" + repo.branch;
+}
+
+// One request per repo, shared by the cover prefetch and the open dialog.
+function fetchReadmeMarkdown(repo) {
+  const key = readmeKey(repo);
+
+  if (readmeCache.has(key)) return Promise.resolve(readmeCache.get(key));
+
+  const stored = readStoredReadme(key);
+  if (stored) {
+    readmeCache.set(key, stored);
+    return Promise.resolve(stored);
+  }
+
+  if (!readmeRequests.has(key)) {
+    const request = fetch("https://raw.githubusercontent.com/" + repo.slug + "/" + repo.branch + "/README.md")
+      .then(function (response) {
+        if (!response.ok) throw new Error("README unavailable");
+        return response.text();
+      })
+      .then(function (markdown) {
+        readmeCache.set(key, markdown);
+        storeReadme(key, markdown);
+        return markdown;
+      })
+      .catch(function (error) {
+        readmeRequests.delete(key);
+        throw error;
+      });
+
+    readmeRequests.set(key, request);
+  }
+
+  return readmeRequests.get(key);
+}
+
+// Badges and logos would win "first image" on almost every README.
+function isBadgeImage(url) {
+  const path = url.toLowerCase().split(/[?#]/)[0];
+
+  if (path.indexOf("data:") === 0) return !/^data:image\/(png|jpe?g|webp|gif)/.test(path);
+  if (/\.svg$/.test(path)) return true;
+
+  try {
+    const host = new URL(url, "https://raw.githubusercontent.com/").hostname.replace(/^www\./, "");
+    if (README_BADGE_HOSTS.indexOf(host) !== -1) return true;
+  } catch (error) {
+    return true;
+  }
+
+  return /\/(badge|shields?)\//i.test(path);
+}
+
+function firstReadmeImage(markdown, repo) {
+  const source = stripHtmlComments(String(markdown || ""));
+  const found = [];
+
+  const markdownImage = /!\[([^\]]*)\]\(\s*<?([^)\s>]+)>?(?:\s+"[^"]*")?\s*\)/g;
+  let match;
+
+  while ((match = markdownImage.exec(source))) {
+    found.push({ index: match.index, alt: match[1], src: match[2] });
+  }
+
+  const htmlImage = /<img\b[^>]*>/gi;
+  while ((match = htmlImage.exec(source))) {
+    const src = match[0].match(/\bsrc\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i);
+    if (!src) continue;
+
+    const alt = match[0].match(/\balt\s*=\s*(?:"([^"]*)"|'([^']*)')/i);
+    found.push({
+      index: match.index,
+      alt: alt ? (alt[1] || alt[2] || "") : "",
+      src: src[1] || src[2] || src[3] || ""
+    });
+  }
+
+  found.sort(function (a, b) { return a.index - b.index; });
+
+  for (let i = 0; i < found.length; i++) {
+    const url = resolveReadmePath(found[i].src, repo, "image");
+    if (!url || isBadgeImage(url)) continue;
+    return { src: url, alt: found[i].alt };
+  }
+
+  return null;
+}
+
+function applyProjectCover(project, cover) {
+  if (!cover || !cover.src) return;
+
+  const data = projectDetails[project.id];
+  if (data) {
+    data.image = cover.src;
+    if (!data.alt && cover.alt) data.alt = cover.alt;
+  }
+
+  document.querySelectorAll("[data-project-id]").forEach(function (link) {
+    if (link.dataset.projectId !== project.id) return;
+
+    const img = link.querySelector(".project-img img");
+    if (!img || img.getAttribute("src") === cover.src) return;
+
+    const preload = new Image();
+    preload.onload = function () { img.src = cover.src; };
+    preload.src = cover.src;
+  });
+
+  if (projectModal && activeProjectId === project.id) {
+    const hero = projectModal.querySelector(".project-modal-hero");
+    const heroImg = projectModal.querySelector("[data-project-modal-image]");
+    const alt = (data && data.alt) || project.alt || project.title || "";
+
+    if (heroImg && heroImg.getAttribute("src") !== cover.src) {
+      setHeroImage(hero, heroImg, cover.src, alt);
+    }
+  }
+}
+
+/*
+ * Fetch the READMEs one at a time after the page is idle. The dialog shares the
+ * same requests and cache, so opening a project stays instant and GitHub sees
+ * one request per repo per visit.
+ */
+function prefetchProjectCovers() {
+  const queue = portfolioProjects.filter(function (project) {
+    return project.repo && project.repo.slug;
+  });
+  let index = 0;
+
+  const next = function () {
+    if (index >= queue.length) return;
+
+    const project = queue[index++];
+    const key = readmeKey(project.repo);
+
+    if (coverCache.has(key)) {
+      applyProjectCover(project, coverCache.get(key));
+      next();
+      return;
+    }
+
+    fetchReadmeMarkdown(project.repo)
+      .then(function (markdown) {
+        const cover = firstReadmeImage(markdown, project.repo);
+        coverCache.set(key, cover);
+        applyProjectCover(project, cover);
+      })
+      .catch(function () {
+        // No README: the content.js image stays.
+      })
+      .then(next);
+  };
+
+  next();
+}
+
+function scheduleCoverPrefetch() {
+  if (!portfolioProjects.length) return;
+
+  const start = function () {
+    if ("requestIdleCallback" in window) {
+      window.requestIdleCallback(prefetchProjectCovers, { timeout: 4000 });
+    } else {
+      setTimeout(prefetchProjectCovers, 1500);
+    }
+  };
+
+  if (document.readyState === "complete") start();
+  else window.addEventListener("load", start, { once: true });
+}
+
 function loadProjectReadme(data) {
   const section = projectModal.querySelector("[data-project-modal-readme]");
   const body = projectModal.querySelector("[data-project-modal-readme-body]");
@@ -6012,6 +6218,13 @@ function loadProjectReadme(data) {
 
     const meta = parsePortfolioMeta(markdown);
     applyPortfolioMeta(meta);
+
+    // The README's first picture is the cover, so the dialog hero switches to
+    // it before the body is rendered and the duplicate below is dropped.
+    const cover = firstReadmeImage(markdown, repo);
+    coverCache.set(cacheKey, cover);
+    applyProjectCover(data, cover);
+
     body.innerHTML = renderMarkdown(stripHtmlComments(markdown), repo, meta.hide);
 
     // Don't show the cover image twice: the first README image often is the one
@@ -6068,16 +6281,10 @@ function loadProjectReadme(data) {
   section.setAttribute("aria-busy", "true");
   highlights.hidden = true;
 
-  fetch("https://raw.githubusercontent.com/" + repo.slug + "/" + repo.branch + "/README.md")
-    .then(function (response) {
-      if (!response.ok) throw new Error("README unavailable");
-      return response.text();
-    })
-    .then(function (markdown) {
-      readmeCache.set(cacheKey, markdown);
-      storeReadme(cacheKey, markdown);
-      showMarkdown(markdown);
-    })
+  // The cover was already applied above; the shared fetch also serves the
+  // background prefetch and keeps a single request per repo.
+  fetchReadmeMarkdown(repo)
+    .then(showMarkdown)
     .catch(showFallback);
 }
 
@@ -6417,6 +6624,12 @@ if (pendingProjectId) {
 
   if (projectDetails[initialProjectId]) openProjectModal(initialProjectId, null);
 }
+
+/* ---------- Covers ---------- */
+// Fills in README screenshots once the page is idle; content.js `image` values
+// are only placeholders until then (and the permanent fallback if a repo has no
+// screenshot).
+scheduleCoverPrefetch();
 </script>
 
   <!-- ionicon link= -->

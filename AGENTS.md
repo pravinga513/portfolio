@@ -38,7 +38,7 @@ window.PORTFOLIO_DATA = {
       "filter": "Applications",             // filter button it belongs to
       "category": "Desktop application",    // shown inside the popup
       "badge": "🖥️ JavaFX Desktop System",
-      "image": "https://…/dashboard.png",   // card cover + popup hero
+      "image": "https://…/dashboard.png",   // fallback cover (see below)
       "alt": "DV ONE dashboard",
       "link": "https://github.com/pravinga513",
       "linkText": "View on GitHub",
@@ -100,6 +100,19 @@ hide: Tech Stack, Roadmap
   hiding a caveat paragraph or an internal note while keeping it in the repo.
 - If the fetch fails (no README, offline, rate limit) the dialog silently falls back to
   the hand-written `features` list — projects are never blank.
+
+### The cover is the README's first picture
+
+The card cover and the popup hero come from the first image in the README, so a project
+never needs its cover set by hand:
+
+- Markdown `![alt](path)` and HTML `<img src="…">` both count; relative paths resolve
+  against `raw.githubusercontent.com/<slug>/<branch>/`.
+- Badges are skipped (shields.io, `.svg`, badge hosts), so the first real screenshot wins.
+- `image` in `content.js` is only displayed when the repo has no README screenshot (or
+  the README cannot be fetched). Prefer fixing the README over hardcoding a URL.
+- READMEs are prefetched one at a time after the page becomes idle and cached for the
+  session, so the dialog opens instantly and GitHub sees one request per repo.
 
 ## Resume variants live in `resume.js`
 

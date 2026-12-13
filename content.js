@@ -12,7 +12,8 @@
    - `id`        unique; also used by the card and the detail popup
    - `filter`    the category button it belongs to ("Applications", "Web development",
                  "Game development", …). New values create a new filter button.
-   - `image`     cover image. Shown on the card and as the popup hero.
+   - `image`     fallback cover. The real cover is the first picture in the project's
+                  README, so set `image` only for projects without a README screenshot.
    - `repo`      optional: { slug: "user/repo", branch: "main" }. When set, the popup
                  renders that README (see AGENTS.md). Remove it to use `features`.
    - Strings support plain text only — no HTML.
@@ -52,7 +53,6 @@ window.PORTFOLIO_DATA = {
       "alt": "PrOS Personal Operating System PWA",
       "link": "https://github.com/pravinga513",
       "linkText": "View on GitHub",
-      "repo": { "slug": "pravinga513/PrOS", "branch": "main" },
       "description": "A modular personal productivity system that brings tasks, habits, goals, finances and notes into a single installable app with offline-first storage and cloud sync.",
       "features": [
         "Tasks, habits and goal tracking",
