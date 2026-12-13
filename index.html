@@ -6804,16 +6804,16 @@ if (form && formInputs.length && formBtn) {
 
     if (skillsList) skillsList.innerHTML = (variant.skills || []).map(skillMarkup).join("");
 
-  // Update sidebar title based on resume variant
-  if (sidebarTitle) {
-    const titleKey = variant.id === "software" ? "software" : "web";
-    const titleConfig = titles[titleKey] || titles[defaultTitle] || { main: variant.role, sub: "Aspiring Software Developer" };
-    sidebarTitle.textContent = titleConfig.main;
-    const titleSub = sidebarTitle.closest(".title")?.querySelector(".title-sub");
-    if (titleSub) titleSub.textContent = titleConfig.sub;
-  }
+    // Update sidebar title based on resume variant
+    if (sidebarTitle) {
+      const titleKey = variant.id === "software" ? "software" : "web";
+      const titleConfig = titles[titleKey] || titles[defaultTitle] || { main: variant.role, sub: "Aspiring Software Developer" };
+      sidebarTitle.textContent = titleConfig.main;
+      const titleSub = sidebarTitle.closest(".title")?.querySelector(".title-sub");
+      if (titleSub) titleSub.textContent = titleConfig.sub;
+    }
 
-  if (projectsLink) {
+    if (projectsLink) {
       activeFilter = variant.projectsFilter || "";
       if (projectsLabel) projectsLabel.textContent = variant.projectsLabel || "View projects";
       projectsLink.hidden = !activeFilter;

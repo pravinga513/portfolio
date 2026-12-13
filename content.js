@@ -297,11 +297,11 @@ window.SITE_INFO = {
   "titles": {
     "web": {
       "main": "Web Developer",
-      "sub": "Aspiring Software Developer"
+      "sub": "B.Com (Computer Applications) student who builds responsive web apps with JavaScript, PHP, HTML and CSS"
     },
     "software": {
-      "main": "Software Developer",
-      "sub": "Aspiring Software Developer"
+      "main": "Aspiring Software Developer",
+      "sub": "B.Com (Computer Applications) student building desktop software and game tools with Java, C/C++ and Python"
     }
   },
   "defaultTitle": "web"
