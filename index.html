@@ -2206,21 +2206,20 @@ body::after {
   }
 }
 
-.banner-logo {
-  display: flex;
-  justify-content: center;
-  align-items: center;
+.banner-logo-row {
+  margin-bottom: 12px;
 }
 
 @media (min-width: 1200px) {
-  .banner-logo {
+  .banner-logo-row {
     order: -1;
+    margin-bottom: 0;
   }
 }
 
 .banner-logo-img {
   display: block;
-  max-width: 140px;
+  max-width: 90px;
   height: auto;
   filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
 }
@@ -2229,20 +2228,20 @@ body::after {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
+  width: 32px;
+  height: 32px;
   margin-bottom: 8px;
 }
 
 .banner-badge-icon ion-icon {
-  font-size: 1.6rem;
+  font-size: 1.3rem;
 }
 
 .banner-info {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
 }
 
 @media (min-width: 1200px) {
@@ -2251,61 +2250,42 @@ body::after {
   }
 }
 
-.banner-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 10px;
-  background: var(--orange-yellow-crayola);
-  color: var(--black-1);
-  border-radius: 8px;
-  font-size: 0.85rem;
-  font-weight: 500;
-}
-
-.banner-badge ion-icon {
-  font-size: 0.9rem;
-}
-
 .banner-title {
   margin: 0;
-  font-size: 1.35rem;
+  font-size: 1.3rem;
   font-weight: 600;
   line-height: 1.2;
 }
 
 .banner-description {
   margin: 0;
-  font-size: 0.95rem;
-  line-height: 1.5;
+  font-size: 0.9rem;
+  line-height: 1.4;
   opacity: 0.9;
 }
 
-.banner-links-row {
-  margin-top: 8px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  justify-content: center;
-}
-
-@media (min-width: 1200px) {
-  .banner-links-row {
-    justify-content: flex-end;
-  }
+.banner-icon-row {
+  margin-top: 10px;
 }
 
 .banner-social {
   display: flex;
+  justify-content: center;
   gap: 8px;
+}
+
+@media (min-width: 1200px) {
+  .banner-social {
+    justify-content: flex-end;
+  }
 }
 
 .banner-social a {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
+  width: 28px;
+  height: 28px;
   background: var(--border-gradient-onyx);
   border-radius: 8px;
   color: var(--white-2);
@@ -2320,7 +2300,7 @@ body::after {
 }
 
 .banner-social ion-icon {
-  font-size: 1rem;
+  font-size: 0.9rem;
 }
 
 /* Skills Progress Glowing Fill */
@@ -5090,15 +5070,14 @@ function projectCardMarkup(project) {
     return (
       '<li class="project-item banner-item active" data-filter-item data-category="' + escapeAttribute(project.filter || "") + '"' + (project.showOnly ? ' data-show-only="' + escapeAttribute(project.showOnly) + '"' : '') + '>' +
         '<div class="banner-container">' +
-          '<div class="banner-logo">' +
+          '<div class="banner-logo-row">' +
             (project.image ? '<img src="' + escapeAttribute(project.image) + '" alt="' + escapeAttribute(project.alt || project.title || "") + '" class="banner-logo-img" loading="lazy" decoding="async">' : '<div class="banner-badge-icon"><ion-icon name="' + escapeAttribute(badgeIcon) + '"></ion-icon></div>') +
           '</div>' +
           '<div class="banner-info">' +
             '<h2 class="banner-title">' + escapeText(project.title || "") + '</h2>' +
-            '<span class="banner-badge">' + escapeText(project.badge || "") + '</span>' +
             '<p class="banner-description">' + escapeText(project.description || "") + '</p>' +
           '</div>' +
-          '<div class="banner-links-row">' +
+          '<div class="banner-icon-row">' +
             '<div class="banner-social">' + socialIcons + '</div>' +
           '</div>' +
         '</div>' +

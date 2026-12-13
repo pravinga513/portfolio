@@ -132,8 +132,7 @@ window.PORTFOLIO_DATA = {
       "id": "games513-banner",
       "type": "banner",
       "title": "Games513",
-      "filter": "Game development",
-      "badge": "Games513",
+      "filter": "Games513",
       "icon": "globe-outline",
       "image": "https://raw.githubusercontent.com/pravinga513/portfolio/main/Upload/Games513%20Logo.png",
       "alt": "Games513 logo",
@@ -148,13 +147,13 @@ window.PORTFOLIO_DATA = {
         { "icon": "logo-github", "url": "https://github.com/games513", "label": "GitHub" },
         { "icon": "globe-outline", "url": "https://games.pg513.in/", "label": "Website" }
       ],
-      "showOnly": "Game development"
+      "showOnly": "Games513"
     },
     {
       "id": "games513-channel",
       "type": "link",
-      "title": "Games513 | Video & Platforms",
-      "filter": "Game development",
+      "title": "Games513",
+      "filter": "Games513",
       "category": "Creative studio",
       "badge": "🕹️ Games513",
       "icon": "globe-outline",
