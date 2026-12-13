@@ -2178,6 +2178,20 @@ body::after {
   grid-column: 1 / -1;
 }
 
+.banner-logo-img {
+  display: block;
+  max-width: 140px;
+  height: auto;
+  margin: 0 auto 8px;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+}
+
+@media (min-width: 1200px) {
+  .banner-logo-img {
+    margin: 0;
+  }
+}
+
 .banner-container {
   display: grid;
   grid-template-columns: 1fr;
@@ -2188,7 +2202,7 @@ body::after {
   border: 1px solid rgba(255, 255, 255, 0.08);
   color: var(--white-2);
   transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-  text-align: left;
+  text-align: center;
 }
 
 .banner-container:hover {
@@ -2199,8 +2213,10 @@ body::after {
 
 @media (min-width: 1200px) {
   .banner-container {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr 2fr;
     gap: 24px;
+    text-align: left;
+    align-items: center;
   }
 }
 
@@ -2208,13 +2224,26 @@ body::after {
   display: grid;
   grid-template-columns: 1fr;
   gap: 10px;
-  margin-bottom: 6px;
 }
 
 @media (min-width: 1200px) {
   .banner-top {
-    grid-template-columns: 2fr 1fr;
+    grid-template-columns: auto 1fr;
     align-items: center;
+    gap: 16px;
+  }
+}
+
+.banner-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+@media (min-width: 1200px) {
+  .banner-info {
+    align-items: flex-start;
   }
 }
 
@@ -2231,19 +2260,19 @@ body::after {
 }
 
 .banner-badge ion-icon {
-  font-size: 1rem;
+  font-size: 0.9rem;
 }
 
 .banner-title {
-  margin: 0 0 4px 0;
-  font-size: 1.5rem;
+  margin: 0;
+  font-size: 1.35rem;
   font-weight: 600;
   line-height: 1.2;
 }
 
 .banner-description {
   margin: 0;
-  font-size: 1rem;
+  font-size: 0.95rem;
   line-height: 1.5;
   opacity: 0.9;
 }
@@ -2269,8 +2298,8 @@ body::after {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
+  width: 32px;
+  height: 32px;
   background: var(--border-gradient-onyx);
   border-radius: 8px;
   color: var(--white-2);
@@ -2285,7 +2314,7 @@ body::after {
 }
 
 .banner-social ion-icon {
-  font-size: 1.1rem;
+  font-size: 1rem;
 }
 
 /* Skills Progress Glowing Fill */
@@ -5053,14 +5082,13 @@ function projectCardMarkup(project) {
       return '<a href="' + escapeAttribute(s.url) + '" target="_blank" rel="noopener noreferrer" aria-label="' + escapeAttribute(s.label) + '"><ion-icon name="' + escapeAttribute(s.icon) + '"></ion-icon></a>';
     }).join("");
     return (
-      '<li class="project-item banner-item active" data-filter-item data-category="' + escapeAttribute(project.filter || "") + '">' +
+      '<li class="project-item banner-item active" data-filter-item data-category="' + escapeAttribute(project.filter || "") + '"' + (project.showOnly ? ' data-show-only="' + escapeAttribute(project.showOnly) + '"' : '') + '>' +
+        (project.image ? '<img src="' + escapeAttribute(project.image) + '" alt="' + escapeAttribute(project.alt || project.title || "") + '" class="banner-logo-img" loading="lazy" decoding="async">' : '') +
         '<div class="banner-container">' +
           '<div class="banner-top">' +
             '<div class="banner-info">' +
-              '<div class="banner-logo-row">' +
-                '<div class="banner-badge"><ion-icon name="' + escapeAttribute(badgeIcon) + '"></ion-icon>' + escapeText(project.badge || "") + '</div>' +
-                '<h2 class="banner-title">' + escapeText(project.title || "") + '</h2>' +
-              '</div>' +
+              '<h2 class="banner-title">' + escapeText(project.title || "") + '</h2>' +
+              '<span class="banner-badge">' + (project.image ? '' : '<ion-icon name="' + escapeAttribute(badgeIcon) + '"></ion-icon> ') + escapeText(project.badge || "") + '</span>' +
               '<p class="banner-description">' + escapeText(project.description || "") + '</p>' +
             '</div>' +
           '</div>' +
@@ -6614,9 +6642,11 @@ function applyProjectFilter(label) {
 
   document.querySelectorAll("[data-filter-item]").forEach(function (item) {
     const category = (item.dataset.category || "").toLowerCase();
+    const showOnly = (item.dataset.showOnly || "").toLowerCase();
     const isActive = value === "all" || value === category;
-    item.classList.toggle("active", isActive);
-    if (isActive) visibleCount += 1;
+    const isExcludedFromAll = showOnly && value === "all";
+    item.classList.toggle("active", isActive && !isExcludedFromAll);
+    if (isActive && !isExcludedFromAll) visibleCount += 1;
   });
 
   const status = document.querySelector("[data-filter-status]");
