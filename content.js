@@ -14,8 +14,14 @@
                  "Game development", …). New values create a new filter button.
    - `image`     fallback cover. The real cover is the first picture in the project's
                   README, so set `image` only for projects without a README screenshot.
+   - `link` / `linkText`  the dialog's primary action. For a project with more than one
+                 destination (e.g. a game on several platforms), use `links` instead.
+   - `links`     optional array of extra destinations rendered as buttons in the popup:
+                 [{ "label": "Play on Google Play", "url": "https://…", "icon": "logo-google-playstore" }]
+                 The first entry is the primary (gold) button, the rest are secondary.
+                 `icon` is optional (defaults to "arrow-forward-outline" / "open-outline").
    - `repo`      optional: { slug: "user/repo", branch: "main" }. When set, the popup
-                 renders that README (see AGENTS.md). Remove it to use `features`.
+                 renders that README (see AGENTS.md) and adds a Repository button.
    - `type`      optional: "link" makes the card open `link` directly instead of
                   opening the detail popup. Use it for channels, playlists and other
                   destinations that are not a project of yours.

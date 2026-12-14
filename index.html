@@ -431,14 +431,15 @@ main {
 .sidebar.active .info_more-btn ion-icon { transform: rotate(180deg); }
 
 .avatar-box {
-  padding: 2px;
-  background: var(--bg-gradient-yellow-1);
-  border-radius: 22px;
+  padding: 0;
+  background: none;
+  border-radius: 50%;
+  overflow: hidden;
 }
 
 .avatar-box img {
   display: block;
-  border-radius: 20px;
+  border-radius: 50%;
 }
 
 .info-content .name {
@@ -540,6 +541,7 @@ main {
 .sidebar.active .social-list { margin-top: 16px; }
 
 .social-item .social-link {
+  position: relative;
   display: grid;
   place-items: center;
   width: 32px;
@@ -558,6 +560,61 @@ main {
   background: var(--accent-soft);
   border-color: var(--accent-border);
   transform: translateY(-2px);
+}
+
+/* Custom tooltip (the native title tooltip is slow and cannot be themed) */
+.social-item .social-link::after {
+  content: attr(aria-label);
+  position: absolute;
+  bottom: calc(100% + 7px);
+  left: 50%;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--eerie-black-1);
+  border: 1px solid var(--surface-border);
+  color: var(--white-2);
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 4px);
+  transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.social-item .social-link::before {
+  content: "";
+  position: absolute;
+  bottom: calc(100% + 2px);
+  left: 50%;
+  border: 5px solid transparent;
+  border-top-color: var(--eerie-black-1);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 4px);
+  transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s;
+  pointer-events: none;
+  z-index: 20;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .social-item .social-link:hover::after,
+  .social-item .social-link:hover::before {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+  }
+}
+
+.social-item .social-link:focus-visible::after,
+.social-item .social-link:focus-visible::before {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1465,7 +1522,7 @@ textarea.form-input::-webkit-resizer { display: none; }
 
   .sidebar-info { gap: 25px; }
 
-  .avatar-box { border-radius: 30px; }
+  .avatar-box { border-radius: 50%; }
 
   .avatar-box img { width: 120px; }
 
@@ -3789,6 +3846,9 @@ html[data-theme="light"] .project-modal-card {
   font-size: 13px;
 }
 
+/* Project links are injected here; contents makes them direct flex items */
+.project-modal-links { display: contents; }
+
 .project-modal-visit,
 .project-modal-secondary {
   display: inline-flex;
@@ -3909,6 +3969,29 @@ html[data-theme="light"] .project-modal-close { background: rgba(15, 23, 42, 0.5
     left: 18px;
     right: 58px;
     bottom: 14px;
+  }
+
+  /* Icon-only action bar: stays on one row on phones */
+  .project-modal-actions.compact {
+    flex-wrap: nowrap;
+    gap: 6px;
+    padding: 10px 12px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .project-modal-actions.compact::-webkit-scrollbar { display: none; }
+
+  .project-modal-actions.compact .project-modal-visit,
+  .project-modal-actions.compact .project-modal-secondary {
+    flex: 0 0 auto;
+    padding: 9px;
+    gap: 0;
+  }
+
+  .project-modal-actions.compact .project-modal-visit span,
+  .project-modal-actions.compact .project-modal-secondary span {
+    display: none;
   }
 }
 
@@ -4238,29 +4321,29 @@ html[data-theme="light"] .project-modal-close { background: rgba(15, 23, 42, 0.5
       <ul class="social-list">
 
         <li class="social-item">
-          <a href="https://github.com/pravinga513" class="social-link" aria-label="GitHub" title="GitHub">
+          <a href="https://github.com/pravinga513" class="social-link" aria-label="GitHub">
             <ion-icon name="logo-github"></ion-icon>
           </a>
         </li>
         <li class="social-item">
-          <a href="https://www.linkedin.com/in/pravinga513" class="social-link" aria-label="LinkedIn" title="LinkedIn">
+          <a href="https://www.linkedin.com/in/pravinga513" class="social-link" aria-label="LinkedIn">
             <ion-icon name="logo-linkedin"></ion-icon>
           </a>
         </li>
 
         <li class="social-item">
-          <a href="https://www.youtube.com/@Pravinga513" class="social-link" aria-label="YouTube" title="YouTube">
+          <a href="https://www.youtube.com/@Pravinga513" class="social-link" aria-label="YouTube">
             <ion-icon name="logo-youtube"></ion-icon>
           </a>
         </li>
 
         <li class="social-item">
-          <a href="https://instagram.com/pravinga513" class="social-link" aria-label="Instagram" title="Instagram">
+          <a href="https://instagram.com/pravinga513" class="social-link" aria-label="Instagram">
             <ion-icon name="logo-instagram"></ion-icon>
           </a>
         </li>
         <li class="social-item">
-          <a href="https://play.google.com/store/apps/dev?id=8375254045273886932" class="social-link" aria-label="Google Play" title="Google Play">
+          <a href="https://play.google.com/store/apps/dev?id=8375254045273886932" class="social-link" aria-label="Google Play">
             <ion-icon name="logo-google-playstore"></ion-icon>
           </a>
         </li>
@@ -4919,8 +5002,8 @@ html[data-theme="light"] .project-modal-close { background: rgba(15, 23, 42, 0.5
             <h3 class="h2 project-modal-title" id="project-modal-title" data-project-modal-title></h3>
 
             <div class="project-modal-meta">
-              <span class="featured-badge" data-project-modal-badge></span>
               <p class="project-modal-category" data-project-modal-category></p>
+              <span class="featured-badge" data-project-modal-badge></span>
             </div>
           </div>
         </div>
@@ -4957,22 +5040,14 @@ html[data-theme="light"] .project-modal-close { background: rgba(15, 23, 42, 0.5
       </div>
 
       <div class="project-modal-actions compact">
-        <a class="project-modal-visit" data-project-modal-link href="https://github.com/pravinga513" target="_blank" rel="noopener noreferrer">
-          <ion-icon name="arrow-forward-outline"></ion-icon>
-          <span data-project-modal-link-text>Visit project</span>
-        </a>
+        <div class="project-modal-links" data-project-modal-links></div>
 
-        <button class="project-modal-secondary" type="button" data-project-share>
-          <ion-icon name="link-outline"></ion-icon>
-          <span data-project-share-label aria-live="polite">Copy link</span>
-        </button>
-
-        <a class="project-modal-secondary project-modal-repo" data-project-modal-repo href="#" target="_blank" rel="noopener noreferrer" hidden>
+        <a class="project-modal-secondary project-modal-repo" data-project-modal-repo href="#" target="_blank" rel="noopener noreferrer" aria-label="Open repository" hidden>
           <ion-icon name="logo-github"></ion-icon>
           <span>Repository</span>
         </a>
 
-        <button class="project-modal-secondary" type="button" data-project-share-native>
+        <button class="project-modal-secondary" type="button" data-project-share-native aria-label="Share project">
           <ion-icon name="share-social-outline"></ion-icon>
           <span>Share</span>
         </button>
@@ -5533,10 +5608,7 @@ const projectModal = document.querySelector("[data-project-modal]");
 let lastFocusedElement = null;
 let activeProjectId = null;
 
-const projectShareBtn = projectModal ? projectModal.querySelector("[data-project-share]") : null;
-const projectShareLabel = projectShareBtn ? projectShareBtn.querySelector("[data-project-share-label]") : null;
 const projectLive = projectModal ? projectModal.querySelector("[data-project-live]") : null;
-let shareFeedbackTimer = null;
 
 function projectIndexById(id) {
   return detailProjects.findIndex(function (project) { return project.id === id; });
@@ -5566,33 +5638,6 @@ function legacyCopyText(text) {
   return copied;
 }
 
-function copyProjectLink() {
-  if (!activeProjectId) return;
-
-  const url = window.location.href;
-
-  const showFeedback = function (message) {
-    if (projectShareLabel) projectShareLabel.textContent = message;
-    if (shareFeedbackTimer) clearTimeout(shareFeedbackTimer);
-
-    shareFeedbackTimer = setTimeout(function () {
-      if (projectShareLabel) projectShareLabel.textContent = "Copy link";
-    }, 1800);
-  };
-
-  const fallback = function () {
-    showFeedback(legacyCopyText(url) ? "Link copied" : "Copy failed");
-  };
-
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(url).then(function () {
-      showFeedback("Link copied");
-    }).catch(fallback);
-  } else {
-    fallback();
-  }
-}
-
 /* Uses the OS share sheet when available, otherwise falls back to copying. */
 function shareProject() {
   if (!activeProjectId) return;
@@ -5610,7 +5655,19 @@ function shareProject() {
     return;
   }
 
-  copyProjectLink();
+  const announce = function (message) {
+    if (projectLive) projectLive.textContent = message;
+  };
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(function () {
+      announce("Link copied to clipboard.");
+    }).catch(function () {
+      announce(legacyCopyText(url) ? "Link copied to clipboard." : "Could not copy the link.");
+    });
+  } else {
+    announce(legacyCopyText(url) ? "Link copied to clipboard." : "Could not copy the link.");
+  }
 }
 
 // Keep everything behind the dialog out of the tab order and the a11y tree.
@@ -5692,9 +5749,33 @@ function openProjectModal(id, trigger) {
     tagsWrapper.appendChild(span);
   });
 
-  const link = projectModal.querySelector("[data-project-modal-link]");
-  link.href = data.link;
-  projectModal.querySelector("[data-project-modal-link-text]").textContent = data.linkText;
+  const linksWrap = projectModal.querySelector("[data-project-modal-links]");
+  linksWrap.innerHTML = "";
+
+  const projectLinks = (Array.isArray(data.links) && data.links.length)
+    ? data.links
+    : (data.link ? [{ url: data.link, label: data.linkText || "Visit project", icon: data.linkIcon }] : []);
+
+  projectLinks.forEach(function (item, index) {
+    if (!item || !item.url) return;
+
+    const a = document.createElement("a");
+    a.className = index === 0 ? "project-modal-visit" : "project-modal-secondary";
+    a.href = item.url;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    a.setAttribute("aria-label", item.label || "Open project link");
+
+    const icon = document.createElement("ion-icon");
+    icon.setAttribute("name", item.icon || (index === 0 ? "arrow-forward-outline" : "open-outline"));
+
+    const label = document.createElement("span");
+    label.textContent = item.label || "Open link";
+
+    a.appendChild(icon);
+    a.appendChild(label);
+    linksWrap.appendChild(a);
+  });
 
   const repoLink = projectModal.querySelector("[data-project-modal-repo]");
   if (repoLink) {
@@ -6435,8 +6516,13 @@ function applyPortfolioMeta(meta) {
     });
   }
 
-  if (meta.link) projectModal.querySelector("[data-project-modal-link]").href = meta.link;
-  if (meta.linktext) projectModal.querySelector("[data-project-modal-link-text]").textContent = meta.linktext;
+  const firstProjectLink = projectModal.querySelector("[data-project-modal-links] a");
+  if (meta.link && firstProjectLink) firstProjectLink.href = meta.link;
+  if (meta.linktext && firstProjectLink) {
+    const label = firstProjectLink.querySelector("span");
+    if (label) label.textContent = meta.linktext;
+    firstProjectLink.setAttribute("aria-label", meta.linktext);
+  }
 }
 
 /* ---------- Covers from the README ---------- */
@@ -6742,10 +6828,6 @@ if (projectModal) {
   projectModal.querySelectorAll("[data-project-modal-close]").forEach(function (el) {
     el.addEventListener("click", closeProjectModal);
   });
-
-  if (projectShareBtn) {
-    projectShareBtn.addEventListener("click", copyProjectLink);
-  }
 
   const projectShareNative = projectModal.querySelector("[data-project-share-native]");
   if (projectShareNative) {
