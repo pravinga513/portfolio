@@ -3457,7 +3457,15 @@ html[data-theme="light"] .project-modal-card {
   align-items: flex-start;
 }
 
-.project-modal-hero-info .featured-badge { margin-bottom: 5px; }
+.project-modal-hero-info .featured-badge { margin-bottom: 0; }
+
+.project-modal-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin-top: 5px;
+}
 
 .project-modal-title {
   margin-bottom: 3px;
@@ -3827,7 +3835,7 @@ html[data-theme="light"] .project-modal-close { background: rgba(15, 23, 42, 0.5
 /* Larger, more readable dialog on desktop */
 @media (min-width: 900px) {
   .project-modal-card {
-    max-width: 880px;
+    max-width: 800px;
     border-radius: 24px;
   }
 
@@ -4134,7 +4142,7 @@ html[data-theme="light"] .project-modal-close { background: rgba(15, 23, 42, 0.5
       <div class="sidebar-info">
 
         <figure class="avatar-box">
-          <img src="https://codewithsadee.github.io/vcard-personal-portfolio/assets/images/my-avatar.png" alt="Pravin Gaikwad" width="80">
+          <img src="https://raw.githubusercontent.com/pravinga513/portfolio/main/Upload/Pravin%20Gaikwad%20(Pravinga513).png" alt="Pravin Gaikwad (Pravinga513)" width="80" loading="lazy">
         </figure>
 
         <div class="info-content">
@@ -4908,11 +4916,12 @@ html[data-theme="light"] .project-modal-close { background: rgba(15, 23, 42, 0.5
           <div class="project-modal-hero-scrim" aria-hidden="true"></div>
 
           <div class="project-modal-hero-info">
-            <span class="featured-badge" data-project-modal-badge></span>
-
             <h3 class="h2 project-modal-title" id="project-modal-title" data-project-modal-title></h3>
 
-            <p class="project-modal-category" data-project-modal-category></p>
+            <div class="project-modal-meta">
+              <span class="featured-badge" data-project-modal-badge></span>
+              <p class="project-modal-category" data-project-modal-category></p>
+            </div>
           </div>
         </div>
 
@@ -4956,6 +4965,16 @@ html[data-theme="light"] .project-modal-close { background: rgba(15, 23, 42, 0.5
         <button class="project-modal-secondary" type="button" data-project-share>
           <ion-icon name="link-outline"></ion-icon>
           <span data-project-share-label aria-live="polite">Copy link</span>
+        </button>
+
+        <a class="project-modal-secondary project-modal-repo" data-project-modal-repo href="#" target="_blank" rel="noopener noreferrer" hidden>
+          <ion-icon name="logo-github"></ion-icon>
+          <span>Repository</span>
+        </a>
+
+        <button class="project-modal-secondary" type="button" data-project-share-native>
+          <ion-icon name="share-social-outline"></ion-icon>
+          <span>Share</span>
         </button>
 
         <button class="project-modal-secondary" type="button" data-project-modal-close>
@@ -5574,6 +5593,26 @@ function copyProjectLink() {
   }
 }
 
+/* Uses the OS share sheet when available, otherwise falls back to copying. */
+function shareProject() {
+  if (!activeProjectId) return;
+  const data = projectDetails[activeProjectId];
+  if (!data) return;
+
+  const url = window.location.href;
+
+  if (navigator.share) {
+    navigator.share({
+      title: data.title || "Project",
+      text: data.description || "",
+      url: url
+    }).catch(function () { /* dismissed or unsupported: ignore */ });
+    return;
+  }
+
+  copyProjectLink();
+}
+
 // Keep everything behind the dialog out of the tab order and the a11y tree.
 function setBackgroundInert(inert) {
   const main = document.querySelector("main");
@@ -5656,6 +5695,17 @@ function openProjectModal(id, trigger) {
   const link = projectModal.querySelector("[data-project-modal-link]");
   link.href = data.link;
   projectModal.querySelector("[data-project-modal-link-text]").textContent = data.linkText;
+
+  const repoLink = projectModal.querySelector("[data-project-modal-repo]");
+  if (repoLink) {
+    if (data.repo && data.repo.slug) {
+      repoLink.href = "https://github.com/" + data.repo.slug;
+      repoLink.hidden = false;
+    } else {
+      repoLink.hidden = true;
+      repoLink.removeAttribute("href");
+    }
+  }
 
   if (!wasOpen) {
     lastFocusedElement = trigger || document.activeElement;
@@ -6619,29 +6669,13 @@ function loadProjectReadme(data) {
     const meta = parsePortfolioMeta(markdown);
     applyPortfolioMeta(meta);
 
-    // The README's first picture is the cover, so the dialog hero switches to
-    // it before the body is rendered and the duplicate below is dropped.
+    // The README's first picture becomes the cover (dialog hero). It is kept in
+    // the rendered body as well, so the README reads the same as on GitHub.
     const cover = firstReadmeImage(markdown, repo);
     coverCache.set(cacheKey, cover);
     applyProjectCover(data, cover);
 
     body.innerHTML = renderMarkdown(stripHtmlComments(markdown), repo, meta.hide);
-
-    // Don't show the cover image twice: the first README image often is the one
-    // already used as the dialog hero, so drop it and its now-empty heading.
-    const heroSrc = projectModal.querySelector("[data-project-modal-image]").getAttribute("src");
-    const firstImage = body.querySelector("img");
-
-    if (heroSrc && firstImage && firstImage.getAttribute("src") === heroSrc) {
-      const wrapper = firstImage.parentElement;
-      const heading = wrapper ? wrapper.previousElementSibling : null;
-
-      firstImage.remove();
-      if (wrapper && wrapper.tagName === "P" && !wrapper.textContent.trim() && !wrapper.querySelector("img")) {
-        wrapper.remove();
-      }
-      if (heading && /^H[1-6]$/.test(heading.tagName)) heading.remove();
-    }
 
     section.hidden = false;
     section.removeAttribute("aria-busy");
@@ -6711,6 +6745,11 @@ if (projectModal) {
 
   if (projectShareBtn) {
     projectShareBtn.addEventListener("click", copyProjectLink);
+  }
+
+  const projectShareNative = projectModal.querySelector("[data-project-share-native]");
+  if (projectShareNative) {
+    projectShareNative.addEventListener("click", shareProject);
   }
 
   document.addEventListener("keydown", function (event) {
