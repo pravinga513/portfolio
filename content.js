@@ -140,7 +140,7 @@ window.PORTFOLIO_DATA = {
       "title": "Games513",
       "filter": "Games513",
       "icon": "globe-outline",
-      "image": "https://raw.githubusercontent.com/pravinga513/portfolio/main/Upload/Games513%20Logo.png",
+      "image": "assets/logos/Games513%20Logo.png",
       "alt": "Games513 logo",
       "coverLabel": "Games513",
       "link": "https://games.pg513.in/",
