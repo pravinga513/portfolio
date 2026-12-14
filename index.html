@@ -3842,11 +3842,28 @@ html[data-theme="light"] .project-modal-card {
   flex-shrink: 0;
   align-items: center;
   flex-direction: row;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 6px;
   padding: 10px 16px;
   border-top: 1px solid var(--surface-border);
   background: var(--eerie-black-2);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.project-modal-actions.compact::-webkit-scrollbar { display: none; }
+
+/* Added by JS only when the full labels no longer fit on one row */
+.project-modal-actions.compact.is-icons .project-modal-visit,
+.project-modal-actions.compact.is-icons .project-modal-secondary {
+  flex: 0 0 auto;
+  padding: 9px;
+  gap: 0;
+}
+
+.project-modal-actions.compact.is-icons .project-modal-visit span,
+.project-modal-actions.compact.is-icons .project-modal-secondary span {
+  display: none;
 }
 
 .project-modal-actions.compact .project-modal-visit,
@@ -3987,27 +4004,8 @@ html[data-theme="light"] .project-modal-close { background: rgba(15, 23, 42, 0.5
     bottom: 14px;
   }
 
-  /* Icon-only action bar: stays on one row on phones */
   .project-modal-actions.compact {
-    flex-wrap: nowrap;
-    gap: 6px;
     padding: 10px 12px;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-
-  .project-modal-actions.compact::-webkit-scrollbar { display: none; }
-
-  .project-modal-actions.compact .project-modal-visit,
-  .project-modal-actions.compact .project-modal-secondary {
-    flex: 0 0 auto;
-    padding: 9px;
-    gap: 0;
-  }
-
-  .project-modal-actions.compact .project-modal-visit span,
-  .project-modal-actions.compact .project-modal-secondary span {
-    display: none;
   }
 }
 
@@ -5806,6 +5804,8 @@ function openProjectModal(id, trigger) {
     }
   }
 
+  updateActionBarFit();
+
   if (!wasOpen) {
     lastFocusedElement = trigger || document.activeElement;
   }
@@ -5858,9 +5858,32 @@ function updateHeroStick() {
   hero.style.setProperty("--hero-stick", "-" + Math.round(stick) + "px");
 }
 
+/*
+ * Keep button labels whenever they fit on one row; only collapse the action bar
+ * to icons when the full labels would overflow.
+ */
+function updateActionBarFit() {
+  if (!projectModal) return;
+  const bar = projectModal.querySelector(".project-modal-actions.compact");
+  if (!bar) return;
+
+  bar.classList.remove("is-icons");
+  const overflows = bar.scrollWidth > bar.clientWidth + 1;
+  bar.classList.toggle("is-icons", overflows);
+}
+
 window.addEventListener("resize", function () {
-  if (projectModal && projectModal.classList.contains("active")) updateHeroStick();
+  if (projectModal && projectModal.classList.contains("active")) {
+    updateHeroStick();
+    updateActionBarFit();
+  }
 });
+
+if (document.fonts && document.fonts.ready) {
+  document.fonts.ready.then(function () {
+    if (projectModal && projectModal.classList.contains("active")) updateActionBarFit();
+  });
+}
 
 function closeProjectModal() {
   if (!projectModal) return;
@@ -6786,6 +6809,7 @@ function loadProjectReadme(data) {
 
     const meta = parsePortfolioMeta(markdown);
     applyPortfolioMeta(meta);
+    updateActionBarFit();
 
     // The README's first picture becomes the cover (dialog hero). It is kept in
     // the rendered body as well, so the README reads the same as on GitHub.
