@@ -442,6 +442,22 @@ main {
   border-radius: 50%;
 }
 
+.avatar-preview-btn {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  border-radius: 50%;
+  overflow: hidden;
+  cursor: zoom-in;
+  line-height: 0;
+}
+
+.avatar-preview-btn:focus-visible {
+  outline: 2px solid var(--orange-yellow-crayola);
+  outline-offset: 3px;
+}
+
 .info-content .name {
   color: var(--white-2);
   font-size: var(--fs-3);
@@ -4225,7 +4241,9 @@ html[data-theme="light"] .project-modal-close { background: rgba(15, 23, 42, 0.5
       <div class="sidebar-info">
 
         <figure class="avatar-box">
-          <img src="https://raw.githubusercontent.com/pravinga513/portfolio/main/Upload/Pravin%20Gaikwad%20(Pravinga513).png" alt="Pravin Gaikwad (Pravinga513)" width="80" loading="lazy">
+          <button class="avatar-preview-btn" type="button" data-avatar-preview aria-label="View full-size profile photo">
+            <img src="https://raw.githubusercontent.com/pravinga513/portfolio/main/Upload/Pravin%20Gaikwad%20(Pravinga513).png" alt="Pravin Gaikwad (Pravinga513)" width="80" loading="lazy">
+          </button>
         </figure>
 
         <div class="info-content">
@@ -6070,6 +6088,20 @@ if (imageViewer) {
   imageViewer.querySelectorAll("[data-viewer-close]").forEach(function (btn) {
     btn.addEventListener("click", closeImageViewer);
   });
+
+  const avatarPreview = document.querySelector("[data-avatar-preview]");
+  if (avatarPreview) {
+    avatarPreview.addEventListener("click", function () {
+      const img = avatarPreview.querySelector("img");
+      if (!img) return;
+
+      openImageViewer([{
+        src: img.currentSrc || img.src,
+        alt: img.alt || "Pravin Gaikwad",
+        caption: "Pravin Gaikwad — Web Developer"
+      }], 0);
+    });
+  }
 
   imageViewer.addEventListener("click", function (event) {
     // Clicking the backdrop or the empty stage closes, clicking the image does not
