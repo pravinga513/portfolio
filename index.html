@@ -1964,22 +1964,19 @@ textarea.form-input::-webkit-resizer { display: none; }
 
   .sidebar {
     position: sticky;
-    top: 0;
-    left: 0;
+    top: 60px;
     width: 300px;
     min-width: 300px;
     flex-shrink: 0;
-    height: 100vh;
-    overflow-y: hidden;
+    height: auto;
+    overflow-y: visible;
     overscroll-behavior: contain;
     scrollbar-width: none;
-    scrollbar-color: transparent;
+    scrollbar-color: transparent transparent;
     margin-bottom: 0;
     padding-top: 60px;
     z-index: 1;
   }
-
-  .sidebar::-webkit-scrollbar { display: none; }
 
   .sidebar::-webkit-scrollbar { width: 6px; }
 
