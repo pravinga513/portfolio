@@ -288,21 +288,3 @@ window.PORTFOLIO_DATA = {
     }
   ]
 };
-
-/* Site Info - dynamic sidebar configuration */
-window.SITE_INFO = {
-  "name": "Pravin Gaikwad",
-  "avatar": "assets/images/avatar.png",
-  "avatarAlt": "Pravin Gaikwad - Software & Web Developer",
-  "titles": {
-    "web": {
-      "main": "Web Developer",
-      "sub": "B.Com (Computer Applications) student who builds responsive web apps with JavaScript, PHP, HTML and CSS"
-    },
-    "software": {
-      "main": "Aspiring Software Developer",
-      "sub": "B.Com (Computer Applications) student building desktop software and game tools with Java, C/C++ and Python"
-    }
-  },
-  "defaultTitle": "web"
-};

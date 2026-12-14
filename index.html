@@ -3324,7 +3324,7 @@ html[data-theme="light"] .project-modal-card {
   position: absolute;
   top: 12px;
   right: 12px;
-  z-index: 2;
+  z-index: 6;
   width: 36px;
   height: 36px;
   display: flex;
@@ -3346,8 +3346,30 @@ html[data-theme="light"] .project-modal-card {
   transform: scale(1.06);
 }
 
+/* Scroll container: the cover scrolls up and stops at the title, then pins */
+.project-modal-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--jet) transparent;
+  -webkit-overflow-scrolling: touch;
+}
+
+.project-modal-scroll::-webkit-scrollbar { width: 8px; }
+
+.project-modal-scroll::-webkit-scrollbar-thumb {
+  background: var(--jet);
+  border-radius: 999px;
+}
+
+.project-modal-scroll::-webkit-scrollbar-track { background: transparent; }
+
 .project-modal-hero {
-  position: relative;
+  position: sticky;
+  top: var(--hero-stick, -140px);
+  z-index: 2;
   flex-shrink: 0;
   height: 240px;
   overflow: hidden;
@@ -3455,21 +3477,7 @@ html[data-theme="light"] .project-modal-card {
 
 .project-modal-body {
   padding: 22px 22px 24px;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  scrollbar-width: thin;
-  scrollbar-color: var(--jet) transparent;
-  -webkit-overflow-scrolling: touch;
 }
-
-.project-modal-body::-webkit-scrollbar { width: 8px; }
-
-.project-modal-body::-webkit-scrollbar-thumb {
-  background: var(--jet);
-  border-radius: 999px;
-}
-
-.project-modal-body::-webkit-scrollbar-track { background: transparent; }
 
 .project-modal-desc {
   color: var(--light-gray);
@@ -3750,20 +3758,27 @@ html[data-theme="light"] .project-modal-card {
 }
 
 .project-modal-actions.compact {
+  flex-shrink: 0;
+  align-items: center;
   flex-direction: row;
+  flex-wrap: wrap;
   gap: 6px;
+  padding: 10px 16px;
+  border-top: 1px solid var(--surface-border);
+  background: var(--eerie-black-2);
 }
 
 .project-modal-actions.compact .project-modal-visit,
 .project-modal-actions.compact .project-modal-secondary {
-  padding: 9px 12px;
-  font-size: 12px;
-  gap: 6px;
+  padding: 7px 11px;
+  font-size: 11.5px;
+  gap: 5px;
+  border-radius: 9px;
 }
 
 .project-modal-actions.compact .project-modal-visit ion-icon,
 .project-modal-actions.compact .project-modal-secondary ion-icon {
-  font-size: 14px;
+  font-size: 13px;
 }
 
 .project-modal-visit,
@@ -3807,6 +3822,64 @@ html[data-theme="light"] .project-modal-close { background: rgba(15, 23, 42, 0.5
   .project-modal-hero { height: 265px; }
   .project-modal-body { padding: 28px 30px 30px; }
   .project-modal-title { font-size: 26px; }
+}
+
+/* Larger, more readable dialog on desktop */
+@media (min-width: 900px) {
+  .project-modal-card {
+    max-width: 880px;
+    border-radius: 24px;
+  }
+
+  .project-modal-hero { height: 320px; }
+
+  .project-modal-hero-info {
+    left: 34px;
+    right: 78px;
+    bottom: 24px;
+  }
+
+  .project-modal-title { font-size: 32px; }
+  .project-modal-category { font-size: 11.5px; }
+
+  .project-modal-body { padding: 32px 40px 36px; }
+
+  .project-modal-desc {
+    font-size: 16px;
+    line-height: 1.72;
+    margin-bottom: 22px;
+  }
+
+  .project-modal-subtitle { font-size: 18px; margin-bottom: 12px; }
+
+  .project-modal-features { gap: 10px; margin-bottom: 24px; }
+  .project-modal-features li { font-size: 15px; line-height: 1.55; }
+
+  .project-modal-actions.compact {
+    padding: 12px 24px;
+    gap: 8px;
+    flex-wrap: nowrap;
+  }
+
+  .project-modal-actions.compact .project-modal-visit,
+  .project-modal-actions.compact .project-modal-secondary {
+    padding: 9px 15px;
+    font-size: 13px;
+    gap: 6px;
+  }
+
+  .project-modal-actions.compact .project-modal-visit ion-icon,
+  .project-modal-actions.compact .project-modal-secondary ion-icon {
+    font-size: 15px;
+  }
+
+  .project-modal-close {
+    top: 16px;
+    right: 16px;
+    width: 40px;
+    height: 40px;
+    font-size: 22px;
+  }
 }
 
 @media (max-width: 579px) {
@@ -4061,15 +4134,13 @@ html[data-theme="light"] .project-modal-close { background: rgba(15, 23, 42, 0.5
       <div class="sidebar-info">
 
         <figure class="avatar-box">
-          <img src="assets/images/avatar.png" alt="Pravin Gaikwad" width="80" data-sidebar-avatar>
+          <img src="https://codewithsadee.github.io/vcard-personal-portfolio/assets/images/my-avatar.png" alt="Pravin Gaikwad" width="80">
         </figure>
 
         <div class="info-content">
           <h1 class="name" title="Pravin Gaikwad">Pravin Gaikwad</h1>
 
-          <p class="title" data-sidebar-title>
-            <span class="title-main">Web Developer</span><br><span class="title-sub">Aspiring Software Developer</span>
-          </p>
+          <p class="title">Web Developer<br><span class="title-sub">Aspiring Software Developer</span></p>
         </div>
 
         <button class="info_more-btn" type="button" data-sidebar-btn aria-expanded="false" aria-controls="sidebar-details" aria-label="Show contact details" title="Show contact details">
@@ -4820,72 +4891,76 @@ html[data-theme="light"] .project-modal-close { background: rgba(15, 23, 42, 0.5
         <ion-icon name="close-outline"></ion-icon>
       </button>
 
-      <div class="project-modal-hero" data-loading="false">
-        <img data-project-modal-image alt="">
+      <div class="project-modal-scroll">
 
-        <div class="project-modal-hero-fallback" aria-hidden="true">
-          <ion-icon data-project-modal-fallback-icon name="image-outline"></ion-icon>
-          <span data-project-modal-fallback-label>Screenshot coming soon</span>
+        <div class="project-modal-hero" data-loading="false">
+          <img data-project-modal-image alt="">
+
+          <div class="project-modal-hero-fallback" aria-hidden="true">
+            <ion-icon data-project-modal-fallback-icon name="image-outline"></ion-icon>
+            <span data-project-modal-fallback-label>Screenshot coming soon</span>
+          </div>
+
+          <button class="project-modal-expand" type="button" data-project-modal-expand aria-label="View screenshot full size" title="View screenshot full size">
+            <ion-icon name="expand-outline"></ion-icon>
+          </button>
+
+          <div class="project-modal-hero-scrim" aria-hidden="true"></div>
+
+          <div class="project-modal-hero-info">
+            <span class="featured-badge" data-project-modal-badge></span>
+
+            <h3 class="h2 project-modal-title" id="project-modal-title" data-project-modal-title></h3>
+
+            <p class="project-modal-category" data-project-modal-category></p>
+          </div>
         </div>
 
-        <button class="project-modal-expand" type="button" data-project-modal-expand aria-label="View screenshot full size" title="View screenshot full size">
-          <ion-icon name="expand-outline"></ion-icon>
-        </button>
+        <div class="project-modal-body">
 
-        <div class="project-modal-hero-scrim" aria-hidden="true"></div>
+          <p class="project-modal-desc" id="project-modal-desc" data-project-modal-desc></p>
 
-        <div class="project-modal-hero-info">
-          <span class="featured-badge" data-project-modal-badge></span>
+          <section class="project-readme" data-project-modal-readme hidden>
 
-          <h3 class="h2 project-modal-title" id="project-modal-title" data-project-modal-title></h3>
+            <h4 class="h5 project-modal-subtitle">
+              <ion-icon name="logo-github"></ion-icon>
+              <span>From the README</span>
+            </h4>
 
-          <p class="project-modal-category" data-project-modal-category></p>
+            <div class="project-readme-body" data-project-modal-readme-body></div>
+
+          </section>
+
+          <div data-project-modal-highlights>
+
+            <h4 class="h5 project-modal-subtitle">Highlights</h4>
+
+            <ul class="project-modal-features" data-project-modal-features></ul>
+
+          </div>
+
+          <div class="project-tags" data-project-modal-tags></div>
+
+          <p class="sr-only" role="status" aria-live="polite" data-project-live></p>
+
         </div>
+
       </div>
 
-      <div class="project-modal-body">
+      <div class="project-modal-actions compact">
+        <a class="project-modal-visit" data-project-modal-link href="https://github.com/pravinga513" target="_blank" rel="noopener noreferrer">
+          <ion-icon name="arrow-forward-outline"></ion-icon>
+          <span data-project-modal-link-text>Visit project</span>
+        </a>
 
-        <p class="project-modal-desc" id="project-modal-desc" data-project-modal-desc></p>
+        <button class="project-modal-secondary" type="button" data-project-share>
+          <ion-icon name="link-outline"></ion-icon>
+          <span data-project-share-label aria-live="polite">Copy link</span>
+        </button>
 
-        <section class="project-readme" data-project-modal-readme hidden>
-
-          <h4 class="h5 project-modal-subtitle">
-            <ion-icon name="logo-github"></ion-icon>
-            <span>From the README</span>
-          </h4>
-
-          <div class="project-readme-body" data-project-modal-readme-body></div>
-
-        </section>
-
-        <div data-project-modal-highlights>
-
-          <h4 class="h5 project-modal-subtitle">Highlights</h4>
-
-          <ul class="project-modal-features" data-project-modal-features></ul>
-
-        </div>
-
-        <div class="project-tags" data-project-modal-tags></div>
-
-        <p class="sr-only" role="status" aria-live="polite" data-project-live></p>
-
-        <div class="project-modal-actions compact">
-          <a class="project-modal-visit" data-project-modal-link href="https://github.com/pravinga513" target="_blank" rel="noopener noreferrer">
-            <ion-icon name="arrow-forward-outline"></ion-icon>
-            <span data-project-modal-link-text>Visit project</span>
-          </a>
-
-          <button class="project-modal-secondary" type="button" data-project-share>
-            <ion-icon name="link-outline"></ion-icon>
-            <span data-project-share-label aria-live="polite">Copy link</span>
-          </button>
-
-          <button class="project-modal-secondary" type="button" data-project-modal-close>
-            <ion-icon name="close-outline"></ion-icon>
-          </button>
-
-        </div>
+        <button class="project-modal-secondary" type="button" data-project-modal-close>
+          <ion-icon name="close-outline"></ion-icon>
+        </button>
 
       </div>
 
@@ -5602,14 +5677,41 @@ function openProjectModal(id, trigger) {
     }
   } catch (e) { /* history unavailable (file://) */ }
 
-  const modalBody = projectModal.querySelector(".project-modal-body");
-  if (modalBody) modalBody.scrollTop = 0;
+  const modalScroll = projectModal.querySelector(".project-modal-scroll");
+  if (modalScroll) modalScroll.scrollTop = 0;
+
+  updateHeroStick();
 
   if (!wasOpen) {
     const closeBtn = projectModal.querySelector(".project-modal-close");
     if (closeBtn) closeBtn.focus();
   }
 }
+
+/*
+ * The cover sticks (with a negative top offset) so scrolling only pulls it up
+ * until the title/category block is left pinned at the top of the dialog.
+ */
+function updateHeroStick() {
+  if (!projectModal) return;
+  const hero = projectModal.querySelector(".project-modal-hero");
+  const heroInfo = projectModal.querySelector(".project-modal-hero-info");
+  if (!hero || !heroInfo) return;
+
+  const heroHeight = hero.offsetHeight;
+  const infoHeight = heroInfo.offsetHeight;
+  if (!heroHeight || !infoHeight) return;
+
+  const bottomGap = parseFloat(window.getComputedStyle(heroInfo).bottom) || 0;
+  const pinned = infoHeight + bottomGap + 8;
+  const stick = Math.max(0, heroHeight - pinned);
+
+  hero.style.setProperty("--hero-stick", "-" + Math.round(stick) + "px");
+}
+
+window.addEventListener("resize", function () {
+  if (projectModal && projectModal.classList.contains("active")) updateHeroStick();
+});
 
 function closeProjectModal() {
   if (!projectModal) return;
@@ -6753,10 +6855,6 @@ if (form && formInputs.length && formBtn) {
   const variants = data && Array.isArray(data.variants) ? data.variants : [];
   if (!variants.length) return;
 
-  const siteInfo = window.SITE_INFO || {};
-  const titles = siteInfo.titles || {};
-  const defaultTitle = siteInfo.defaultTitle || "web";
-
   const switcher = document.querySelector("[data-resume-switcher]");
   const roleEl = document.querySelector("[data-resume-role]");
   const summaryEl = document.querySelector("[data-resume-summary]");
@@ -6765,7 +6863,6 @@ if (form && formInputs.length && formBtn) {
   const projectsLink = document.querySelector("[data-resume-projects-link]");
   const projectsLabel = document.querySelector("[data-resume-projects-label]");
   const skillsList = document.querySelector("[data-resume-skills]");
-  const sidebarTitle = document.querySelector("[data-sidebar-title] .title-main");
   const storageKey = "resumeVariant";
   let activeFilter = "";
 
@@ -6803,15 +6900,6 @@ if (form && formInputs.length && formBtn) {
     if (downloadLabel) downloadLabel.textContent = variant.pdfLabel;
 
     if (skillsList) skillsList.innerHTML = (variant.skills || []).map(skillMarkup).join("");
-
-    // Update sidebar title based on resume variant
-    if (sidebarTitle) {
-      const titleKey = variant.id === "software" ? "software" : "web";
-      const titleConfig = titles[titleKey] || titles[defaultTitle] || { main: variant.role, sub: "Aspiring Software Developer" };
-      sidebarTitle.textContent = titleConfig.main;
-      const titleSub = sidebarTitle.closest(".title")?.querySelector(".title-sub");
-      if (titleSub) titleSub.textContent = titleConfig.sub;
-    }
 
     if (projectsLink) {
       activeFilter = variant.projectsFilter || "";
