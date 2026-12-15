@@ -260,18 +260,25 @@ window.PORTFOLIO_DATA = {
       "filter": "3D & misc",
       "category": "3D medical visualization",
       "badge": "🏥 Medical Models",
-      "image": "assets/3d/medical-model.png",
+      "image": "assets/logos/Medical-Model-01.png",
       "alt": "3D medical anatomical model",
       "link": "#",
       "linkText": "View models",
-      "description": "A collection of 3D medical models created in Blender for educational purposes, featuring detailed anatomical structures and multiple viewing angles.",
+      "description": "A collection of 3D medical models created in Blender for educational purposes, featuring detailed anatomical structures and multiple viewing angles. Four new models added for Yogesh sir's course.",
       "features": [
         "Human anatomy visualizations",
         "Multiple view angles per model",
         "Detailed mesh topology",
-        "Medical education focus"
+        "Medical education focus",
+        "Four models included (01–04)"
       ],
-      "tags": ["Blender", "Medical", "3D Modeling", "Education"]
+      "tags": ["Blender", "Medical", "3D Modeling", "Education"],
+      "links": [
+        { "label": "Model 01", "url": "#", "icon": "medical-model-01" },
+        { "label": "Model 02", "url": "#", "icon": "medical-model-02" },
+        { "label": "Model 03", "url": "#", "icon": "medical-model-03" },
+        { "label": "Model 04", "url": "#", "icon": "medical-model-04" }
+      ]
     },
     {
       "id": "3d-1bhk-flat",
@@ -293,86 +300,5 @@ window.PORTFOLIO_DATA = {
       "tags": ["Blender", "Architecture", "Interior", "3D Modeling"]
     },
 
-    /* == NEW: Medical 3D designs created for Yogesh sir == */
-
-    {
-      "id": "medical-model-01",
-      "title": "Medical Model 01",
-      "filter": "3D & misc",
-      "category": "3D medical visualization",
-      "badge": "🏥 Medical Model",
-      "image": "assets/logos/Medical-Model-01.png",
-      "alt": "Medical anatomical model 01",
-      "link": "#",
-      "linkText": "View model",
-      "description": "First detailed 3D medical anatomical model created for educational purposes, featuring precise mesh topology and multiple viewing angles.",
-      "features": [
-        "Human anatomy visualization",
-        "Multiple viewing angles",
-        "Detailed mesh topology",
-        "Medical education focus"
-      ],
-      "tags": ["Blender", "Medical", "3D Modeling", "Education"]
-    },
-
-    {
-      "id": "medical-model-02",
-      "title": "Medical Model 02",
-      "filter": "3D & misc",
-      "category": "3D medical visualization",
-      "badge": "🏥 Medical Model",
-      "image": "assets/logos/Medical-Model-02.png",
-      "alt": "Medical anatomical model 02",
-      "link": "#",
-      "linkText": "View model",
-      "description": "Second 3D medical anatomical model with refined topology and optimized mesh for real-time rendering in web viewers.",
-      "features": [
-        "Human anatomy visualization",
-        "Optimized mesh for web",
-        "Multiple viewing angles",
-        "Medical education focus"
-      ],
-      "tags": ["Blender", "Medical", "3D Modeling", "Education"]
-    },
-
-    {
-      "id": "medical-model-03",
-      "title": "Medical Model 03",
-      "filter": "3D & misc",
-      "category": "3D medical visualization",
-      "badge": "🏥 Medical Model",
-      "image": "assets/logos/Medical-Model-03.png",
-      "alt": "Medical anatomical model 03",
-      "link": "#",
-      "linkText": "View model",
-      "description": "Third 3D medical model featuring complex anatomical structures with emphasis on accurate proportional scaling and realistic shading.",
-      "features": [
-        "Human anatomy visualization",
-        "Complex anatomical structures",
-        "Realistic shading and materials",
-        "Medical education focus"
-      ],
-      "tags": ["Blender", "Medical", "3D Modeling", "Education"]
-    },
-
-    {
-      "id": "medical-model-04",
-      "title": "Medical Model 04",
-      "filter": "3D & misc",
-      "category": "3D medical visualization",
-      "badge": "🏥 Medical Model",
-      "image": "assets/logos/Medical-Model-04.png",
-      "alt": "Medical anatomical model 04",
-      "link": "#",
-      "linkText": "View model",
-      "description": "Fourth 3D medical model showcasing specialized anatomical detail, designed for interactive exploration and educational presentation.",
-      "features": [
-        "Human anatomy visualization",
-        "Specialized anatomical detail",
-        "Interactive-ready topology",
-        "Medical education focus"
-      ],
-      "tags": ["Blender", "Medical", "3D Modeling", "Education"]
-    }
   ]
 };
