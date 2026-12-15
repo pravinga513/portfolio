@@ -268,14 +268,15 @@ window.PORTFOLIO_DATA = {
       "alt": "3D medical anatomical model",
       "link": "#",
       "linkText": "View models",
-      "description": "A collection of 3D medical models created in Blender for educational purposes, featuring detailed anatomical structures and multiple viewing angles.",
+      "description": "A collection of 3D medical models created in Google SketchUp and rendered with V-Ray for educational purposes, featuring detailed anatomical structures and multiple viewing angles.",
       "features": [
         "Human anatomy visualizations",
         "Multiple view angles per model",
-        "Detailed mesh topology",
+        "Modeled in Google SketchUp",
+        "Realistic renders with V-Ray",
         "Medical education focus"
       ],
-      "tags": ["Blender", "Medical", "3D Modeling", "Education"],
+      "tags": ["SketchUp", "V-Ray", "Medical", "3D Modeling"],
       "gallery": [
         { "src": "assets/logos/Medical-Model-01.png", "alt": "Medical 3D model 01" },
         { "src": "assets/logos/Medical-Model-02.png", "alt": "Medical 3D model 02" },
