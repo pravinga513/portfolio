@@ -290,18 +290,25 @@ window.PORTFOLIO_DATA = {
       "filter": "3D & misc",
       "category": "Architectural 3D model",
       "badge": "🏠 Interior Design",
-      "image": "assets/3d/1bhk-flat.png",
-      "alt": "3D model of a 1BHK flat interior",
+      "image": "assets/3d/1bhk-flat-1.jpg",
+      "alt": "3D render of a 1BHK flat interior from above",
       "link": "#",
       "linkText": "View model",
-      "description": "A realistic 3D model of a 1BHK (one-bedroom hall-kitchen) flat interior, showcasing interior design layouts and spatial planning.",
+      "description": "A realistic 3D model of a 1BHK (one-bedroom hall-kitchen) flat interior, modeled in Google SketchUp and rendered with V-Ray, showcasing interior design layouts and spatial planning.",
       "features": [
         "Complete interior layout",
         "Realistic lighting setup",
         "Furniture placement planning",
+        "Modeled in Google SketchUp",
+        "Rendered with V-Ray",
         "Architectural visualization"
       ],
-      "tags": ["Blender", "Architecture", "Interior", "3D Modeling"]
+      "tags": ["SketchUp", "V-Ray", "Architecture", "Interior", "3D Modeling"],
+      "gallery": [
+        { "src": "assets/3d/1bhk-flat-1.jpg", "alt": "1BHK flat 3D render — top-down view" },
+        { "src": "assets/3d/1bhk-flat-2.jpg", "alt": "1BHK flat 3D render — angled view" },
+        { "src": "assets/3d/1bhk-flat-3.jpg", "alt": "1BHK flat 3D render — bedroom side view" }
+      ]
     },
 
   ]
