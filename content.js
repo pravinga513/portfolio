@@ -20,6 +20,10 @@
                  [{ "label": "Play on Google Play", "url": "https://…", "icon": "logo-google-playstore" }]
                  The first entry is the primary (gold) button, the rest are secondary.
                  `icon` is optional (defaults to "arrow-forward-outline" / "open-outline").
+   - `gallery`   optional array of images shown as a thumbnail grid in the popup and
+                 included in the fullscreen viewer:
+                 [{ "src": "assets/logos/model-01.png", "alt": "Medical model 01" }]
+                 Plain strings work too.
    - `repo`      optional: { slug: "user/repo", branch: "main" }. When set, the popup
                  renders that README (see AGENTS.md) and adds a Repository button.
    - `type`      optional: "link" makes the card open `link` directly instead of
@@ -264,20 +268,19 @@ window.PORTFOLIO_DATA = {
       "alt": "3D medical anatomical model",
       "link": "#",
       "linkText": "View models",
-      "description": "A collection of 3D medical models created in Blender for educational purposes, featuring detailed anatomical structures and multiple viewing angles. Four new models added for Yogesh sir's course.",
+      "description": "A collection of 3D medical models created in Blender for educational purposes, featuring detailed anatomical structures and multiple viewing angles.",
       "features": [
         "Human anatomy visualizations",
         "Multiple view angles per model",
         "Detailed mesh topology",
-        "Medical education focus",
-        "Four models included (01–04)"
+        "Medical education focus"
       ],
       "tags": ["Blender", "Medical", "3D Modeling", "Education"],
-      "links": [
-        { "label": "Model 01", "url": "#", "icon": "medical-model-01" },
-        { "label": "Model 02", "url": "#", "icon": "medical-model-02" },
-        { "label": "Model 03", "url": "#", "icon": "medical-model-03" },
-        { "label": "Model 04", "url": "#", "icon": "medical-model-04" }
+      "gallery": [
+        { "src": "assets/logos/Medical-Model-01.png", "alt": "Medical 3D model 01" },
+        { "src": "assets/logos/Medical-Model-02.png", "alt": "Medical 3D model 02" },
+        { "src": "assets/logos/Medical-Model-03.png", "alt": "Medical 3D model 03" },
+        { "src": "assets/logos/Medical-Model-04.png", "alt": "Medical 3D model 04" }
       ]
     },
     {

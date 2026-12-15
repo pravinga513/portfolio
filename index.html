@@ -3603,6 +3603,56 @@ html[data-theme="light"] .project-modal-card {
 
 .project-modal [hidden] { display: none !important; }
 
+/* ---------- Project gallery (content.js `gallery`) ---------- */
+
+.project-gallery { margin-bottom: 18px; }
+
+.project-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.project-gallery-item {
+  display: block;
+  position: relative;
+  padding: 0;
+  border: 1px solid var(--surface-border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface-tint);
+  aspect-ratio: 5 / 4;
+  cursor: zoom-in;
+  transition: border-color 0.2s ease;
+}
+
+.project-gallery-item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.project-gallery-item:hover,
+.project-gallery-item:focus-visible {
+  border-color: var(--accent-border);
+}
+
+.project-gallery-item:hover img,
+.project-gallery-item:focus-visible img {
+  transform: scale(1.04);
+}
+
+.project-gallery-item:focus-visible {
+  outline: 2px solid var(--orange-yellow-crayola);
+  outline-offset: 3px;
+}
+
+@media (max-width: 420px) {
+  .project-gallery-grid { gap: 8px; }
+}
+
 /* Skeleton while a README is being fetched */
 .project-readme-skeleton {
   display: grid;
@@ -4196,7 +4246,12 @@ html[data-theme="light"] .project-modal-close { background: rgba(15, 23, 42, 0.5
   .project-modal-close,
   .project-modal-nav-btn,
   .project-modal-hero img,
-  .project-modal-expand { transition: none; }
+  .project-modal-expand,
+  .project-gallery-item,
+  .project-gallery-item img { transition: none; }
+
+  .project-gallery-item:hover img,
+  .project-gallery-item:focus-visible img { transform: none; }
 
   .project-modal-hero::before { animation: none; }
 
@@ -5028,6 +5083,14 @@ html[data-theme="light"] .project-modal-close { background: rgba(15, 23, 42, 0.5
 
           <p class="project-modal-desc" id="project-modal-desc" data-project-modal-desc></p>
 
+          <section class="project-gallery" data-project-modal-gallery hidden>
+
+            <h4 class="h5 project-modal-subtitle">Gallery</h4>
+
+            <div class="project-gallery-grid" data-project-modal-gallery-grid></div>
+
+          </section>
+
           <section class="project-readme" data-project-modal-readme hidden>
 
             <h4 class="h5 project-modal-subtitle">
@@ -5761,6 +5824,36 @@ function openProjectModal(id, trigger) {
     tagsWrapper.appendChild(span);
   });
 
+  const gallerySection = projectModal.querySelector("[data-project-modal-gallery]");
+  const galleryGrid = projectModal.querySelector("[data-project-modal-gallery-grid]");
+  if (gallerySection && galleryGrid) {
+    galleryGrid.innerHTML = "";
+
+    const gallery = Array.isArray(data.gallery) ? data.gallery : [];
+    gallery.forEach(function (item) {
+      const src = typeof item === "string" ? item : (item && item.src);
+      if (!src) return;
+
+      const alt = (item && typeof item === "object" && item.alt) ? item.alt : "";
+
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "project-gallery-item";
+      button.setAttribute("aria-label", "View " + (alt || "image") + " full size");
+
+      const img = document.createElement("img");
+      img.src = src;
+      img.alt = alt;
+      img.loading = "lazy";
+      img.decoding = "async";
+
+      button.appendChild(img);
+      galleryGrid.appendChild(button);
+    });
+
+    gallerySection.hidden = galleryGrid.children.length === 0;
+  }
+
   const linksWrap = projectModal.querySelector("[data-project-modal-links]");
   linksWrap.innerHTML = "";
 
@@ -6038,19 +6131,33 @@ function closeImageViewer() {
 
 function projectImageFiles() {
   const files = [];
+  const seen = {};
 
   if (!projectModal) return files;
+
+  function add(src, alt, caption) {
+    if (!src || seen[src]) return;
+    seen[src] = true;
+    files.push({ src: src, alt: alt, caption: caption });
+  }
 
   const hero = projectModal.querySelector("[data-project-modal-image]");
   if (hero && hero.getAttribute("src")) {
     const title = projectModal.querySelector("[data-project-modal-title]");
-    files.push({ src: hero.src, alt: hero.alt, caption: title ? title.textContent : "" });
+    add(hero.src, hero.alt, title ? title.textContent : "");
+  }
+
+  const galleryGrid = projectModal.querySelector("[data-project-modal-gallery-grid]");
+  if (galleryGrid) {
+    galleryGrid.querySelectorAll("img").forEach(function (img) {
+      add(img.src, img.alt, img.alt);
+    });
   }
 
   const readmeBody = projectModal.querySelector("[data-project-modal-readme-body]");
   if (readmeBody) {
     readmeBody.querySelectorAll("img").forEach(function (img) {
-      files.push({ src: img.src, alt: img.alt, caption: img.alt });
+      add(img.src, img.alt, img.alt);
     });
   }
 
@@ -6082,6 +6189,14 @@ if (projectModal && imageViewer) {
     expandBtn.addEventListener("click", function () {
       const hasHero = heroImage && heroImage.getAttribute("src");
       openViewerFor(hasHero ? heroImage : null);
+    });
+  }
+
+  const galleryGrid = projectModal.querySelector("[data-project-modal-gallery-grid]");
+  if (galleryGrid) {
+    galleryGrid.addEventListener("click", function (event) {
+      const image = event.target.closest("img");
+      if (image) openViewerFor(image);
     });
   }
 
