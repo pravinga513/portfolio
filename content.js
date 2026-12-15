@@ -81,27 +81,6 @@ window.PORTFOLIO_DATA = {
       "tags": ["JavaScript", "Firebase", "IndexedDB", "PWA"]
     },
     {
-      "id": "voice",
-      "title": "Glaze | P2P Voice Chat",
-      "filter": "Applications",
-      "category": "Desktop application",
-      "badge": "🎧 Electron Voice Chat",
-      "image": "https://raw.githubusercontent.com/pravinga513/Voice/master/assets/screenshots/glaze-preview.gif",
-      "alt": "Glaze voice chat demo animation",
-      "link": "https://github.com/pravinga513/Voice",
-      "linkText": "View on GitHub",
-      "repo": { "slug": "pravinga513/Voice", "branch": "master" },
-      "description": "A peer-to-peer voice chat desktop app built with Electron and SimpleWebRTC, based on Glaze by Adam Siwiec, with room/nickname setup and live participant presence.",
-      "features": [
-        "Desktop voice rooms with room name and nickname setup",
-        "Peer-to-peer audio over SimpleWebRTC with Xirsys signalling",
-        "Live room view with avatars and join/leave updates",
-        "Electron packaging targets for Windows, macOS and Linux",
-        "Based on Glaze by Adam Siwiec (MIT)"
-      ],
-      "tags": ["JavaScript", "Electron", "WebRTC", "SimpleWebRTC"]
-    },
-    {
       "id": "timetable",
       "title": "Class Timetable & Event Reminder System",
       "filter": "Web development",
@@ -128,37 +107,21 @@ window.PORTFOLIO_DATA = {
       "filter": "Web development",
       "category": "Web application",
       "badge": "🎮 Free Game Discovery",
-      "image": "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=700&q=80",
-      "alt": "Glaims free game discovery website",
-      "link": "https://glaims.pg513.in",
+      "image": "https://raw.githubusercontent.com/pravinga513/Glaims/main/assets/screenshots/home.png",
+      "alt": "Glaims home page showing featured free game giveaways and ending-soon cards",
+      "link": "https://glaims.pg513.in/",
       "linkText": "Visit live site",
-      "description": "A discovery site for gamers that tracks free game giveaways across stores and keeps a running news feed, updating itself automatically.",
+      "repo": { "slug": "pravinga513/Glaims", "branch": "main" },
+      "description": "A game discovery hub that tracks free game giveaways across Steam, Epic Games, GOG and other stores, with a live gaming news reader, favorites, claimed-game stats and JSON data export/import.",
       "features": [
-        "Aggregates free-to-claim games across platforms",
-        "Automatic content refresh from live sources",
-        "Gaming news pulled from the IGN RSS feed",
-        "API-driven data via GamerPower"
+        "Live giveaway feed via GamerPower API with cached fallback",
+        "Platform filters for Steam, Epic Games, GOG, itch.io, Xbox, PlayStation, Android and iOS",
+        "Search, worth filter, sorting, hide-claimed toggle and Surprise Me pick",
+        "Favorites, claimed tracking, recently viewed and a stats page",
+        "IGN news reader with trending topics, reviews and category feeds",
+        "Read-aloud text-to-speech, PDF export, JSON import/export and PWA install"
       ],
-      "tags": ["JavaScript", "GamerPower API", "IGN RSS", "Auto Updates"]
-    },
-    {
-      "id": "webrtc",
-      "title": "WebRTC Voicechat",
-      "filter": "Web development",
-      "category": "Web application",
-      "badge": "🎙️ Peer-to-Peer Voice",
-      "image": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=700&q=80",
-      "alt": "WebRTC browser voice chat application",
-      "link": "https://mcvc.pg513.in",
-      "linkText": "Visit live site",
-      "description": "A browser-based voice chat that connects people directly, peer to peer, with no server relaying the audio.",
-      "features": [
-        "Real-time audio over WebRTC",
-        "Direct peer-to-peer connection",
-        "Runs entirely in the browser",
-        "No install required"
-      ],
-      "tags": ["JavaScript", "WebRTC", "P2P", "Real-time"]
+      "tags": ["JavaScript", "GamerPower API", "IGN RSS", "PWA"]
     },
     {
       "id": "civicgram",
