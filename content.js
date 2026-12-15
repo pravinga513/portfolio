@@ -139,6 +139,52 @@ window.PORTFOLIO_DATA = {
       "tags": ["JavaScript", "WebRTC", "P2P", "Real-time"]
     },
     {
+      "id": "civicgram",
+      "title": "CivicGram | Civic Issue Reporting Platform",
+      "filter": "Web development",
+      "category": "Web application",
+      "badge": "📍 Location-Based Civic Reporting",
+      "image": "https://raw.githubusercontent.com/pravinga513/CivicGram/main/assets/screenshots/live-feed-desktop.png",
+      "alt": "CivicGram live feed showing community civic reports",
+      "link": "https://pravinga513.github.io/CivicGram/",
+      "linkText": "Visit live site",
+      "repo": { "slug": "pravinga513/CivicGram", "branch": "main" },
+      "description": "A location-based civic engagement platform, built with a teammate for a college project, where citizens report public infrastructure issues with photo evidence, GPS and timestamps and explore them on an interactive map.",
+      "features": [
+        "GPS- and timestamp-tagged photo reports",
+        "Interactive Leaflet map of reported issues",
+        "Community live feed with upvotes, comments and saves",
+        "User profiles, follows and report management",
+        "Supabase authentication and PostgreSQL backend",
+        "Responsive interface with Indigo and Emerald themes plus dark mode"
+      ],
+      "tags": ["JavaScript", "Tailwind CSS", "Supabase", "Leaflet", "PostgreSQL"]
+    },
+    {
+      "id": "paymentqr",
+      "title": "paymentQR | UPI QR Generator",
+      "filter": "Web development",
+      "category": "Web utility",
+      "badge": "💸 Instant UPI QR",
+      "image": "assets/paymentqr/paymentqr-preview.png",
+      "alt": "UPI QR Generator app showing a generated QR code for a UPI ID",
+      "link": "https://pravinga513.github.io/paymentQR/",
+      "linkText": "Visit live site",
+      "links": [
+        { "label": "Visit live site", "url": "https://pravinga513.github.io/paymentQR/", "icon": "open-outline" },
+        { "label": "View on GitHub", "url": "https://github.com/pravinga513/paymentQR", "icon": "logo-github" }
+      ],
+      "description": "A lightweight browser tool that turns any UPI ID and an optional amount into a scannable payment QR code, ready to download as a PNG.",
+      "features": [
+        "Validates the UPI ID before generating",
+        "Optional amount adds the price to the payment link",
+        "Builds a standard upi://pay link with qrcodejs",
+        "Download the generated QR code as a PNG",
+        "Runs entirely in the browser, no backend required"
+      ],
+      "tags": ["HTML", "JavaScript", "Tailwind CSS", "UPI", "QR Code"]
+    },
+    {
       "id": "games513-banner",
       "type": "banner",
       "title": "Games513",
