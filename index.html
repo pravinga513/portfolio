@@ -2243,11 +2243,25 @@ body::after {
 }
 
 /* Banner styles for horizontal showcase cards */
-.banner-item {
+/* The banner is its own card, so strip the generic project-item frame and
+   hover lift — otherwise a second offset outline appears around it on hover. */
+.project-item.banner-item {
   list-style: none;
   padding: 0;
   margin: 0 0 16px 0;
   grid-column: 1 / -1;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+  box-shadow: none;
+  transition: none;
+}
+
+.project-item.banner-item:hover {
+  transform: none;
+  border-color: transparent;
+  box-shadow: none;
 }
 
 .banner-container {
@@ -2260,17 +2274,20 @@ body::after {
   padding: 14px 18px;
   background: var(--border-gradient-onyx);
   border-radius: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--surface-border);
   color: var(--white-2);
-  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  transition: transform 0.3s cubic-bezier(0.2, 0, 0, 1), border-color 0.3s ease, box-shadow 0.3s ease;
   text-align: left;
   align-items: center;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.banner-container:hover {
-  transform: translateY(-2px);
-  border-color: rgba(255, 255, 255, 0.15);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+@media (hover: hover) and (pointer: fine) {
+  .banner-container:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent-border);
+    box-shadow: var(--shadow-3);
+  }
 }
 
 .banner-logo-img-wrapper {
