@@ -361,13 +361,42 @@ window.PORTFOLIO_DATA = {
     },
     /* ============== GAMES513 GAMES ============== */
     {
+      "id": "tic-tac-toe-multiplayer",
+      "title": "Tic Tac Toe Multiplayer",
+      "filter": "Games513",
+      "category": "Browser & mobile game",
+      "badge": "⭕❌ P2P Multiplayer Board Game",
+      "image": "assets/games/tic-tac-toe-multiplayer.jpg",
+      "alt": "Tic Tac Toe Multiplayer glowing neon board with X and O marks",
+      "link": "https://games513.itch.io/tic-tac-toe-multiplayer",
+      "linkText": "Play on itch.io",
+      "links": [
+        { "label": "Play on itch.io", "url": "https://games513.itch.io/tic-tac-toe-multiplayer", "icon": "logo-itchio" },
+        { "label": "Play on Google Play", "url": "https://play.google.com/store/apps/details?id=games.pg513.tictactoe", "icon": "logo-google-playstore" }
+      ],
+      "description": "Classic Tic Tac Toe upgraded with live peer-to-peer multiplayer rooms, in-game voice chat, emoji reactions and a strategy-coaching AI — playable in the browser or on Android.",
+      "features": [
+        "Online multiplayer with private 6-character room codes",
+        "In-game voice chat with live mic status and mute controls",
+        "Emoji reactions and instant rematch requests",
+        "Offline AI with a strategy coach and hint highlights",
+        "Local 2-player pass-and-play mode",
+        "Responsive layout with toggleable sound effects"
+      ],
+      "tags": ["GDevelop", "Multiplayer", "P2P", "Voice Chat", "AI", "HTML5", "Android"],
+      "gallery": [
+        { "src": "assets/games/tic-tac-toe-multiplayer-2.jpg", "alt": "Tic Tac Toe Multiplayer online room showing the room code, players and voice chat controls" },
+        { "src": "assets/games/tic-tac-toe-multiplayer-3.jpg", "alt": "Tic Tac Toe Multiplayer offline AI game with the strategy tip and hint button" }
+      ]
+    },
+    {
       "id": "soul-swap-safari",
       "title": "Soul Swap Safari",
       "filter": "Games513",
       "category": "Browser game",
       "badge": "🦁 Puzzle Platformer",
-      "image": "https://img.itch.zone/w1200/4041570/XvG2EQ.jpg/1200-80.jpeg",
-      "alt": "Soul Swap Safari game screenshot",
+      "image": "assets/games/soul-swap-safari.jpg",
+      "alt": "Soul Swap Safari title screen with the animal logo and Play button",
       "link": "https://games513.itch.io/soul-swap-safari",
       "linkText": "Play on itch.io",
       "description": "Take control over creatures and use their abilities to solve puzzles in this GDevelop-powered platformer featured in the GDevelop BIG Game Jam #8.",
@@ -377,7 +406,11 @@ window.PORTFOLIO_DATA = {
         "Featured in GDevelop BIG Game Jam #8",
         "Playable directly in the browser"
       ],
-      "tags": ["GDevelop", "Puzzle", "Platformer", "HTML5"]
+      "tags": ["GDevelop", "Puzzle", "Platformer", "HTML5"],
+      "gallery": [
+        { "src": "assets/games/soul-swap-safari-2.jpg", "alt": "Soul Swap Safari gameplay — aiming at a creature to take control of it" },
+        { "src": "assets/games/soul-swap-safari-3.jpg", "alt": "Soul Swap Safari gameplay — platforming and swapping between creatures" }
+      ]
     },
     {
       "id": "chai-piyo",
@@ -405,8 +438,8 @@ window.PORTFOLIO_DATA = {
       "filter": "Games513",
       "category": "Mobile game",
       "badge": "🤖 Action Game",
-      "image": "https://4.bp.blogspot.com/-O3EpVMWcoKw/WxY6-6I4--I/AAAAAAAAB2s/KzC0FqUQtkMdw7VzT6oOR_8vbZO6EJc-ACK4BGAYYCw/w480/nth.png",
-      "alt": "Robon 2 game screenshot",
+      "image": "assets/games/robon-2.jpg",
+      "alt": "Robon 2 title screen with the robot logo, high score and play button",
       "link": "https://play.google.com/store/apps/details?id=games.pg513.robon2",
       "linkText": "Play on Google Play",
       "description": "Robon 2 is a follow-up to the popular Robon series - a casual action game that challenges players with progressively difficult robot-themed puzzles and challenges.",
@@ -417,7 +450,10 @@ window.PORTFOLIO_DATA = {
         "50+ downloads on Google Play",
         "September 2023 release"
       ],
-      "tags": ["GDevelop", "Casual", "Action", "Android"]
+      "tags": ["GDevelop", "Casual", "Action", "Android"],
+      "gallery": [
+        { "src": "assets/games/robon-2-gameplay.jpg", "alt": "Robon 2 gameplay — flying the robot between spikes to collect coins" }
+      ]
     },
     {
       "id": "mr-driving",
@@ -425,8 +461,8 @@ window.PORTFOLIO_DATA = {
       "filter": "Games513",
       "category": "Racing game",
       "badge": "🏎️ Racing",
-      "image": "https://play-lh.googleusercontent.com/7Ez_KZsGhCIahH3W5knt1sbN_8jKn_xsJTJK0H9O6B8S86Djd2HsgRPp33298uyZS-2-n3OXlJ8pvXF5CU0p=s1200-rw",
-      "alt": "Mr. Driving game screenshot",
+      "image": "assets/games/mr-driving.jpg",
+      "alt": "Mr. Driving title screen with the red car and game logo",
       "link": "https://play.google.com/store/apps/details?id=games.pg513.mrdriving",
       "linkText": "Play on Google Play",
       "description": "A racing game where players navigate through various tracks and challenges. Experience the thrill of driving and compete for the best times.",
@@ -436,7 +472,11 @@ window.PORTFOLIO_DATA = {
         "March 2024 release",
         "More than 100 downloads"
       ],
-      "tags": ["Racing", "Action", "Android"]
+      "tags": ["Racing", "Action", "Android"],
+      "gallery": [
+        { "src": "assets/games/mr-driving-2.jpg", "alt": "Mr. Driving gameplay — steering the red car down the road collecting coins" },
+        { "src": "assets/games/mr-driving-3.jpg", "alt": "Mr. Driving gameplay — dodging traffic cones while collecting coins" }
+      ]
     },
     {
       "id": "subway-swimmers",
